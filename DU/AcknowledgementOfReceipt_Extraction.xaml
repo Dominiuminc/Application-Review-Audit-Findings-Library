@@ -7,7 +7,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1090,3506</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1090,3586</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>AcknowledgementOfReceipt_Extraction_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -159,7 +159,7 @@
             </sap:WorkflowViewStateService.ViewState>
             <ui:LogMessage DisplayName="Log file processing update" sap:VirtualizedContainerService.HintSize="617,173" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[string.Format(&quot;Processing file: {0}&quot;, currentFile)]" />
             <ui:PathExists Exists="{x:Null}" DisplayName="CurrentFile Exists" sap:VirtualizedContainerService.HintSize="617,172" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[currentFile]" PathType="File" Resource="[lRes_File]" />
-            <Sequence DisplayName="TODO-BIND-DU: add 'Classify Document' then 'Extract Document Data' (model Common_AOR_1-0, doc type Acknowledgement of Receipt) here" sap:VirtualizedContainerService.HintSize="617,1735" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence DisplayName="Classify Document and Extract Document Data" sap:VirtualizedContainerService.HintSize="617,1735" sap2010:WorkflowViewState.IdRef="Sequence_3">
               <Sequence.Variables>
                 <Variable x:TypeArguments="uisad1:DocumentData" Name="classifiedDocument" />
               </Sequence.Variables>
@@ -232,9 +232,7 @@
                       <InvokeMethod.TargetObject>
                         <InArgument x:TypeArguments="njl:JArray">[jArr_AORDocumentDataResults]</InArgument>
                       </InvokeMethod.TargetObject>
-                      <InArgument x:TypeArguments="njl:JObject">
-                        <VisualBasicValue x:TypeArguments="njl:JObject" ExpressionText="JObject.FromObject(AORDocumentData.Data)" />
-                      </InArgument>
+                      <InArgument x:TypeArguments="njl:JObject">[JObject.FromObject(AORDocumentData.Data)]</InArgument>
                     </InvokeMethod>
                   </Sequence>
                 </If.Then>
