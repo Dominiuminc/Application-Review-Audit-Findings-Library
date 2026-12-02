@@ -12,8 +12,9 @@
     <x:Property Name="out_str_MIDSSN" Type="OutArgument(x:String)" />
     <x:Property Name="in_str_MoveIndate" Type="InArgument(x:String)" />
     <x:Property Name="in_State" Type="InArgument(x:String)" />
+    <x:Property Name="in_dict_StudentStatus" Type="InArgument(scg:Dictionary(x:String, x:String))" />
   </x:Members>
-  <sap:VirtualizedContainerService.HintSize>1975,14703</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>2385,14759</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -159,7 +160,7 @@
       <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap:VirtualizedContainerService.HintSize="1498,14558" sap2010:WorkflowViewState.IdRef="Sequence_3948">
+  <Sequence sap:VirtualizedContainerService.HintSize="1498,14694" sap2010:WorkflowViewState.IdRef="Sequence_3948">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1090,7 +1091,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <TryCatch DisplayName="Try Catch-MID" sap:VirtualizedContainerService.HintSize="1436,14240" sap2010:WorkflowViewState.IdRef="TryCatch_217">
+    <TryCatch DisplayName="Try Catch-MID" sap:VirtualizedContainerService.HintSize="1436,14376" sap2010:WorkflowViewState.IdRef="TryCatch_217">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1098,7 +1099,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <Sequence DisplayName="MemberInformationDocumentCheck" sap:VirtualizedContainerService.HintSize="1398,13364" sap2010:WorkflowViewState.IdRef="Sequence_3957">
+        <Sequence DisplayName="MemberInformationDocumentCheck" sap:VirtualizedContainerService.HintSize="1398,13500" sap2010:WorkflowViewState.IdRef="Sequence_3957">
           <Sequence.Variables>
             <Variable x:TypeArguments="sd:DataTable" Name="dt_FilteredMIDData" />
           </Sequence.Variables>
@@ -1108,7 +1109,7 @@
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <If Condition="[in_ClassificationResultsData IsNot Nothing AndAlso in_ClassificationResultsData.Columns.Count &gt; 0]" DisplayName="If Classification Results nothing" sap:VirtualizedContainerService.HintSize="1336,13112" sap2010:WorkflowViewState.IdRef="If_1230">
+          <If Condition="[in_ClassificationResultsData IsNot Nothing AndAlso in_ClassificationResultsData.Columns.Count &gt; 0]" DisplayName="If Classification Results nothing" sap:VirtualizedContainerService.HintSize="1336,13248" sap2010:WorkflowViewState.IdRef="If_1230">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1116,14 +1117,14 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <If.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1302,12690" sap2010:WorkflowViewState.IdRef="Sequence_4015">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1302,12826" sap2010:WorkflowViewState.IdRef="Sequence_4015">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:FilterDataTable DataTable="[in_ClassificationResultsData]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="1240,57" sap2010:WorkflowViewState.IdRef="FilterDataTable_65" OutputDataTable="[dt_FilteredMIDData]" SelectColumnsMode="Remove">
+                <ui:FilterDataTable DataTable="[in_ClassificationResultsData]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="1240,193" sap2010:WorkflowViewState.IdRef="FilterDataTable_65" OutputDataTable="[dt_FilteredMIDData]" SelectColumnsMode="Remove">
                   <ui:FilterDataTable.Filters>
                     <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
                       <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
@@ -1143,8 +1144,8 @@
                   </ui:FilterDataTable.SelectColumns>
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                 </ui:FilterDataTable>
@@ -1344,7 +1345,7 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                         </Assign>
-                        <If Condition="[int_MIDCount &gt;= in_arr_ICWMemberNames.Count - in_int_ICWNoLiveInAid - in_int_ICWUnbornChildCount]" DisplayName="If-MIDCountDoesNotMatch" sap:VirtualizedContainerService.HintSize="1082,561" sap2010:WorkflowViewState.IdRef="If_1208">
+                        <If Condition="[int_MIDCount &gt;= in_arr_ICWMemberNames.Count - in_int_ICWNoLiveInAid - in_int_ICWUnbornChildCount OrElse&#xD;&#xA;int_MIDCount &gt;= If(in_dict_StudentStatus Is Nothing, 0, in_dict_StudentStatus.Count) - in_int_ICWNoLiveInAid - in_int_ICWUnbornChildCount]" DisplayName="If-MIDCountDoesNotMatch" sap:VirtualizedContainerService.HintSize="1082,561" sap2010:WorkflowViewState.IdRef="If_1208">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1431,11 +1432,7 @@
                                             <Sequence.Variables>
                                               <Variable x:TypeArguments="s:DateTime" Name="dateTime_1" />
                                               <Variable x:TypeArguments="s:DateTime" Name="dateTime_2" />
-                                              <Variable x:TypeArguments="s:String[]" Name="arr_DateFormats">
-                                                <Variable.Default>
-                                                  <VisualBasicValue x:TypeArguments="s:String[]" ExpressionText="New String(){&quot;M/d/yyyy&quot;, &quot;M/d/yy&quot;, &quot;yyyy/M/d&quot;, &quot;MMddyyyy&quot;}" />
-                                                </Variable.Default>
-                                              </Variable>
+                                              <Variable x:TypeArguments="s:String[]" Default="[New String(){&quot;M/d/yyyy&quot;, &quot;M/d/yy&quot;, &quot;yyyy/M/d&quot;, &quot;MMddyyyy&quot;}]" Name="arr_DateFormats" />
                                               <Variable x:TypeArguments="x:String" Name="str_DOB1" />
                                               <Variable x:TypeArguments="x:String" Name="str_DOB2" />
                                             </Sequence.Variables>
@@ -1467,7 +1464,7 @@
                                                 </scg:List>
                                               </ui:MultipleAssign.AssignOperations>
                                             </ui:MultipleAssign>
-                                            <If Condition="[DateTime.TryParseExact(str_Dob1, arr_DateFormats, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, dateTime_1) AndAlso&#xD;&#xA;DateTime.TryParseExact(str_Dob2, arr_DateFormats, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, dateTime_2)]" DisplayName="If date from LLM and date from DU can be parsed" sap:VirtualizedContainerService.HintSize="479,438" sap2010:WorkflowViewState.IdRef="If_1231">
+                                            <If Condition="[DateTime.TryParseExact(str_Dob1, arr_DateFormats, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, dateTime_1) AndAlso&#xA;DateTime.TryParseExact(str_Dob2, arr_DateFormats, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, dateTime_2)]" DisplayName="If date from LLM and date from DU can be parsed" sap:VirtualizedContainerService.HintSize="479,438" sap2010:WorkflowViewState.IdRef="If_1231">
                                               <If.Then>
                                                 <Sequence DisplayName="Then: If date from LLM and date from DU can be parsed" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_4017">
                                                   <sap:WorkflowViewStateService.ViewState>
@@ -1895,7 +1892,7 @@
                                                             </Sequence>
                                                           </If.Else>
                                                         </If>
-                                                        <ui:LogMessage DisplayName="Log Message - updated JSON" sap:VirtualizedContainerService.HintSize="689,173" sap2010:WorkflowViewState.IdRef="LogMessage_137" Level="{x:Null}" Message="[&quot;MID JSON is updated with DU results:&quot; + vbCrLf + jObj_JSON.ToString]">
+                                                        <ui:LogMessage DisplayName="Log Message - updated JSON" sap:VirtualizedContainerService.HintSize="689,173" sap2010:WorkflowViewState.IdRef="LogMessage_137" Message="[&quot;MID JSON is updated with DU results:&quot; + vbCrLf + jObj_JSON.ToString]">
                                                           <sap:WorkflowViewStateService.ViewState>
                                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
