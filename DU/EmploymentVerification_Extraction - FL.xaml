@@ -7,7 +7,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1090,3521</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>809,3348</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>EmploymentVerification_Extraction___FL_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -125,7 +125,7 @@
       <AssemblyReference>ExtendedExtractionRe.EOnYo3tdr8I1WPjYZ47RCcF</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="EmploymentVerification_Extraction - FL" sap:VirtualizedContainerService.HintSize="750,3456" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="EmploymentVerification_Extraction - FL" sap:VirtualizedContainerService.HintSize="750,3283" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="njl:JArray" Name="jArr_EVDocumentDataResults" />
     </Sequence.Variables>
@@ -143,13 +143,13 @@
         <InArgument x:TypeArguments="njl:JArray">[New JArray()]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentFile" sap:VirtualizedContainerService.HintSize="688,2329" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_ArrImages]">
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentFile" sap:VirtualizedContainerService.HintSize="688,2156" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_ArrImages]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:String" Name="currentFile" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="654,2183" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="654,2010" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="upr:ILocalResource" Name="lRes_File" />
             </Sequence.Variables>
@@ -160,7 +160,7 @@
             </sap:WorkflowViewStateService.ViewState>
             <ui:LogMessage DisplayName="Log file processing update" sap:VirtualizedContainerService.HintSize="592,173" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[string.Format(&quot;Processing file: {0}&quot;, currentFile)]" />
             <ui:PathExists Exists="{x:Null}" DisplayName="CurrentFile Exists" sap:VirtualizedContainerService.HintSize="592,172" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[currentFile]" PathType="File" Resource="[lRes_File]" />
-            <Sequence DisplayName="Classify and Extract" sap:VirtualizedContainerService.HintSize="592,1750" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence DisplayName="Classify and Extract" sap:VirtualizedContainerService.HintSize="592,1577" sap2010:WorkflowViewState.IdRef="Sequence_3">
               <Sequence.Variables>
                 <Variable x:TypeArguments="uisad1:DocumentData" Name="classifiedDocument" />
               </Sequence.Variables>
@@ -179,8 +179,7 @@
                   </InArgument>
                 </p:ClassifyDocument.ProjectTag>
               </p:ClassifyDocument>
-              <ui:LogMessage DisplayName="Log Message: DU not bound yet" sap:VirtualizedContainerService.HintSize="530,173" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[string.Format(&quot;DU model FL_CSSC_EV_HHD_SCSC_1-0 is not bound in EmploymentVerification_Extraction - FL.xaml - skipping {0}&quot;, currentFile)]" />
-              <If Condition="[classifiedDocument.DocumentType.DisplayName = &quot;Acknowledgement of Receipt&quot;]" sap:VirtualizedContainerService.HintSize="530,1157" sap2010:WorkflowViewState.IdRef="If_2">
+              <If Condition="[classifiedDocument.DocumentType.DisplayName = &quot;Employment Verification&quot;]" sap:VirtualizedContainerService.HintSize="530,1157" sap2010:WorkflowViewState.IdRef="If_2">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -233,9 +232,7 @@
                       <InvokeMethod.TargetObject>
                         <InArgument x:TypeArguments="njl:JArray">[jArr_EVDocumentDataResults]</InArgument>
                       </InvokeMethod.TargetObject>
-                      <InArgument x:TypeArguments="njl:JObject">
-                        <VisualBasicValue x:TypeArguments="njl:JObject" ExpressionText="JObject.FromObject(EVDocumentData.Data)" />
-                      </InArgument>
+                      <InArgument x:TypeArguments="njl:JObject">[JObject.FromObject(EVDocumentData.Data)]</InArgument>
                     </InvokeMethod>
                   </Sequence>
                 </If.Then>
