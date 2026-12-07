@@ -17,7 +17,7 @@
     <x:Property Name="io_DTAuditFindings" Type="InOutArgument(sd:DataTable)" />
     <x:Property Name="in_dt_IncomeSourceDetails" Type="InArgument(sd:DataTable)" />
   </x:Members>
-  <sap:VirtualizedContainerService.HintSize>1361,5125</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>2385,10603</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -54,6 +54,7 @@
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
       <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Globalization</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -186,13 +187,18 @@
       <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Social Security Benefits Letter" sap:VirtualizedContainerService.HintSize="770,5060" sap2010:WorkflowViewState.IdRef="Sequence_4287">
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Social Security Benefits Letter" sap:VirtualizedContainerService.HintSize="856,10538" sap2010:WorkflowViewState.IdRef="Sequence_4287">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch-SocialSecurityBenefitsLetter" sap:VirtualizedContainerService.HintSize="708,4972" sap2010:WorkflowViewState.IdRef="TryCatch_242">
+    <TryCatch DisplayName="Try Catch-SocialSecurityBenefitsLetter" sap:VirtualizedContainerService.HintSize="794,10450" sap2010:WorkflowViewState.IdRef="TryCatch_242">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -200,7 +206,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <Sequence DisplayName="SocialSecurityBenefitsLetter" sap:VirtualizedContainerService.HintSize="670,4716" sap2010:WorkflowViewState.IdRef="Sequence_4184">
+        <Sequence DisplayName="SocialSecurityBenefitsLetter" sap:VirtualizedContainerService.HintSize="756,10094" sap2010:WorkflowViewState.IdRef="Sequence_4184">
           <Sequence.Variables>
             <Variable x:TypeArguments="x:String" Name="str_EmployeeName" />
             <Variable x:TypeArguments="x:String" Name="str_Date" />
@@ -213,7 +219,7 @@
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="608,175" sap2010:WorkflowViewState.IdRef="LogMessage_156" Message="[&quot;Started checking findings for &quot;+in_Config(&quot;SSBL&quot;).ToString]">
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="694,173" sap2010:WorkflowViewState.IdRef="LogMessage_156" Message="[&quot;Started checking findings for &quot;+in_Config(&quot;SSBL&quot;).ToString]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -221,7 +227,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:LogMessage>
-          <ui:MultipleAssign DisplayName="Set: str_EmployeeName, str_Date, str_MonthlyAmount" sap:VirtualizedContainerService.HintSize="608,211" sap2010:WorkflowViewState.IdRef="MultipleAssign_29">
+          <ui:MultipleAssign DisplayName="Set: str_EmployeeName, str_Date, str_MonthlyAmount" sap:VirtualizedContainerService.HintSize="694,210" sap2010:WorkflowViewState.IdRef="MultipleAssign_29">
             <ui:MultipleAssign.AssignOperations>
               <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_380">
@@ -257,7 +263,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:MultipleAssign>
-          <Sequence sap2010:Annotation.AnnotationText="For matching names from IAQ (Page 2) Income source" sap:VirtualizedContainerService.HintSize="608,1532" sap2010:WorkflowViewState.IdRef="Sequence_4288">
+          <Sequence sap2010:Annotation.AnnotationText="For matching names from IAQ (Page 2) Income source" sap:VirtualizedContainerService.HintSize="694,1528" sap2010:WorkflowViewState.IdRef="Sequence_4288">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="variable1" />
               <Variable x:TypeArguments="scg:List(ausam:NameMatchResult)" Name="list_MatchedNamesIAQ" />
@@ -271,7 +277,7 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="546,195" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
+            <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="546,193" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
               <ui:FilterDataTable.Filters>
                 <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
                   <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
@@ -290,7 +296,7 @@
                 </scg:List>
               </ui:FilterDataTable.SelectColumns>
             </ui:FilterDataTable>
-            <Assign sap:VirtualizedContainerService.HintSize="546,115" sap2010:WorkflowViewState.IdRef="Assign_897">
+            <Assign sap:VirtualizedContainerService.HintSize="546,114" sap2010:WorkflowViewState.IdRef="Assign_897">
               <Assign.To>
                 <OutArgument x:TypeArguments="s:String[]">[arr_SSBLMemberName]</OutArgument>
               </Assign.To>
@@ -298,7 +304,7 @@
                 <InArgument x:TypeArguments="s:String[]">[dt_IAQMatchingDoc.AsEnumerable().Select(Function(r) r("MemberName").ToString().Trim()).ToArray()]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="546,1071" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[dt_IAQMatchingDoc.AsEnumerable()]">
+            <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="546,1070" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[dt_IAQMatchingDoc.AsEnumerable()]">
               <ui:ForEach.Body>
                 <ActivityAction x:TypeArguments="sd:DataRow">
                   <ActivityAction.Argument>
@@ -349,7 +355,7 @@
               </ui:ForEach.Body>
             </ui:ForEach>
           </Sequence>
-          <ausas:FindAllMatches Candidates="[in_arr_ICWMemberNames]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="608,57" sap2010:WorkflowViewState.IdRef="FindAllMatches_12" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_EmployeeName]" Result="[list_ICWMatchedResults]">
+          <ausas:FindAllMatches Candidates="[in_arr_ICWMemberNames]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="694,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_12" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_EmployeeName]" Result="[list_ICWMatchedResults]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -357,7 +363,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ausas:FindAllMatches>
-          <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso list_ICWMatchedResults.Count&gt;0]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="608,575" sap2010:WorkflowViewState.IdRef="If_1243">
+          <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso list_ICWMatchedResults.Count&gt;0]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="694,574" sap2010:WorkflowViewState.IdRef="If_1243">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -392,7 +398,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <Switch x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Perform MoveInDate check only if it is monthly" DisplayName="Switch-LetterVersion" Expression="[in_jObj_JSON(&quot;DocumentInformation&quot;)(&quot;LetterVersion&quot;).ToString.ToLower]" sap:VirtualizedContainerService.HintSize="608,418" sap2010:WorkflowViewState.IdRef="Switch`1_26">
+          <Switch x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Perform MoveInDate check only if it is monthly" DisplayName="Switch-LetterVersion" Expression="[in_jObj_JSON(&quot;DocumentInformation&quot;)(&quot;LetterVersion&quot;).ToString.ToLower]" sap:VirtualizedContainerService.HintSize="694,408" sap2010:WorkflowViewState.IdRef="Switch`1_26">
             <Switch.Default>
               <Switch x:TypeArguments="x:Boolean" DisplayName="Switch: in_str_MoveIndate" Expression="[String.IsNullOrWhiteSpace(in_str_MoveIndate)]" sap:VirtualizedContainerService.HintSize="497,143" sap2010:WorkflowViewState.IdRef="Switch`1_28">
                 <TryCatch x:Key="False" DisplayName="Try Catch-CheckDateMoveIn" sap:VirtualizedContainerService.HintSize="203,25" sap2010:WorkflowViewState.IdRef="TryCatch_243">
@@ -546,7 +552,7 @@
               </TryCatch>
             </Switch>
           </Switch>
-          <If Condition="[in_jObj_JSON(&quot;OverPayment&quot;)(&quot;HasOverPayment&quot;).ToString.ToLower.Equals(&quot;true&quot;)]" DisplayName="If-OverPaymentTrue" sap:VirtualizedContainerService.HintSize="608,1125" sap2010:WorkflowViewState.IdRef="If_1244">
+          <If Condition="[in_jObj_JSON(&quot;OverPayment&quot;)(&quot;HasOverPayment&quot;).ToString.ToLower.Equals(&quot;true&quot;)]" DisplayName="If-OverPaymentTrue" sap:VirtualizedContainerService.HintSize="694,1116" sap2010:WorkflowViewState.IdRef="If_1244">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -554,14 +560,14 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <If.Then>
-              <Sequence DisplayName="Then: If-OverPaymentTrue" sap:VirtualizedContainerService.HintSize="416,300" sap2010:WorkflowViewState.IdRef="Sequence_4208">
+              <Sequence DisplayName="Then: If-OverPaymentTrue" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_4208">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;SSBL&quot;,&quot;PageNum&quot;,in_Config(&quot;SSBL_OverPayment&quot;).ToString,&quot;&quot;}]" DataTable="[io_DTAuditFindings]" DisplayName="Add Data Row-SSBL_OverPayment" sap:VirtualizedContainerService.HintSize="354,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1152">
+                <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;SSBL&quot;,&quot;PageNum&quot;,in_Config(&quot;SSBL_OverPayment&quot;).ToString,&quot;&quot;}]" DataTable="[io_DTAuditFindings]" DisplayName="Add Data Row-SSBL_OverPayment" sap:VirtualizedContainerService.HintSize="354,209" sap2010:WorkflowViewState.IdRef="AddDataRow_1152">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -571,14 +577,14 @@
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="512,654" sap2010:WorkflowViewState.IdRef="Sequence_4211">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="512,649" sap2010:WorkflowViewState.IdRef="Sequence_4211">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <If Condition="[Not in_jObj_JSON(&quot;OverPayment&quot;)(&quot;OverPaymentValue&quot;).ToString.ToLower.Equals(&quot;0&quot;)]" DisplayName="If-overpayment_valueIsnot0" sap:VirtualizedContainerService.HintSize="450,566" sap2010:WorkflowViewState.IdRef="If_1245">
+                <If Condition="[Not in_jObj_JSON(&quot;OverPayment&quot;)(&quot;OverPaymentValue&quot;).ToString.ToLower.Equals(&quot;0&quot;)]" DisplayName="If-overpayment_valueIsnot0" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_1245">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -586,14 +592,14 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <If.Then>
-                    <Sequence DisplayName="Then: If-overpayment_valueIsnot0" sap:VirtualizedContainerService.HintSize="416,300" sap2010:WorkflowViewState.IdRef="Sequence_4209">
+                    <Sequence DisplayName="Then: If-overpayment_valueIsnot0" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_4209">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;SSBL&quot;,&quot;PageNum&quot;,in_Config(&quot;SSBL_OverPayment&quot;).ToString,&quot;&quot;}]" DataTable="[io_DTAuditFindings]" DisplayName="Add Data Row-SSBLOverpayment" sap:VirtualizedContainerService.HintSize="354,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1158">
+                      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;SSBL&quot;,&quot;PageNum&quot;,in_Config(&quot;SSBL_OverPayment&quot;).ToString,&quot;&quot;}]" DataTable="[io_DTAuditFindings]" DisplayName="Add Data Row-SSBLOverpayment" sap:VirtualizedContainerService.HintSize="354,209" sap2010:WorkflowViewState.IdRef="AddDataRow_1158">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -603,7 +609,7 @@
                     </Sequence>
                   </If.Then>
                   <If.Else>
-                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,104" sap2010:WorkflowViewState.IdRef="Sequence_4210">
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,103" sap2010:WorkflowViewState.IdRef="Sequence_4210">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -615,7 +621,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Check If COLA Effective - Invoke Workflow File (Check If COLA Effective.xaml)" sap:VirtualizedContainerService.HintSize="608,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Utilities\Check If COLA Effective.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Check If COLA Effective - Invoke Workflow File (Check If COLA Effective.xaml)" sap:VirtualizedContainerService.HintSize="694,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Utilities\Check If COLA Effective.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="in_str_LetterVersion">[in_str_LetterVersion]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_str_BeginningMonth">[in_str_BeginningMonth]</InArgument>
@@ -634,14 +640,14 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:InvokeWorkflowFile>
-          <Switch x:TypeArguments="x:String" DisplayName="Switch-COLAEffectiveYes/No" Expression="[io_bool_ColaEffective.ToString.ToLower]" sap:VirtualizedContainerService.HintSize="608,192" sap2010:WorkflowViewState.IdRef="Switch`1_25">
+          <Switch x:TypeArguments="x:String" DisplayName="Switch-COLAEffectiveYes/No" Expression="[io_bool_ColaEffective.ToString.ToLower]" sap:VirtualizedContainerService.HintSize="694,5381" sap2010:WorkflowViewState.IdRef="Switch`1_25">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <If x:Key="false" Condition="[in_dt_ICWIncomeData.AsEnumerable().Any(Function(row) Convert.ToDecimal(row(&quot;VerifiedIncome&quot;).ToString().Trim()) = Convert.ToDecimal(if(String.IsNullOrEmpty(in_jObj_JSON(&quot;Benefits&quot;)(&quot;YearlyAmount&quot;).ToString()),&quot;0&quot;,in_jObj_JSON(&quot;Benefits&quot;)(&quot;YearlyAmount&quot;).ToString())))]" DisplayName="If-YearlyAmountMatchICW" sap:VirtualizedContainerService.HintSize="334,183" sap2010:WorkflowViewState.IdRef="If_1283">
+            <If x:Key="false" Condition="[in_dt_ICWIncomeData.AsEnumerable().Any(Function(row) Convert.ToDecimal(row(&quot;VerifiedIncome&quot;).ToString().Trim()) = Convert.ToDecimal(if(String.IsNullOrEmpty(in_jObj_JSON(&quot;Benefits&quot;)(&quot;YearlyAmount&quot;).ToString()),&quot;0&quot;,in_jObj_JSON(&quot;Benefits&quot;)(&quot;YearlyAmount&quot;).ToString())))]" DisplayName="If-YearlyAmountMatchICW" sap:VirtualizedContainerService.HintSize="450,538" sap2010:WorkflowViewState.IdRef="If_1283">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -676,14 +682,14 @@
                 </Sequence>
               </If.Else>
             </If>
-            <Sequence x:Key="true" DisplayName="Sequence-true" sap:VirtualizedContainerService.HintSize="416,209" sap2010:WorkflowViewState.IdRef="Sequence_4240">
+            <Sequence x:Key="true" DisplayName="Sequence-true" sap:VirtualizedContainerService.HintSize="654,4453" sap2010:WorkflowViewState.IdRef="Sequence_4240">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <If Condition="[in_bool_COLALetterExists]" DisplayName="If-ColaLetterPresent" sap:VirtualizedContainerService.HintSize="354,57" sap2010:WorkflowViewState.IdRef="If_1261">
+              <If Condition="[in_bool_COLALetterExists]" DisplayName="If-ColaLetterPresent" sap:VirtualizedContainerService.HintSize="592,1722" sap2010:WorkflowViewState.IdRef="If_1261">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -691,14 +697,14 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <If.Then>
-                  <Sequence DisplayName="Then: If-ColaLetterPresent" sap:VirtualizedContainerService.HintSize="416,136" sap2010:WorkflowViewState.IdRef="Sequence_4228">
+                  <Sequence DisplayName="Then: If-ColaLetterPresent" sap:VirtualizedContainerService.HintSize="550,1255" sap2010:WorkflowViewState.IdRef="Sequence_4228">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <TryCatch DisplayName="Try Catch-PressReleaseYear" sap:VirtualizedContainerService.HintSize="354,48" sap2010:WorkflowViewState.IdRef="TryCatch_239">
+                    <TryCatch DisplayName="Try Catch-PressReleaseYear" sap:VirtualizedContainerService.HintSize="488,1167" sap2010:WorkflowViewState.IdRef="TryCatch_239">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -706,15 +712,15 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                       <TryCatch.Try>
-                        <If Condition="[in_jarr_ColaLetters.Any(Function(l) DateTime.Now.AddYears(1).ToString(&quot;yyyy&quot;).Equals(l(&quot;PressReleaseYear&quot;).ToString))]" DisplayName="If-PressReleaseYearIsNextYear" sap:VirtualizedContainerService.HintSize="450,460" sap2010:WorkflowViewState.IdRef="If_1260">
+                        <If Condition="[in_jarr_ColaLetters.Any(Function(l) DateTime.Now.AddYears(1).ToString(&quot;yyyy&quot;).Equals(l(&quot;PressReleaseYear&quot;).ToString))]" DisplayName="If-PressReleaseYearIsNextYear" sap:VirtualizedContainerService.HintSize="450,538" sap2010:WorkflowViewState.IdRef="If_1260">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                           <If.Then>
-                            <Sequence DisplayName="Then: If-PressReleaseYearIsNextYear" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_4226">
+                            <Sequence DisplayName="Then: If-PressReleaseYearIsNextYear" sap:VirtualizedContainerService.HintSize="416,103" sap2010:WorkflowViewState.IdRef="Sequence_4226">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -728,13 +734,13 @@
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
                               <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;SSBL&quot;,&quot;PageNum&quot;,in_Config(&quot;SSBL_PressReleaseYearCheck&quot;).ToString,&quot;&quot;}]" DataTable="[io_DTAuditFindings]" DisplayName="Add Data Row-SSBL_PressReleaseYearCheck" sap:VirtualizedContainerService.HintSize="354,209" sap2010:WorkflowViewState.IdRef="AddDataRow_1160">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
@@ -744,7 +750,7 @@
                         </If>
                       </TryCatch.Try>
                       <TryCatch.Catches>
-                        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="454,22" sap2010:WorkflowViewState.IdRef="Catch`1_228">
+                        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="454,296" sap2010:WorkflowViewState.IdRef="Catch`1_228">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -755,7 +761,7 @@
                             <ActivityAction.Argument>
                               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                             </ActivityAction.Argument>
-                            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;SSBL&quot;,&quot;PageNum&quot;,&quot;Unable to validate a Finding: &quot;+in_Config(&quot;SSBL_PressReleaseYearCheck&quot;).ToString,exception.Message}]" DataTable="[io_DTAuditFindings]" DisplayName="Add Data Row-SSBL_PressReleaseYearCheck" sap:VirtualizedContainerService.HintSize="200,25" sap2010:WorkflowViewState.IdRef="AddDataRow_1161">
+                            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;SSBL&quot;,&quot;PageNum&quot;,&quot;Unable to validate a Finding: &quot;+in_Config(&quot;SSBL_PressReleaseYearCheck&quot;).ToString,exception.Message}]" DataTable="[io_DTAuditFindings]" DisplayName="Add Data Row-SSBL_PressReleaseYearCheck" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_1161">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -786,7 +792,7 @@
                   </Sequence>
                 </If.Else>
               </If>
-              <If Condition="[in_bool_COLACalcExists]" DisplayName="If-ColaCalcFormExists" sap:VirtualizedContainerService.HintSize="354,48" sap2010:WorkflowViewState.IdRef="If_1266">
+              <If Condition="[in_bool_COLACalcExists]" DisplayName="If-ColaCalcFormExists" sap:VirtualizedContainerService.HintSize="592,2643" sap2010:WorkflowViewState.IdRef="If_1266">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -794,7 +800,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <If.Then>
-                  <Sequence DisplayName="Then: If-ColaCalcFormExists" sap:VirtualizedContainerService.HintSize="512,364" sap2010:WorkflowViewState.IdRef="Sequence_4238">
+                  <Sequence DisplayName="Then: If-ColaCalcFormExists" sap:VirtualizedContainerService.HintSize="558,2185" sap2010:WorkflowViewState.IdRef="Sequence_4238">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="scg:List(ausam:NameMatchResult)" Name="list_NamesMatchedResults" />
                     </Sequence.Variables>
@@ -804,7 +810,7 @@
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ausas:FindAllMatches Candidates="[in_arr_COLACalcNames]" DisplayName="Find All Matches-ColacalcNames" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="FindAllMatches_14" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_EmployeeName]" Result="[list_NamesMatchedResults]">
+                    <ausas:FindAllMatches Candidates="[in_arr_COLACalcNames]" DisplayName="Find All Matches-ColacalcNames" sap:VirtualizedContainerService.HintSize="496,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_14" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_EmployeeName]" Result="[list_NamesMatchedResults]">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -812,7 +818,7 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </ausas:FindAllMatches>
-                    <If Condition="[list_NamesMatchedResults.Count&gt;0]" DisplayName="If-ApplicatNameMatch" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="If_1262">
+                    <If Condition="[list_NamesMatchedResults.Count&gt;0]" DisplayName="If-ApplicatNameMatch" sap:VirtualizedContainerService.HintSize="496,409" sap2010:WorkflowViewState.IdRef="If_1262">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -847,7 +853,7 @@
                         </Sequence>
                       </If.Else>
                     </If>
-                    <If Condition="[in_jarr_COLACalculations.Any(Function(x) Convert.ToDouble(x(&quot;RegularPayment&quot;).ToString) = Convert.ToDouble(str_MonthlyAmount))]" DisplayName="If-MonthlyAmountMatch" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="If_1263">
+                    <If Condition="[in_jarr_COLACalculations.Any(Function(x) Convert.ToDouble(x(&quot;RegularPayment&quot;).ToString) = Convert.ToDouble(str_MonthlyAmount))]" DisplayName="If-MonthlyAmountMatch" sap:VirtualizedContainerService.HintSize="496,570" sap2010:WorkflowViewState.IdRef="If_1263">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -875,7 +881,7 @@
                         </Sequence>
                       </If.Else>
                     </If>
-                    <If Condition="[in_jarr_COLACalculations.Any(Function(x) x(&quot;MIMonth&quot;).ToString.ToLower = DateTime.Parse(in_str_MoveIndate).AddMonths(1).ToString(&quot;MMMM&quot;).ToString.ToLower)]" DisplayName="If-MIMonthMatchMonthAfterMoveIn" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="If_1264">
+                    <If Condition="[in_jarr_COLACalculations.Any(Function(x) x(&quot;MIMonth&quot;) IsNot Nothing AndAlso DateTime.ParseExact(x(&quot;MIMonth&quot;).ToString.Trim, {&quot;MMMM&quot;, &quot;MMM&quot;}, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None).Month = DateTime.Parse(in_str_MoveIndate, System.Globalization.CultureInfo.InvariantCulture).AddMonths(If(DateTime.Parse(in_str_MoveIndate, System.Globalization.CultureInfo.InvariantCulture).Month = 12, 0, 1)).Month)]" DisplayName="If-MIMonthMatchMonthAfterMoveIn" sap:VirtualizedContainerService.HintSize="496,570" sap2010:WorkflowViewState.IdRef="If_1264">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -909,7 +915,7 @@
                         </Sequence>
                       </If.Else>
                     </If>
-                    <Sequence DisplayName="CheckTotalPerYearFromCalcwithVerifiedIncome" sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="Sequence_4186">
+                    <Sequence DisplayName="CheckTotalPerYearFromCalcwithVerifiedIncome" sap:VirtualizedContainerService.HintSize="496,273" sap2010:WorkflowViewState.IdRef="Sequence_4186">
                       <Sequence.Variables>
                         <Variable x:TypeArguments="scg:List(x:Double)" Name="list_TotalPerYears" />
                       </Sequence.Variables>
@@ -928,7 +934,7 @@
                         </Assign.Value>
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                       </Assign>
@@ -990,7 +996,7 @@
               </If>
             </Sequence>
           </Switch>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="608,166" sap2010:WorkflowViewState.IdRef="LogMessage_157" Message="[&quot;Ended checking findings for &quot;+in_Config(&quot;SSBL&quot;).ToString]">
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="694,164" sap2010:WorkflowViewState.IdRef="LogMessage_157" Message="[&quot;Ended checking findings for &quot;+in_Config(&quot;SSBL&quot;).ToString]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
