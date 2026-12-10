@@ -15,7 +15,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1401,70286</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>2385,72941</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Certification_Questionnaire___AZ_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -137,6 +137,10 @@
       <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Platform</AssemblyReference>
       <AssemblyReference>UiPath.DocumentProcessing.Contracts</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <sap:WorkflowViewStateService.ViewState>
@@ -144,7 +148,7 @@
       <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="Certification_Questionnaire___AZ" sap:VirtualizedContainerService.HintSize="1411,70221" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Certification_Questionnaire___AZ" sap:VirtualizedContainerService.HintSize="1695,72876" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dt_FilteredCQData" />
     </Sequence.Variables>
@@ -153,7 +157,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log message at the start of checking findings" sap:VirtualizedContainerService.HintSize="1349,173" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Started checking findings for &quot;+in_Config(&quot;CQ&quot;).ToString]">
+    <ui:LogMessage DisplayName="Log message at the start of checking findings" sap:VirtualizedContainerService.HintSize="1633,173" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Started checking findings for &quot;+in_Config(&quot;CQ&quot;).ToString]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -161,15 +165,15 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:LogMessage>
-    <If Condition="[in_dt_ClassifResultsData IsNot Nothing AndAlso&#xA;in_dt_ClassifResultsData.RowCount &gt; 0]" DisplayName="If Classification Results Data Table is not empty" sap:VirtualizedContainerService.HintSize="1349,69960" sap2010:WorkflowViewState.IdRef="If_15">
+    <If Condition="[in_dt_ClassifResultsData IsNot Nothing AndAlso&#xA;in_dt_ClassifResultsData.RowCount &gt; 0]" DisplayName="If Classification Results Data Table is not empty" sap:VirtualizedContainerService.HintSize="1633,72615" sap2010:WorkflowViewState.IdRef="If_15">
       <If.Then>
-        <Sequence DisplayName="Then: If Classification Results Data Table is not empty" sap:VirtualizedContainerService.HintSize="1315,69545" sap2010:WorkflowViewState.IdRef="Sequence_48">
+        <Sequence DisplayName="Then: If Classification Results Data Table is not empty" sap:VirtualizedContainerService.HintSize="1599,72200" sap2010:WorkflowViewState.IdRef="Sequence_48">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:FilterDataTable DataTable="[in_dt_ClassifResultsData]" DisplayName="Filter data table by classification result" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="1253,193" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dt_FilteredCQData]" SelectColumnsMode="Remove">
+          <ui:FilterDataTable DataTable="[in_dt_ClassifResultsData]" DisplayName="Filter data table by classification result" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="1537,193" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dt_FilteredCQData]" SelectColumnsMode="Remove">
             <ui:FilterDataTable.Filters>
               <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
                 <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
@@ -194,7 +198,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:FilterDataTable>
-          <TryCatch DisplayName="Check if filtered CQ data exists" sap:VirtualizedContainerService.HintSize="1253,69264" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+          <TryCatch DisplayName="Check if filtered CQ data exists" sap:VirtualizedContainerService.HintSize="1537,71919" sap2010:WorkflowViewState.IdRef="TryCatch_1">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -202,8 +206,8 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <TryCatch.Try>
-              <Switch x:TypeArguments="x:Boolean" DisplayName="Check if CQ data exists" Expression="[dt_FilteredCQData.RowCount &gt; 0 AndAlso&#xA;dt_FilteredCQData IsNot Nothing]" sap:VirtualizedContainerService.HintSize="1215,68385" sap2010:WorkflowViewState.IdRef="Switch`1_1">
-                <Sequence x:Key="True" DisplayName="Log CQ existence and build a data table" sap:VirtualizedContainerService.HintSize="1175,68077" sap2010:WorkflowViewState.IdRef="Sequence_2">
+              <Switch x:TypeArguments="x:Boolean" DisplayName="Check if CQ data exists" Expression="[dt_FilteredCQData.RowCount &gt; 0 AndAlso&#xA;dt_FilteredCQData IsNot Nothing]" sap:VirtualizedContainerService.HintSize="1499,71040" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                <Sequence x:Key="True" DisplayName="Log CQ existence and build a data table" sap:VirtualizedContainerService.HintSize="1459,70624" sap2010:WorkflowViewState.IdRef="Sequence_2">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="sd:DataTable" Name="dt_IncomeSources" />
                     <Variable x:TypeArguments="njl:JArray" Name="jArr_ExtResults" />
@@ -510,7 +514,7 @@
                       <InArgument x:TypeArguments="s:String[]">[New String(){}]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:WriteTextFile File="{x:Null}" Output="{x:Null}" DisplayName="Write Text File - CQ JSON DU" FileName="[Path.GetDirectoryName(list_ImageFiles(0))+&quot;\&quot;+Path.GetFileNameWithoutExtension(in_str_PromptsFolder+&quot;CQ_Prompt.txt&quot;)+&quot;_DU_JSON.txt&quot;]" sap:VirtualizedContainerService.HintSize="1113,176" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[jArr_ExtResults.ToString]">
+                  <ui:WriteTextFile File="{x:Null}" Output="{x:Null}" DisplayName="Write Text File - CQ JSON DU" FileName="[Path.GetDirectoryName(list_ImageFiles(0))+&quot;\&quot;+Path.GetFileNameWithoutExtension(in_str_PromptsFolder+&quot;CQ_Prompt.txt&quot;)+&quot;_DU_JSON.txt&quot;]" sap:VirtualizedContainerService.HintSize="1397,175" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[jArr_ExtResults.ToString]">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -518,13 +522,13 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:WriteTextFile>
-                  <ui:ForEach x:TypeArguments="njl:JObject" CurrentIndex="{x:Null}" DisplayName="Iterate through JObjects in an array." sap:VirtualizedContainerService.HintSize="1113,59505" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[jArr_ExtResults]">
+                  <ui:ForEach x:TypeArguments="njl:JObject" CurrentIndex="{x:Null}" DisplayName="Iterate through JObjects in an array." sap:VirtualizedContainerService.HintSize="1397,62053" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[jArr_ExtResults]">
                     <ui:ForEach.Body>
                       <ActivityAction x:TypeArguments="njl:JObject">
                         <ActivityAction.Argument>
                           <DelegateInArgument x:TypeArguments="njl:JObject" Name="currentJObject" />
                         </ActivityAction.Argument>
-                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1079,59358" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1363,61907" sap2010:WorkflowViewState.IdRef="Sequence_4">
                           <Sequence.Variables>
                             <Variable x:TypeArguments="njl:JObject" Name="jObj_JSON" />
                             <Variable x:TypeArguments="ausam:NameMatchResult" Name="FindBestMatchResult" />
@@ -534,7 +538,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Assign DisplayName="Assign JObject value" sap:VirtualizedContainerService.HintSize="1017,115" sap2010:WorkflowViewState.IdRef="Assign_3">
+                          <Assign DisplayName="Assign JObject value" sap:VirtualizedContainerService.HintSize="1301,114" sap2010:WorkflowViewState.IdRef="Assign_3">
                             <Assign.To>
                               <OutArgument x:TypeArguments="njl:JObject">[jObj_JSON]</OutArgument>
                             </Assign.To>
@@ -542,8 +546,8 @@
                               <InArgument x:TypeArguments="njl:JObject">[currentJObject]</InArgument>
                             </Assign.Value>
                           </Assign>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch based on questionnaire count" Expression="[int_NoOfQuestionnaires &lt; in_int_ICWNoOfAdults]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_2">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQExists&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ error details to audit findings DataTable" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_4">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch based on questionnaire count" Expression="[int_NoOfQuestionnaires &lt; in_int_ICWNoOfAdults]" sap:VirtualizedContainerService.HintSize="1301,546" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQExists&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ error details to audit findings DataTable" sap:VirtualizedContainerService.HintSize="336,186" sap2010:WorkflowViewState.IdRef="AddDataRow_4">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -552,8 +556,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Check if JSON name field is empty" Expression="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_3">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Name&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ name error details to audit findings." sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_5">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Check if JSON name field is empty" Expression="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="1301,546" sap2010:WorkflowViewState.IdRef="Switch`1_3">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Name&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ name error details to audit findings." sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_5">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -562,7 +566,7 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Check if JSON UnitNumber is empty" Expression="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;UnitNumber&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_4">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Check if JSON UnitNumber is empty" Expression="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;UnitNumber&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="1301,272" sap2010:WorkflowViewState.IdRef="Switch`1_4">
                             <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_UnitNumber&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ UnitNumber error details to audit findings." sap:VirtualizedContainerService.HintSize="338,189" sap2010:WorkflowViewState.IdRef="AddDataRow_6">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -767,27 +771,27 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q3 income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question3&quot;)(&quot;Question3Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_89">
-                            <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" x:Key="True" DisplayName="For Each type - Q3 Income Type" sap:VirtualizedContainerService.HintSize="450,415" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[jObj_JSON.SelectTokens(&quot;IncomeInformation.Question3.Types[*]&quot;)]">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q3 income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question3&quot;)(&quot;Question3Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1301,731" sap2010:WorkflowViewState.IdRef="Switch`1_89">
+                            <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" x:Key="True" DisplayName="For Each type - Q3 Income Type" sap:VirtualizedContainerService.HintSize="450,411" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[jObj_JSON.SelectTokens(&quot;IncomeInformation.Question3.Types[*]&quot;)]">
                               <ui:ForEach.Body>
                                 <ActivityAction x:TypeArguments="njl:JToken">
                                   <ActivityAction.Argument>
                                     <DelegateInArgument x:TypeArguments="njl:JToken" Name="type" />
                                   </ActivityAction.Argument>
-                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,300" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_10">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString,&#xA;&quot;Self-Employment&quot;,&#xA;If(String.IsNullOrWhiteSpace(type(&quot;TypeName&quot;).ToString), &quot; &quot;, type(&quot;TypeName&quot;).ToString),&#xA;type(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q3 income type" sap:VirtualizedContainerService.HintSize="354,212" sap2010:WorkflowViewState.IdRef="AddDataRow_94" />
+                                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString,&#xA;&quot;Self-Employment&quot;,&#xA;If(String.IsNullOrWhiteSpace(type(&quot;TypeName&quot;).ToString), &quot; &quot;, type(&quot;TypeName&quot;).ToString),&#xA;type(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q3 income type" sap:VirtualizedContainerService.HintSize="354,209" sap2010:WorkflowViewState.IdRef="AddDataRow_94" />
                                   </Sequence>
                                 </ActivityAction>
                               </ui:ForEach.Body>
                             </ui:ForEach>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q4 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;Question4Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;Question4Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_17">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q4NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q4 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_20">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q4 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;Question4Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;Question4Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_17">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q4NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q4 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_20">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -796,8 +800,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q4_Yes check" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;Question4Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;((jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Wages&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Salary&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;OvertimePay&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Comissions&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Tips&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;CashTips&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Bonuses&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;OtherComp&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;)) Or&#xA;jObj_JSON.SelectTokens(&quot;IncomeInformation.Question4.Employers[*]&quot;).Any(Function(t) String.IsNullOrWhiteSpace(t.Value(Of String)(&quot;EmployerName&quot;))) Or&#xA;jObj_JSON.SelectTokens(&quot;IncomeInformation.Question4.Employers[*]&quot;).Any(Function(t) CInt(t(&quot;GrossIncome&quot;)) &lt;= 0))]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_78">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q4Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ_Q4Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_82">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q4_Yes check" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;Question4Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xD;&#xA;((jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Wages&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xD;&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Salary&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xD;&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;OvertimePay&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xD;&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Comissions&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xD;&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Tips&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xD;&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;CashTips&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xD;&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;Bonuses&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xD;&#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;PayType&quot;)(&quot;OtherComp&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;)) Or&#xD;&#xA;jObj_JSON.SelectTokens(&quot;IncomeInformation.Question4.Employers[*]&quot;).Any(Function(t) String.IsNullOrWhiteSpace(t.Value(Of String)(&quot;EmployerName&quot;))) Or&#xD;&#xA;jObj_JSON.SelectTokens(&quot;IncomeInformation.Question4.Employers[*]&quot;).Any(Function(t) Double.Parse(t(&quot;GrossIncome&quot;).ToString.Replace(&quot;$&quot;, &quot;&quot;).Replace(&quot;,&quot;, &quot;&quot;).Trim, Globalization.CultureInfo.InvariantCulture) &lt;= 0))]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_78">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q4Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ_Q4Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_82">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -806,20 +810,20 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q4 income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;Question4Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1017,738" sap2010:WorkflowViewState.IdRef="Switch`1_90">
-                            <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" x:Key="True" DisplayName="For Each employer - Q4 Income Type" sap:VirtualizedContainerService.HintSize="450,415" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[jObj_JSON.SelectTokens(&quot;IncomeInformation.Question4.Employers[*]&quot;)]">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q4 income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question4&quot;)(&quot;Question4Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1301,731" sap2010:WorkflowViewState.IdRef="Switch`1_90">
+                            <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" x:Key="True" DisplayName="For Each employer - Q4 Income Type" sap:VirtualizedContainerService.HintSize="450,411" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[jObj_JSON.SelectTokens(&quot;IncomeInformation.Question4.Employers[*]&quot;)]">
                               <ui:ForEach.Body>
                                 <ActivityAction x:TypeArguments="njl:JToken">
                                   <ActivityAction.Argument>
                                     <DelegateInArgument x:TypeArguments="njl:JToken" Name="employer" />
                                   </ActivityAction.Argument>
-                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,300" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_11">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString,&#xA;&quot;Employment&quot;,&#xA;If(String.IsNullOrWhiteSpace(employer(&quot;EmployerName&quot;).ToString), &quot;&quot;, employer(&quot;EmployerName&quot;).ToString),&#xA;employer(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q4 income type" sap:VirtualizedContainerService.HintSize="354,212" sap2010:WorkflowViewState.IdRef="AddDataRow_95" />
+                                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString,&#xA;&quot;Employment&quot;,&#xA;If(String.IsNullOrWhiteSpace(employer(&quot;EmployerName&quot;).ToString), &quot;&quot;, employer(&quot;EmployerName&quot;).ToString),&#xA;employer(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q4 income type" sap:VirtualizedContainerService.HintSize="354,209" sap2010:WorkflowViewState.IdRef="AddDataRow_95" />
                                   </Sequence>
                                 </ActivityAction>
                               </ui:ForEach.Body>
@@ -1073,11 +1077,11 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q11 Income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question11&quot;)(&quot;Question11Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_97">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString, &quot;Lottery Winnings&quot;,&#xA;&quot; &quot;, &#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question11&quot;)(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q11 income type" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_103" />
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q11 Income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question11&quot;)(&quot;Question11Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_97">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString, &quot;Lottery Winnings&quot;,&#xA;&quot; &quot;, &#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question11&quot;)(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q11 income type" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_103" />
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q12 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;Question12Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;Question12Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_27">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q12NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q12 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_30">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q12 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;Question12Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;Question12Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_27">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q12NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q12 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_30">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1086,8 +1090,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q12 checkbox and gross income" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;Question12Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_43">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q12Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q12_Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_62">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q12 checkbox and gross income" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;Question12Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_43">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q12Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q12_Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_62">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1096,11 +1100,11 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q12 Income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;Question12Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_98">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString, &quot;Public Assistance&quot;,&#xA;&quot; &quot;, &#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q12 income type" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_104" />
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q12 Income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;Question12Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_98">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString, &quot;Public Assistance&quot;,&#xA;&quot; &quot;, &#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question12&quot;)(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q12 income type" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_104" />
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q13 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13TopCheckbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13TopCheckbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_28">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q13NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q13 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_31">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q13 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13TopCheckbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13TopCheckbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_28">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q13NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q13 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_31">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1109,8 +1113,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income Q13 checkbox value for invalid answers for Yes" Expression="[(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13TopCheckbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;(CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;PersonsSupported&quot;).ToString) &lt;= 0 Or&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0)) Or&#xA;(Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13BottomCheckbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13BottomCheckbox&quot;).ToString.ToLower.Equals(&quot;no&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13NA&quot;).ToString.ToLower.Equals(&quot;false&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13NA&quot;).ToString.ToLower.Equals(&quot;true&quot;)) Or&#xA;(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13BottomCheckbox&quot;).ToString.ToLower.Equals(&quot;no&quot;) AndAlso&#xA;String.IsNullOrWhiteSpace(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;NoClarification&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_44">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q13Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q13 Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_63">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income Q13 checkbox value for invalid answers for Yes" Expression="[(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13TopCheckbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;(CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;PersonsSupported&quot;).ToString) &lt;= 0 Or&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0)) Or&#xA;(Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13BottomCheckbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13BottomCheckbox&quot;).ToString.ToLower.Equals(&quot;no&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13NA&quot;).ToString.ToLower.Equals(&quot;false&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13NA&quot;).ToString.ToLower.Equals(&quot;true&quot;)) Or&#xA;(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13BottomCheckbox&quot;).ToString.ToLower.Equals(&quot;no&quot;) AndAlso&#xA;String.IsNullOrWhiteSpace(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;NoClarification&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_44">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q13Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q13 Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_63">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1119,11 +1123,11 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q13 Income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13TopCheckbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_99">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString, &quot;Child Support&quot;,&#xA;&quot; &quot;, &#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q13 income type" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_105" />
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q13 Income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;Question13TopCheckbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_99">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString, &quot;Child Support&quot;,&#xA;&quot; &quot;, &#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question13&quot;)(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q13 income type" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_105" />
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q14 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;Question14Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;Question14Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_29">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q14NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q14 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_32">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q14 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;Question14Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;Question14Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_29">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q14NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q14 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_32">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1132,8 +1136,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate Q14 checkbox and gross income" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;Question14Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_45">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q14Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q14 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_64">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate Q14 checkbox and gross income" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;Question14Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_45">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q14Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q14 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_64">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1142,11 +1146,11 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q14 Income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;Question14Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_100">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString, &quot;Alimony&quot;,&#xA;&quot; &quot;, &#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q14 income type" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_106" />
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q14 Income type" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;Question14Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_100">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{jObj_JSON(&quot;ApplicationInformation&quot;)(&quot;Name&quot;).ToString, &quot;Alimony&quot;,&#xA;&quot; &quot;, &#xA;jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question14&quot;)(&quot;GrossIncome&quot;).ToString}]" DataTable="[dt_IncomeSources]" DisplayName="Add Data Row - Q14 income type" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_106" />
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q15 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question15&quot;)(&quot;Question15Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question15&quot;)(&quot;Question15Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_30">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q15NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q15 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_33">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q15 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question15&quot;)(&quot;Question15Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question15&quot;)(&quot;Question15Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_30">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q15NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q15 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_33">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1155,8 +1159,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q15_Yes check" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question15&quot;)(&quot;Question15Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;(jObj_JSON.SelectTokens(&quot;IncomeInformation.Question15.FundSources[*]&quot;).Any(Function(t) String.IsNullOrWhiteSpace(t.Value(Of String)(&quot;SourceName&quot;))) Or&#xA;jObj_JSON.SelectTokens(&quot;IncomeInformation.Question15.FundSources[*]&quot;).Any(Function(t) CInt(t(&quot;GrossIncome&quot;)) &lt;= 0))]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_80">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q15Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ_Q15Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_85">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q15_Yes check" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question15&quot;)(&quot;Question15Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;(jObj_JSON.SelectTokens(&quot;IncomeInformation.Question15.FundSources[*]&quot;).Any(Function(t) String.IsNullOrWhiteSpace(t.Value(Of String)(&quot;SourceName&quot;))) Or&#xA;jObj_JSON.SelectTokens(&quot;IncomeInformation.Question15.FundSources[*]&quot;).Any(Function(t) CInt(t(&quot;GrossIncome&quot;)) &lt;= 0))]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_80">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q15Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ_Q15Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_85">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1165,8 +1169,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q16 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question16&quot;)(&quot;Question16Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question16&quot;)(&quot;Question16Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_31">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q16NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q16 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_34">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q16 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question16&quot;)(&quot;Question16Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question16&quot;)(&quot;Question16Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_31">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q16NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q16 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_34">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1175,8 +1179,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate Q16 income information checkbox and gross income" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question16&quot;)(&quot;Question16Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question16&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_46">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q16Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q16 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_65">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate Q16 income information checkbox and gross income" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question16&quot;)(&quot;Question16Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question16&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_46">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q16Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q16 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_65">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1185,8 +1189,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q17 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question17&quot;)(&quot;Question17Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question17&quot;)(&quot;Question17Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_32">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q17NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q17 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_35">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q17 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question17&quot;)(&quot;Question17Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question17&quot;)(&quot;Question17Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_32">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q17NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q17 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_35">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1195,8 +1199,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q17 checkbox and gross income value" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question17&quot;)(&quot;Question17Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question17&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0]" sap:VirtualizedContainerService.HintSize="1017,552" sap2010:WorkflowViewState.IdRef="Switch`1_47">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q17Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q17 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_66">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q17 checkbox and gross income value" Expression="[jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question17&quot;)(&quot;Question17Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;CInt(jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question17&quot;)(&quot;GrossIncome&quot;).ToString) &lt;= 0]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_47">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q17Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q17 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_66">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1205,8 +1209,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q18 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question18&quot;)(&quot;Question18Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question18&quot;)(&quot;Question18Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,552" sap2010:WorkflowViewState.IdRef="Switch`1_33">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q18NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q18 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_36">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q18 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question18&quot;)(&quot;Question18Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question18&quot;)(&quot;Question18Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,506" sap2010:WorkflowViewState.IdRef="Switch`1_33">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q18NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q18 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_36">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1215,8 +1219,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q19 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question19&quot;)(&quot;Question19Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question19&quot;)(&quot;Question19Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_34">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q19NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q19 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_37">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate income information Q19 checkbox value" Expression="[Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question19&quot;)(&quot;Question19Checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;IncomeInformation&quot;)(&quot;Question19&quot;)(&quot;Question19Checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,546" sap2010:WorkflowViewState.IdRef="Switch`1_34">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q19NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q19 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_37">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1225,8 +1229,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate asset information Q20 checkbox value" Expression="[Not jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;Question20checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;Question20checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_35">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q20NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q20 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_38">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate asset information Q20 checkbox value" Expression="[Not jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;Question20checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;Not jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;Question20checkbox&quot;).ToString.ToLower.Equals(&quot;no&quot;)]" sap:VirtualizedContainerService.HintSize="1301,546" sap2010:WorkflowViewState.IdRef="Switch`1_35">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q20NotYesNo&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ Q20 error details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_38">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1235,8 +1239,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate asset information Q20 checkbox and account details." Expression="[jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;Question20checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xA;(CInt(jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;AccountsHeld&quot;).ToString) &lt;= 0 Or&#xA;(jObj_JSON.SelectTokens(&quot;AssetInformation.Question20.Accounts[*]&quot;).Any(Function(t) String.IsNullOrWhiteSpace(t.Value(Of String)(&quot;Name&quot;))) Or&#xA;jObj_JSON.SelectTokens(&quot;AssetInformation.Question20.Accounts[*]&quot;).Any(Function(t) String.IsNullOrWhiteSpace(t.Value(Of String)(&quot;InterestRate&quot;))) Or&#xA;jObj_JSON.SelectTokens(&quot;AssetInformation.Question20.Accounts[*]&quot;).Any(Function(t) CInt(t(&quot;Balance&quot;)) &lt;= 0)))]" sap:VirtualizedContainerService.HintSize="1017,512" sap2010:WorkflowViewState.IdRef="Switch`1_81">
-                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q20Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ_Q20Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_86">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Evaluate asset information Q20 checkbox and account details." Expression="[jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;Question20checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;) AndAlso&#xD;&#xA;(CInt(jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;AccountsHeld&quot;).ToString) &lt;= 0 Or&#xD;&#xA;(jObj_JSON.SelectTokens(&quot;AssetInformation.Question20.Accounts[*]&quot;).Any(Function(t) String.IsNullOrWhiteSpace(t.Value(Of String)(&quot;Name&quot;))) Or&#xD;&#xA;jObj_JSON.SelectTokens(&quot;AssetInformation.Question20.Accounts[*]&quot;).Any(Function(t) String.IsNullOrWhiteSpace(t.Value(Of String)(&quot;InterestRate&quot;))) Or&#xD;&#xA;jObj_JSON.SelectTokens(&quot;AssetInformation.Question20.Accounts[*]&quot;).Any(Function(t) Val(System.Text.RegularExpressions.Regex.Replace(t(&quot;Balance&quot;).ToString, &quot;[^0-9.\-]&quot;, &quot;&quot;)) &lt;= 0)))]" sap:VirtualizedContainerService.HintSize="1301,546" sap2010:WorkflowViewState.IdRef="Switch`1_81">
+                            <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CQ&quot;, &quot;PageNum&quot;, in_Config(&quot;CQ_Q20Yes&quot;).ToString, &quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CQ_Q20Yes details to audit findings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_86">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -1245,8 +1249,8 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:AddDataRow>
                           </Switch>
-                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q20 asset type" Expression="[jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;Question20checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1017,274" sap2010:WorkflowViewState.IdRef="Switch`1_101">
-                            <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" x:Key="True" DisplayName="For Each account - Q20 asset type" sap:VirtualizedContainerService.HintSize="450,415" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[jObj_JSON.SelectTokens(&quot;AssetInformation.Question20.Accounts[*]&quot;)]">
+                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch Q20 asset type" Expression="[jObj_JSON(&quot;AssetInformation&quot;)(&quot;Question20&quot;)(&quot;Question20checkbox&quot;).ToString.ToLower.Equals(&quot;yes&quot;)]" sap:VirtualizedContainerService.HintSize="1301,734" sap2010:WorkflowViewState.IdRef="Switch`1_101">
+                            <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" x:Key="True" DisplayName="For Each account - Q20 asset type" sap:VirtualizedContainerService.HintSize="450,414" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[jObj_JSON.SelectTokens(&quot;AssetInformation.Question20.Accounts[*]&quot;)]">
                               <ui:ForEach.Body>
                                 <ActivityAction x:TypeArguments="njl:JToken">
                                   <ActivityAction.Argument>
