@@ -9,7 +9,7 @@
     <x:Property Name="in_dt_ICWIncomeData" Type="InArgument(sd:DataTable)" />
     <x:Property Name="out_bool_PensionDoesNotExist" Type="OutArgument(x:Boolean)" />
   </x:Members>
-  <sap:VirtualizedContainerService.HintSize>1090,7626</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1396,7626</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -330,8 +330,8 @@
                                   </If.Else>
                                 </If>
                               </Sequence>
-                              <Switch x:TypeArguments="x:Boolean" DisplayName="Switch: in_str_MoveIndate check" Expression="[String.IsNullOrWhiteSpace(in_str_MoveIndate)]" sap:VirtualizedContainerService.HintSize="550,1424" sap2010:WorkflowViewState.IdRef="Switch`1_1">
-                                <TryCatch x:Key="False" DisplayName="Try Catch-DatecheckMoveIn" sap:VirtualizedContainerService.HintSize="488,1104" sap2010:WorkflowViewState.IdRef="TryCatch_217">
+                              <Switch x:TypeArguments="x:Boolean" DisplayName="Switch: in_str_MoveIndate check" Expression="[Not String.IsNullOrWhiteSpace(in_str_MoveIndate) AndAlso&#xD;&#xA;Not String.IsNullOrWhiteSpace(str_Date)]" sap:VirtualizedContainerService.HintSize="550,1424" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                                <TryCatch x:Key="True" DisplayName="Try Catch-DatecheckMoveIn" sap:VirtualizedContainerService.HintSize="488,1104" sap2010:WorkflowViewState.IdRef="TryCatch_217">
                                   <TryCatch.Try>
                                     <If Condition="[CDate(str_Date)&gt;=CDate(in_str_MoveIndate).AddDays(-120)]" DisplayName="If-checkdate&gt;120MoveInDay" sap:VirtualizedContainerService.HintSize="450,538" sap2010:WorkflowViewState.IdRef="If_1188">
                                       <If.Then>
