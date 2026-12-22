@@ -534,7 +534,7 @@
                                       <x:Boolean x:Key="IsPinned">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <Switch x:TypeArguments="x:String" DisplayName="SwitchHaveNonNecessaryPersonalProperty" Expression="[jObj_ASCDocumentExtractionResults(&quot;HaveNonNecessaryPersonalProperty&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="868,581" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+                                  <Switch x:TypeArguments="x:String" DisplayName="SwitchHaveNonNecessaryPersonalProperty" Expression="[If(jObj_ASCDocumentExtractionResults.SelectToken(&quot;HaveNonNecessaryPersonalProperty.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="868,581" sap2010:WorkflowViewState.IdRef="Switch`1_2">
                                     <Switch.Default>
                                       <Assign DisplayName="Assign-HasNNPP" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_988">
                                         <Assign.To>
@@ -568,7 +568,7 @@
                                       </Assign.Value>
                                     </Assign>
                                   </Switch>
-                                  <Switch x:TypeArguments="x:String" DisplayName="SwitchHaveRealProperty" Expression="[jObj_ASCDocumentExtractionResults(&quot;HaveRealProperty&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="868,581" sap2010:WorkflowViewState.IdRef="Switch`1_13">
+                                  <Switch x:TypeArguments="x:String" DisplayName="SwitchHaveRealProperty" Expression="[If(jObj_ASCDocumentExtractionResults.SelectToken(&quot;HaveRealProperty.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="868,581" sap2010:WorkflowViewState.IdRef="Switch`1_13">
                                     <Switch.Default>
                                       <Assign DisplayName="Assign-HaveRealProperty" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_991">
                                         <Assign.To>
@@ -602,7 +602,7 @@
                                       </Assign.Value>
                                     </Assign>
                                   </Switch>
-                                  <Switch x:TypeArguments="x:String" DisplayName="SwitchReceivedFederalTaxRefund" Expression="[jObj_ASCDocumentExtractionResults(&quot;ReceivedFederalTaxRefund&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="868,581" sap2010:WorkflowViewState.IdRef="Switch`1_4">
+                                  <Switch x:TypeArguments="x:String" DisplayName="SwitchReceivedFederalTaxRefund" Expression="[If(jObj_ASCDocumentExtractionResults.SelectToken(&quot;ReceivedFederalTaxRefund.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="868,581" sap2010:WorkflowViewState.IdRef="Switch`1_4">
                                     <Switch.Default>
                                       <Assign DisplayName="Assign-Unanswered" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_994">
                                         <Assign.To>
@@ -636,7 +636,7 @@
                                       </Assign.Value>
                                     </Assign>
                                   </Switch>
-                                  <Switch x:TypeArguments="x:String" DisplayName="SwitchSoldAssetsOver1000" Expression="[jObj_ASCDocumentExtractionResults(&quot;SoldAssetsOver1000&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="868,572" sap2010:WorkflowViewState.IdRef="Switch`1_5">
+                                  <Switch x:TypeArguments="x:String" DisplayName="SwitchSoldAssetsOver1000" Expression="[If(jObj_ASCDocumentExtractionResults.SelectToken(&quot;SoldAssetsOver1000.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="868,572" sap2010:WorkflowViewState.IdRef="Switch`1_5">
                                     <Switch.Default>
                                       <Assign DisplayName="Assign-SoldAssetsOver1000" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_997">
                                         <Assign.To>
@@ -708,7 +708,7 @@
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
                               </Assign>
-                              <If Condition="[Not String.IsNullOrEmpty(currentJObject(&quot;HouseholdInfo&quot;)(&quot;HouseholdName&quot;).ToString)]" DisplayName="If ASC exists" sap:VirtualizedContainerService.HintSize="530,517" sap2010:WorkflowViewState.IdRef="If_1377">
+                              <If Condition="[Not String.IsNullOrEmpty(If(currentJObject.SelectToken(&quot;HouseholdInfo.HouseholdName&quot;), JValue.CreateNull()).ToString)]" DisplayName="If ASC exists" sap:VirtualizedContainerService.HintSize="530,517" sap2010:WorkflowViewState.IdRef="If_1377">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -839,7 +839,7 @@
                                                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                                         </scg:Dictionary>
                                                       </sap:WorkflowViewStateService.ViewState>
-                                                      <Switch x:TypeArguments="x:String" DisplayName="SwitchHasPart2Line10" Expression="[jObj_ASCWorkseetDocumentExtractionResults(&quot;HasPart2Line10&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="806,581" sap2010:WorkflowViewState.IdRef="Switch`1_14">
+                                                      <Switch x:TypeArguments="x:String" DisplayName="SwitchHasPart2Line10" Expression="[If(jObj_ASCWorkseetDocumentExtractionResults.SelectToken(&quot;HasPart2Line10.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="806,581" sap2010:WorkflowViewState.IdRef="Switch`1_14">
                                                         <Switch.Default>
                                                           <Assign DisplayName="Assign-HasPart2Line10" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_1047">
                                                             <Assign.To>
@@ -873,7 +873,7 @@
                                                           </Assign.Value>
                                                         </Assign>
                                                       </Switch>
-                                                      <Switch x:TypeArguments="x:String" DisplayName="SwitchHasPart2Line4" Expression="[jObj_ASCWorkseetDocumentExtractionResults(&quot;HasPart2Line4&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="806,581" sap2010:WorkflowViewState.IdRef="Switch`1_15">
+                                                      <Switch x:TypeArguments="x:String" DisplayName="SwitchHasPart2Line4" Expression="[If(jObj_ASCWorkseetDocumentExtractionResults.SelectToken(&quot;HasPart2Line4.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="806,581" sap2010:WorkflowViewState.IdRef="Switch`1_15">
                                                         <Switch.Default>
                                                           <Assign DisplayName="Assign-HasPart2Line4" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_1050">
                                                             <Assign.To>
@@ -907,7 +907,7 @@
                                                           </Assign.Value>
                                                         </Assign>
                                                       </Switch>
-                                                      <Switch x:TypeArguments="x:String" DisplayName="SwitchHasPart1Line6" Expression="[jObj_ASCWorkseetDocumentExtractionResults(&quot;HasPart1Line6&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="806,581" sap2010:WorkflowViewState.IdRef="Switch`1_16">
+                                                      <Switch x:TypeArguments="x:String" DisplayName="SwitchHasPart1Line6" Expression="[If(jObj_ASCWorkseetDocumentExtractionResults.SelectToken(&quot;HasPart1Line6.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).ToLower]" sap:VirtualizedContainerService.HintSize="806,581" sap2010:WorkflowViewState.IdRef="Switch`1_16">
                                                         <Switch.Default>
                                                           <Assign DisplayName="Assign-HasPart1Line6" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_1053">
                                                             <Assign.To>
@@ -1073,7 +1073,7 @@
                                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <If Condition="[String.IsNullOrEmpty(jObj_JSON(&quot;HouseholdInfo&quot;)(&quot;HouseholdName&quot;).ToString)]" DisplayName="Checks if Household name is not empty" sap:VirtualizedContainerService.HintSize="688,575" sap2010:WorkflowViewState.IdRef="If_1378">
+                                      <If Condition="[String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;HouseholdInfo.HouseholdName&quot;), JValue.CreateNull()).ToString)]" DisplayName="Checks if Household name is not empty" sap:VirtualizedContainerService.HintSize="688,575" sap2010:WorkflowViewState.IdRef="If_1378">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1102,7 +1102,7 @@
                                           </Sequence>
                                         </If.Else>
                                       </If>
-                                      <If Condition="[String.IsNullOrEmpty(jObj_JSON(&quot;HouseholdInfo&quot;)(&quot;HouseholdName&quot;).ToString)]" DisplayName="Checks if Unit Number is not empty" sap:VirtualizedContainerService.HintSize="688,575" sap2010:WorkflowViewState.IdRef="If_1400">
+                                      <If Condition="[String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;HouseholdInfo.HouseholdName&quot;), JValue.CreateNull()).ToString)]" DisplayName="Checks if Unit Number is not empty" sap:VirtualizedContainerService.HintSize="688,575" sap2010:WorkflowViewState.IdRef="If_1400">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1138,7 +1138,7 @@
                                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <If Condition="[jObj_JSON(&quot;PartIAssetsDisposedForLessThanFMV&quot;)(&quot;SoldAssetsBelowFairMarketValue&quot;).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If PartI is completed" sap:VirtualizedContainerService.HintSize="450,796" sap2010:WorkflowViewState.IdRef="If_1380">
+                                        <If Condition="[If(jObj_JSON.SelectToken(&quot;PartIAssetsDisposedForLessThanFMV.SoldAssetsBelowFairMarketValue&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If PartI is completed" sap:VirtualizedContainerService.HintSize="450,796" sap2010:WorkflowViewState.IdRef="If_1380">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1166,7 +1166,7 @@
                                             </Sequence>
                                           </If.Else>
                                         </If>
-                                        <If Condition="[jObj_JSON(&quot;PartIIFederalTax&quot;)(&quot;FederalTaxRefund&quot;).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If PartII is completed" sap:VirtualizedContainerService.HintSize="450,796" sap2010:WorkflowViewState.IdRef="If_1381">
+                                        <If Condition="[If(jObj_JSON.SelectToken(&quot;PartIIFederalTax.FederalTaxRefund&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If PartII is completed" sap:VirtualizedContainerService.HintSize="450,796" sap2010:WorkflowViewState.IdRef="If_1381">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1194,7 +1194,7 @@
                                             </Sequence>
                                           </If.Else>
                                         </If>
-                                        <If Condition="[jObj_JSON(&quot;PartIIINonNecessaryPersonalProperty&quot;)(&quot;NoNNPP&quot;).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If PartIII is completed" sap:VirtualizedContainerService.HintSize="450,575" sap2010:WorkflowViewState.IdRef="If_1382">
+                                        <If Condition="[If(jObj_JSON.SelectToken(&quot;PartIIINonNecessaryPersonalProperty.NoNNPP&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If PartIII is completed" sap:VirtualizedContainerService.HintSize="450,575" sap2010:WorkflowViewState.IdRef="If_1382">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1222,7 +1222,7 @@
                                             </Sequence>
                                           </If.Else>
                                         </If>
-                                        <If Condition="[jObj_JSON(&quot;PartIVRealProperty&quot;)(&quot;HaveRealProperty&quot;).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If PartIV is completed" sap:VirtualizedContainerService.HintSize="450,566" sap2010:WorkflowViewState.IdRef="If_1383">
+                                        <If Condition="[If(jObj_JSON.SelectToken(&quot;PartIVRealProperty.HaveRealProperty&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If PartIV is completed" sap:VirtualizedContainerService.HintSize="450,566" sap2010:WorkflowViewState.IdRef="If_1383">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1263,7 +1263,7 @@
                                               <OutArgument x:TypeArguments="x:String">[str_TaxCredit]</OutArgument>
                                             </Assign.To>
                                             <Assign.Value>
-                                              <InArgument x:TypeArguments="x:String">[jObj_JSON("PartIIFederalTax")("Amount").ToString.Replace("$","")]</InArgument>
+                                              <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("PartIIFederalTax.Amount"), JValue.CreateNull()).ToString.Replace("$","")]</InArgument>
                                             </Assign.Value>
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -1612,7 +1612,7 @@
                                           </Sequence>
                                         </If.Else>
                                       </If>
-                                      <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each currentJToken - Sum of Cash Value Assets - AccountBased" sap:VirtualizedContainerService.HintSize="688,341" sap2010:WorkflowViewState.IdRef="ForEach`1_200" Values="[jObj_JSON(&quot;PartIIINonNecessaryPersonalProperty&quot;)(&quot;AccountBasedAssets&quot;)]">
+                                      <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each currentJToken - Sum of Cash Value Assets - AccountBased" sap:VirtualizedContainerService.HintSize="688,341" sap2010:WorkflowViewState.IdRef="ForEach`1_200" Values="[jObj_JSON.SelectToken(&quot;PartIIINonNecessaryPersonalProperty.AccountBasedAssets&quot;)]">
                                         <ui:ForEach.Body>
                                           <ActivityAction x:TypeArguments="njl:JToken">
                                             <ActivityAction.Argument>
@@ -1647,7 +1647,7 @@
                                           <OutArgument x:TypeArguments="x:String">[str_ASCAssetsOver1000]</OutArgument>
                                         </Assign.To>
                                         <Assign.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("PartIAssetsDisposedForLessThanFMV")("SoldAssetsBelowFairMarketValue").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("PartIAssetsDisposedForLessThanFMV.SoldAssetsBelowFairMarketValue"), JValue.CreateNull()).ToString]</InArgument>
                                         </Assign.Value>
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -1715,7 +1715,7 @@
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
                                     </Assign>
-                                    <If Condition="[String.IsNullOrEmpty(jObj_JSON(&quot;HouseholdInfo&quot;)(&quot;HouseholdName&quot;).ToString) AndAlso&#xA;String.IsNullOrEmpty(jObj_JSON(&quot;HouseholdInfo&quot;)(&quot;UnitNumber&quot;).ToString) AndAlso&#xA;CDbl(jObj_JSON(&quot;PartIOnlyNNPPNoRealProperty&quot;)(&quot;NNPPTotalValue&quot;).ToString) = 0 AndAlso&#xA;CDbl(jObj_JSON(&quot;PartIOnlyNNPPNoRealProperty&quot;)(&quot;NNPPLessThanFMV&quot;)) = 0]" DisplayName="If - Household name and Unit are empty on Worksheet" sap:VirtualizedContainerService.HintSize="593,1843" sap2010:WorkflowViewState.IdRef="If_1415">
+                                    <If Condition="[String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;HouseholdInfo.HouseholdName&quot;), JValue.CreateNull()).ToString) AndAlso&#xA;String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;HouseholdInfo.UnitNumber&quot;), JValue.CreateNull()).ToString) AndAlso&#xA;CDbl(If(jObj_JSON.SelectToken(&quot;PartIOnlyNNPPNoRealProperty.NNPPTotalValue&quot;), JValue.CreateNull()).ToString) = 0 AndAlso&#xA;CDbl(jObj_JSON.SelectToken(&quot;PartIOnlyNNPPNoRealProperty.NNPPLessThanFMV&quot;)) = 0]" DisplayName="If - Household name and Unit are empty on Worksheet" sap:VirtualizedContainerService.HintSize="593,1843" sap2010:WorkflowViewState.IdRef="If_1415">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1739,7 +1739,7 @@
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
                                           <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[in_State]" sap:VirtualizedContainerService.HintSize="497,866" sap2010:WorkflowViewState.IdRef="Switch`1_18">
-                                            <If x:Key="AZ" Condition="[String.Equals(str_TaxCredit, jObj_JSON(&quot;PartIOnlyNNPPNoRealProperty&quot;)(&quot;FederalTaxReturn&quot;).ToString, StringComparison.OrdinalIgnoreCase)]" DisplayName="If Tax Refund on the ASCWorksheet does not match the ASC Tax Refund" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1420">
+                                            <If x:Key="AZ" Condition="[String.Equals(str_TaxCredit, If(jObj_JSON.SelectToken(&quot;PartIOnlyNNPPNoRealProperty.FederalTaxReturn&quot;), JValue.CreateNull()).ToString, StringComparison.OrdinalIgnoreCase)]" DisplayName="If Tax Refund on the ASCWorksheet does not match the ASC Tax Refund" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1420">
                                               <sap:WorkflowViewStateService.ViewState>
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1767,7 +1767,7 @@
                                               </If.Else>
                                             </If>
                                           </Switch>
-                                          <If Condition="[CDbl(jObj_JSON(&quot;PartIOnlyNNPPNoRealProperty&quot;)(&quot;NNPPTotalValue&quot;).ToString) = dbl_ASCTotalCashValue]" DisplayName="If Sum of assets is not the same as in the ASC" sap:VirtualizedContainerService.HintSize="497,575" sap2010:WorkflowViewState.IdRef="If_1416">
+                                          <If Condition="[CDbl(If(jObj_JSON.SelectToken(&quot;PartIOnlyNNPPNoRealProperty.NNPPTotalValue&quot;), JValue.CreateNull()).ToString) = dbl_ASCTotalCashValue]" DisplayName="If Sum of assets is not the same as in the ASC" sap:VirtualizedContainerService.HintSize="497,575" sap2010:WorkflowViewState.IdRef="If_1416">
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1802,7 +1802,7 @@
                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
-                                                <If Condition="[str_ASCAssetsOver1000.ToLower =&quot;true&quot; AndAlso&#xA;CDbl(jObj_JSON(&quot;PartIOnlyNNPPNoRealProperty&quot;)(&quot;DeterminationOfTotalNetFamilyAssets&quot;)(&quot;Line2NNPPDisposedLessThanFMV&quot;).ToString) = 0]" DisplayName="If - ASC Part I documented as yes" sap:VirtualizedContainerService.HintSize="450,566" sap2010:WorkflowViewState.IdRef="If_1417">
+                                                <If Condition="[str_ASCAssetsOver1000.ToLower =&quot;true&quot; AndAlso&#xA;CDbl(If(jObj_JSON.SelectToken(&quot;PartIOnlyNNPPNoRealProperty.DeterminationOfTotalNetFamilyAssets.Line2NNPPDisposedLessThanFMV&quot;), JValue.CreateNull()).ToString) = 0]" DisplayName="If - ASC Part I documented as yes" sap:VirtualizedContainerService.HintSize="450,566" sap2010:WorkflowViewState.IdRef="If_1417">
                                                   <sap:WorkflowViewStateService.ViewState>
                                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>

@@ -393,7 +393,7 @@
             <OutArgument x:TypeArguments="s:String[]">[arr_LLMNames]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="s:String[]">[CType(LLM_Results(0)("HouseholdMembers"), JArray).Select(Function(m) m("Name").ToString()).ToArray()]</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[If(LLM_Results Is Nothing OrElse LLM_Results.Count = 0 OrElse LLM_Results(0)("HouseholdMembers") Is Nothing, New String() {}, CType(LLM_Results(0)("HouseholdMembers"), JArray).Select(Function(m) If(m("Name"), JValue.CreateNull()).ToString()).ToArray())]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign sap:VirtualizedContainerService.HintSize="784,114" sap2010:WorkflowViewState.IdRef="Assign_285">
@@ -473,7 +473,7 @@
                           </scg:List>
                         </ui:FilterDataTable.SelectColumns>
                       </ui:FilterDataTable>
-                      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{dt_DUFilteredMember.Rows(0)(&quot;Member&quot;).ToString, dt_DUFilteredMember.Rows(0)(&quot;DateOfBirth&quot;).ToString, dt_DUFilteredMember.Rows(0)(&quot;IsFullTimeStudent&quot;).ToString, dt_DUFilteredMember.Rows(0)(&quot;IsPartTimeStudent&quot;).ToString, dt_DUFilteredMember.Rows(0)(&quot;IsVerifiedStatus&quot;).ToString}]" DataTable="[out_dtMatchedMembers]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="354,209" sap2010:WorkflowViewState.IdRef="AddDataRow_6" />
+                      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{If(dt_DUFilteredMember.Rows.Count &gt; 0, dt_DUFilteredMember.Rows(0), DU_Members.AsEnumerable().First(Function(r) r(&quot;Member&quot;).ToString.Trim = DUMatchedName.OriginalName))(&quot;Member&quot;).ToString, If(dt_DUFilteredMember.Rows.Count &gt; 0, dt_DUFilteredMember.Rows(0), DU_Members.AsEnumerable().First(Function(r) r(&quot;Member&quot;).ToString.Trim = DUMatchedName.OriginalName))(&quot;DateOfBirth&quot;).ToString, If(dt_DUFilteredMember.Rows.Count &gt; 0, dt_DUFilteredMember.Rows(0), DU_Members.AsEnumerable().First(Function(r) r(&quot;Member&quot;).ToString.Trim = DUMatchedName.OriginalName))(&quot;IsFullTimeStudent&quot;).ToString, If(dt_DUFilteredMember.Rows.Count &gt; 0, dt_DUFilteredMember.Rows(0), DU_Members.AsEnumerable().First(Function(r) r(&quot;Member&quot;).ToString.Trim = DUMatchedName.OriginalName))(&quot;IsPartTimeStudent&quot;).ToString, If(dt_DUFilteredMember.Rows.Count &gt; 0, dt_DUFilteredMember.Rows(0), DU_Members.AsEnumerable().First(Function(r) r(&quot;Member&quot;).ToString.Trim = DUMatchedName.OriginalName))(&quot;IsVerifiedStatus&quot;).ToString}]" DataTable="[out_dtMatchedMembers]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="354,209" sap2010:WorkflowViewState.IdRef="AddDataRow_6" />
                     </Sequence>
                   </If.Then>
                   <If.Else>
@@ -511,7 +511,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_288">
@@ -700,7 +700,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_299">
@@ -836,7 +836,7 @@
             <OutArgument x:TypeArguments="s:String[]">[arr_LLMNames]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Select(Function(x) x("Signature")("PrintedName").ToString).ToArray()]</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Select(Function(x) If(x.SelectToken("Signature.PrintedName"), JValue.CreateNull()).ToString).ToArray()]</InArgument>
           </Assign.Value>
         </Assign>
         <ausas:FindBestMatch Candidates="[arr_LLMNames]" DisplayName="Find Best Match" sap:VirtualizedContainerService.HintSize="626,279" sap2010:WorkflowViewState.IdRef="FindBestMatch_27" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[DUFullName]" Result="[DUMatchedName]" />
@@ -903,7 +903,7 @@
               <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
             </Assign.Value>
           </Assign>
           <Assign sap:VirtualizedContainerService.HintSize="626,115" sap2010:WorkflowViewState.IdRef="Assign_310">
@@ -1061,7 +1061,7 @@
             <OutArgument x:TypeArguments="x:String">[str_LLMName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[CType(LLM_Results(0)("RecipientInfromation"), JObject)("RecipientName").ToString()]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(LLM_Results Is Nothing OrElse LLM_Results.Count = 0, "", If(LLM_Results(0).SelectToken("RecipientInfromation.RecipientName"), JValue.CreateNull()).ToString())]</InArgument>
           </Assign.Value>
         </Assign>
         <ausas:FindBestMatch Candidates="[arr_DUName]" DisplayName="Find Best Match" sap:VirtualizedContainerService.HintSize="688,275" sap2010:WorkflowViewState.IdRef="FindBestMatch_28" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_LLMName]" Result="[DUMatchedName]">
@@ -1126,7 +1126,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_322">
@@ -1262,7 +1262,7 @@
             <OutArgument x:TypeArguments="s:String[]">[arr_LLMNames]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Select(Function(x) x("MemberInformation")("MemberName").ToString).ToArray()]</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Select(Function(x) If(x.SelectToken("MemberInformation.MemberName"), JValue.CreateNull()).ToString).ToArray()]</InArgument>
           </Assign.Value>
         </Assign>
         <ausas:FindBestMatch Candidates="[arr_LLMNames]" DisplayName="Find Best Match" sap:VirtualizedContainerService.HintSize="626,275" sap2010:WorkflowViewState.IdRef="FindBestMatch_29" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[DUFullName]" Result="[DUMatchedName]" />
@@ -1314,7 +1314,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_333">
@@ -1502,7 +1502,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_344">
@@ -1638,7 +1638,7 @@
             <OutArgument x:TypeArguments="s:String[]">[arr_LLMNames]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Select(Function(x) x("EmployerSection")("EmployeeName").ToString).ToArray()]</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Select(Function(x) If(x.SelectToken("EmployerSection.EmployeeName"), JValue.CreateNull()).ToString).ToArray()]</InArgument>
           </Assign.Value>
         </Assign>
         <ausas:FindBestMatch Candidates="[arr_LLMNames]" DisplayName="Find Best Match" sap:VirtualizedContainerService.HintSize="626,275" sap2010:WorkflowViewState.IdRef="FindBestMatch_31" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[DUFullName]" Result="[DUMatchedName]" />
@@ -1691,7 +1691,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_355">
@@ -1827,7 +1827,7 @@
             <OutArgument x:TypeArguments="s:String[]">[arr_LLMNames]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Where(Function(x) x("MemberInformation") IsNot Nothing).Select(Function(x) x("MemberInformation")("LegalName").ToString).ToArray()]</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Where(Function(x) x("MemberInformation") IsNot Nothing).Select(Function(x) If(x.SelectToken("MemberInformation.LegalName"), JValue.CreateNull()).ToString).ToArray()]</InArgument>
           </Assign.Value>
         </Assign>
         <ausas:FindBestMatch Candidates="[arr_LLMNames]" DisplayName="Find Best Match" sap:VirtualizedContainerService.HintSize="626,275" sap2010:WorkflowViewState.IdRef="FindBestMatch_32" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[DUFullName]" Result="[DUMatchedName]" />
@@ -1880,7 +1880,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_366">
@@ -2408,7 +2408,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_401">
@@ -2544,7 +2544,7 @@
             <OutArgument x:TypeArguments="s:String[]">[arr_LLMNames]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Where(Function(x) x("ApplicationInformation") IsNot Nothing AndAlso x("ApplicationInformation")("Name") IsNot Nothing).Select(Function(x) x("ApplicationInformation")("Name").ToString).ToArray()]</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Where(Function(x) x("ApplicationInformation") IsNot Nothing AndAlso x.SelectToken("ApplicationInformation.Name") IsNot Nothing).Select(Function(x) If(x.SelectToken("ApplicationInformation.Name"), JValue.CreateNull()).ToString).ToArray()]</InArgument>
           </Assign.Value>
         </Assign>
         <ausas:FindBestMatch Candidates="[arr_LLMNames]" DisplayName="Find Best Match" sap:VirtualizedContainerService.HintSize="626,275" sap2010:WorkflowViewState.IdRef="FindBestMatch_37" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[DUFullName]" Result="[DUMatchedName]" />
@@ -2597,7 +2597,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="530,114" sap2010:WorkflowViewState.IdRef="Assign_412">
@@ -2766,7 +2766,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="530,114" sap2010:WorkflowViewState.IdRef="Assign_423">
@@ -2892,7 +2892,7 @@
             <OutArgument x:TypeArguments="s:String[]">[arr_LLMNames]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Select(Function(x) x("ApplicantSection")("ApplicantName").ToString).ToArray()]</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[LLM_Results.Select(Function(x) If(x.SelectToken("ApplicantSection.ApplicantName"), JValue.CreateNull()).ToString).ToArray()]</InArgument>
           </Assign.Value>
         </Assign>
         <ausas:FindBestMatch Candidates="[arr_LLMNames]" DisplayName="Find Best Match" sap:VirtualizedContainerService.HintSize="530,275" sap2010:WorkflowViewState.IdRef="FindBestMatch_39" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[DUFullName]" Result="[DUMatchedName]" />
@@ -2935,7 +2935,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,115" sap2010:WorkflowViewState.IdRef="Assign_434">
@@ -3141,7 +3141,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_445">
@@ -3347,7 +3347,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_456">
@@ -3536,7 +3536,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_467">
@@ -3725,7 +3725,7 @@
             <OutArgument x:TypeArguments="x:String">[DUFullName]</OutArgument>
           </Assign.To>
           <Assign.Value>
-            <InArgument x:TypeArguments="x:String">[in_DU_Name.ToString.Trim]</InArgument>
+            <InArgument x:TypeArguments="x:String">[If(in_DU_Name, &quot;&quot;).Trim]</InArgument>
           </Assign.Value>
         </Assign>
         <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="626,114" sap2010:WorkflowViewState.IdRef="Assign_479">

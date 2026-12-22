@@ -235,7 +235,7 @@
                     <OutArgument x:TypeArguments="x:String">[str_EmployeeName]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:String">[in_jObj_JSON("DocumentInformation")("MemberName").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[If(in_jObj_JSON.SelectToken("DocumentInformation.MemberName"), JValue.CreateNull()).ToString]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_381">
@@ -243,7 +243,7 @@
                     <OutArgument x:TypeArguments="x:String">[str_Date]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:String">[in_jObj_JSON("DocumentInformation")("Date").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[If(in_jObj_JSON.SelectToken("DocumentInformation.Date"), JValue.CreateNull()).ToString]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_382">
@@ -251,7 +251,7 @@
                     <OutArgument x:TypeArguments="x:String">[str_MonthlyAmount]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:String">[in_jObj_JSON("Benefits")("MonthlyAmount").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[If(in_jObj_JSON.SelectToken("Benefits.MonthlyAmount"), JValue.CreateNull()).ToString]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
               </scg:List>
@@ -276,25 +276,39 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="642,195" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
-              <ui:FilterDataTable.Filters>
-                <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-                  <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
-                    <ui:FilterOperationArgument.Column>
-                      <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                    </ui:FilterOperationArgument.Column>
-                    <ui:FilterOperationArgument.Operand>
-                      <InArgument x:TypeArguments="x:String">["Social Security"]</InArgument>
-                    </ui:FilterOperationArgument.Operand>
-                  </ui:FilterOperationArgument>
-                </scg:List>
-              </ui:FilterDataTable.Filters>
-              <ui:FilterDataTable.SelectColumns>
-                <scg:List x:TypeArguments="InArgument" Capacity="4">
-                  <x:Null />
-                </scg:List>
-              </ui:FilterDataTable.SelectColumns>
-            </ui:FilterDataTable>
+            <If Condition="[in_dt_IncomeSourceDetails IsNot Nothing]" DisplayName="If - IncomeSourceDetails exists">
+              <If.Then>
+                <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="642,195" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
+                  <ui:FilterDataTable.Filters>
+                    <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                      <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
+                        <ui:FilterOperationArgument.Column>
+                          <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                        </ui:FilterOperationArgument.Column>
+                        <ui:FilterOperationArgument.Operand>
+                          <InArgument x:TypeArguments="x:String">["Social Security"]</InArgument>
+                        </ui:FilterOperationArgument.Operand>
+                      </ui:FilterOperationArgument>
+                    </scg:List>
+                  </ui:FilterDataTable.Filters>
+                  <ui:FilterDataTable.SelectColumns>
+                    <scg:List x:TypeArguments="InArgument" Capacity="4">
+                      <x:Null />
+                    </scg:List>
+                  </ui:FilterDataTable.SelectColumns>
+                </ui:FilterDataTable>
+              </If.Then>
+              <If.Else>
+                <Assign DisplayName="Assign - dt_IAQMatchingDoc Nothing">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="sd:DataTable">[dt_IAQMatchingDoc]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </If.Else>
+            </If>
             <If Condition="[dt_IAQMatchingDoc IsNot Nothing AndAlso&#xD;&#xA;dt_IAQMatchingDoc.RowCount &gt; 0]" DisplayName="Matches employee names from IAQ document and audits non-matches" sap:VirtualizedContainerService.HintSize="642,1540" sap2010:WorkflowViewState.IdRef="If_1287">
               <If.Then>
                 <Sequence DisplayName="Then: Matches employee names from IAQ document and audits non-matches" sap:VirtualizedContainerService.HintSize="608,1274" sap2010:WorkflowViewState.IdRef="Sequence_4294">
@@ -330,7 +344,7 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                           <ausas:FindAllMatches Candidates="[arr_SSBLMemberName]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="450,279" sap2010:WorkflowViewState.IdRef="FindAllMatches_15" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_EmployeeName]" Result="[list_MatchedNamesIAQ]" />
-                          <If Condition="[list_MatchedNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="450,566" sap2010:WorkflowViewState.IdRef="If_1285">
+                          <If Condition="[(list_MatchedNamesIAQ IsNot Nothing AndAlso list_MatchedNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="450,566" sap2010:WorkflowViewState.IdRef="If_1285">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -394,7 +408,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ausas:FindAllMatches>
-          <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso list_ICWMatchedResults.Count&gt;0]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="710,575" sap2010:WorkflowViewState.IdRef="If_1243">
+          <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso (list_ICWMatchedResults IsNot Nothing AndAlso list_ICWMatchedResults.Count &gt; 0)]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="710,575" sap2010:WorkflowViewState.IdRef="If_1243">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -429,7 +443,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <Switch x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Perform MoveInDate check only if it is monthly" DisplayName="Switch-LetterVersion" Expression="[in_jObj_JSON(&quot;DocumentInformation&quot;)(&quot;LetterVersion&quot;).ToString.ToLower]" sap:VirtualizedContainerService.HintSize="710,3330" sap2010:WorkflowViewState.IdRef="Switch`1_26">
+          <Switch x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Perform MoveInDate check only if it is monthly" DisplayName="Switch-LetterVersion" Expression="[If(in_jObj_JSON.SelectToken(&quot;DocumentInformation.LetterVersion&quot;), JValue.CreateNull()).ToString.ToLower]" sap:VirtualizedContainerService.HintSize="710,3330" sap2010:WorkflowViewState.IdRef="Switch`1_26">
             <Switch.Default>
               <Switch x:TypeArguments="x:Boolean" DisplayName="Switch: in_str_MoveIndate" Expression="[Not String.IsNullOrWhiteSpace(in_str_MoveIndate) AndAlso&#xD;&#xA;Not String.IsNullOrWhiteSpace(str_Date)]" sap:VirtualizedContainerService.HintSize="528,1411" sap2010:WorkflowViewState.IdRef="Switch`1_28">
                 <TryCatch x:Key="True" DisplayName="Try Catch-CheckDateMoveIn" sap:VirtualizedContainerService.HintSize="488,1117" sap2010:WorkflowViewState.IdRef="TryCatch_243">
@@ -583,7 +597,7 @@
               </TryCatch>
             </Switch>
           </Switch>
-          <If Condition="[in_jObj_JSON(&quot;OverPayment&quot;)(&quot;HasOverPayment&quot;).ToString.ToLower.Equals(&quot;true&quot;)]" DisplayName="If-OverPaymentTrue" sap:VirtualizedContainerService.HintSize="710,1125" sap2010:WorkflowViewState.IdRef="If_1244">
+          <If Condition="[If(in_jObj_JSON.SelectToken(&quot;OverPayment.HasOverPayment&quot;), JValue.CreateNull()).ToString.ToLower.Equals(&quot;true&quot;)]" DisplayName="If-OverPaymentTrue" sap:VirtualizedContainerService.HintSize="710,1125" sap2010:WorkflowViewState.IdRef="If_1244">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -615,7 +629,7 @@
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <If Condition="[Not in_jObj_JSON(&quot;OverPayment&quot;)(&quot;OverPaymentValue&quot;).ToString.ToLower.Equals(&quot;0&quot;)]" DisplayName="If-overpayment_valueIsnot0" sap:VirtualizedContainerService.HintSize="450,566" sap2010:WorkflowViewState.IdRef="If_1245">
+                <If Condition="[Not If(in_jObj_JSON.SelectToken(&quot;OverPayment.OverPaymentValue&quot;), JValue.CreateNull()).ToString.ToLower.Equals(&quot;0&quot;)]" DisplayName="If-overpayment_valueIsnot0" sap:VirtualizedContainerService.HintSize="450,566" sap2010:WorkflowViewState.IdRef="If_1245">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -678,7 +692,7 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <If x:Key="false" Condition="[in_dt_ICWIncomeData IsNot Nothing AndAlso&#xD;&#xA;in_dt_ICWIncomeData.RowCount &gt; 0 AndAlso&#xD;&#xA;in_dt_ICWIncomeData.AsEnumerable().Any(Function(row) Convert.ToDecimal(row(&quot;VerifiedIncome&quot;).ToString().Trim()) = Convert.ToDecimal(If(String.IsNullOrEmpty(in_jObj_JSON(&quot;Benefits&quot;)(&quot;YearlyAmount&quot;).ToString()),&quot;0&quot;,in_jObj_JSON(&quot;Benefits&quot;)(&quot;YearlyAmount&quot;).ToString())))]" DisplayName="If-YearlyAmountMatchICW" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1283">
+            <If x:Key="false" Condition="[in_dt_ICWIncomeData IsNot Nothing AndAlso&#xD;&#xA;in_dt_ICWIncomeData.RowCount &gt; 0 AndAlso&#xD;&#xA;in_dt_ICWIncomeData.AsEnumerable().Any(Function(row) Convert.ToDecimal(row(&quot;VerifiedIncome&quot;).ToString().Trim()) = Convert.ToDecimal(If(String.IsNullOrEmpty(If(in_jObj_JSON.SelectToken(&quot;Benefits.YearlyAmount&quot;), JValue.CreateNull()).ToString()),&quot;0&quot;,If(in_jObj_JSON.SelectToken(&quot;Benefits.YearlyAmount&quot;), JValue.CreateNull()).ToString())))]" DisplayName="If-YearlyAmountMatchICW" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1283">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -849,7 +863,7 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </ausas:FindAllMatches>
-                    <If Condition="[list_NamesMatchedResults.Count&gt;0]" DisplayName="If-ApplicatNameMatch" sap:VirtualizedContainerService.HintSize="512,575" sap2010:WorkflowViewState.IdRef="If_1262">
+                    <If Condition="[(list_NamesMatchedResults IsNot Nothing AndAlso list_NamesMatchedResults.Count &gt; 0)]" DisplayName="If-ApplicatNameMatch" sap:VirtualizedContainerService.HintSize="512,575" sap2010:WorkflowViewState.IdRef="If_1262">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">False</x:Boolean>

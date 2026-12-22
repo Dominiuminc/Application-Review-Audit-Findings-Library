@@ -624,7 +624,7 @@ jArr_ExtResults.Any(Function(x) _
                                           <OutArgument x:TypeArguments="x:Boolean">[bool_SSIBPresent]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:Boolean">[jObj_JSON("DocumentType").ToString.Equals("SSI") And Not jObj_JSON("Benefits")("MonthlyAmount").ToString.Replace("$","").Equals("0")]</InArgument>
+                                          <InArgument x:TypeArguments="x:Boolean">[jObj_JSON("DocumentType").ToString.Equals("SSI") And Not If(jObj_JSON.SelectToken("Benefits.MonthlyAmount"), JValue.CreateNull()).ToString.Replace("$","").Equals("0")]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_376">
@@ -640,7 +640,7 @@ jArr_ExtResults.Any(Function(x) _
                                           <OutArgument x:TypeArguments="x:String">[str_LetterVersion]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("DocumentInformation")("LetterVersion").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("DocumentInformation.LetterVersion"), JValue.CreateNull()).ToString]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_378">
@@ -648,7 +648,7 @@ jArr_ExtResults.Any(Function(x) _
                                           <OutArgument x:TypeArguments="x:String">[str_BeginningMonth]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("DocumentInformation")("BeginningMonth").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("DocumentInformation.BeginningMonth"), JValue.CreateNull()).ToString]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_379">
@@ -656,7 +656,7 @@ jArr_ExtResults.Any(Function(x) _
                                           <OutArgument x:TypeArguments="x:String">[str_BeginningYear]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("DocumentInformation")("BeginningYear").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("DocumentInformation.BeginningYear"), JValue.CreateNull()).ToString]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                     </scg:List>

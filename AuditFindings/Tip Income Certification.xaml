@@ -361,7 +361,7 @@
                                     <OutArgument x:TypeArguments="x:String">[str_DUName]</OutArgument>
                                   </Assign.To>
                                   <Assign.Value>
-                                    <InArgument x:TypeArguments="x:String">[duJObj("Name")("Value").ToString]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("Name.Value"), JValue.CreateNull()).ToString]</InArgument>
                                   </Assign.Value>
                                 </Assign>
                                 <TryCatch DisplayName="Try Catch - DU LLM Name Matching" sap:VirtualizedContainerService.HintSize="689,587" sap2010:WorkflowViewState.IdRef="TryCatch_4">
@@ -444,7 +444,7 @@
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                 </scg:Dictionary>
                                               </sap:WorkflowViewStateService.ViewState>
-                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: ReceiveTipIncome" Expression="[duJObj(&quot;ReceiveTipIncome&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="497,192" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: ReceiveTipIncome" Expression="[If(duJObj.SelectToken(&quot;ReceiveTipIncome.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="497,192" sap2010:WorkflowViewState.IdRef="Switch`1_1">
                                                 <Switch.Default>
                                                   <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_47">
                                                     <Assign DisplayName="Assign: ReceiveTipIncome-unanswered" sap2010:WorkflowViewState.IdRef="Assign_10">
@@ -488,7 +488,7 @@
                                                   </Assign>
                                                 </Sequence>
                                               </Switch>
-                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: NoTipIncome" Expression="[duJObj(&quot;NoTipIncome&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="497,192" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: NoTipIncome" Expression="[If(duJObj.SelectToken(&quot;NoTipIncome.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="497,192" sap2010:WorkflowViewState.IdRef="Switch`1_2">
                                                 <Switch.Default>
                                                   <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_50">
                                                     <Assign DisplayName="Assign: NoTipIncome-unanswered" sap2010:WorkflowViewState.IdRef="Assign_13">
@@ -608,7 +608,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[Not {&quot;checked&quot;, &quot;true&quot;}.Contains(jObj_JSON(&quot;CertificationCheckboxes&quot;)(&quot;EmploymentDoesNotGenerateTips&quot;).ToString.ToLower.Trim) AndAlso Not {&quot;checked&quot;, &quot;true&quot;}.Contains(jObj_JSON(&quot;CertificationCheckboxes&quot;)(&quot;EmploymentDoesGenerateTips&quot;).ToString.ToLower.Trim)]" DisplayName="If - No certification option selected" sap:VirtualizedContainerService.HintSize="453,570" sap2010:WorkflowViewState.IdRef="If_20">
+                              <If Condition="[Not {&quot;checked&quot;, &quot;true&quot;}.Contains(If(jObj_JSON.SelectToken(&quot;CertificationCheckboxes.EmploymentDoesNotGenerateTips&quot;), JValue.CreateNull()).ToString.ToLower.Trim) AndAlso Not {&quot;checked&quot;, &quot;true&quot;}.Contains(If(jObj_JSON.SelectToken(&quot;CertificationCheckboxes.EmploymentDoesGenerateTips&quot;), JValue.CreateNull()).ToString.ToLower.Trim)]" DisplayName="If - No certification option selected" sap:VirtualizedContainerService.HintSize="453,570" sap2010:WorkflowViewState.IdRef="If_20">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - No certification option selected" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_57">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -629,7 +629,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[{&quot;checked&quot;, &quot;true&quot;}.Contains(jObj_JSON(&quot;CertificationCheckboxes&quot;)(&quot;EmploymentDoesGenerateTips&quot;).ToString.ToLower.Trim) AndAlso Val(jObj_JSON(&quot;CertificationCheckboxes&quot;)(&quot;AmountOfTips&quot;).ToString.Replace(&quot;$&quot;, &quot;&quot;).Replace(&quot;,&quot;, &quot;&quot;).Trim) &gt; 0]" DisplayName="If - Second option selected but tip income amount not provided" sap:VirtualizedContainerService.HintSize="453,487" sap2010:WorkflowViewState.IdRef="If_21">
+                              <If Condition="[{&quot;checked&quot;, &quot;true&quot;}.Contains(If(jObj_JSON.SelectToken(&quot;CertificationCheckboxes.EmploymentDoesGenerateTips&quot;), JValue.CreateNull()).ToString.ToLower.Trim) AndAlso Val(If(jObj_JSON.SelectToken(&quot;CertificationCheckboxes.AmountOfTips&quot;), JValue.CreateNull()).ToString.Replace(&quot;$&quot;, &quot;&quot;).Replace(&quot;,&quot;, &quot;&quot;).Trim) &gt; 0]" DisplayName="If - Second option selected but tip income amount not provided" sap:VirtualizedContainerService.HintSize="453,487" sap2010:WorkflowViewState.IdRef="If_21">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Second option selected but tip income amount not provided" sap:VirtualizedContainerService.HintSize="419,297" sap2010:WorkflowViewState.IdRef="Sequence_58">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -644,14 +644,14 @@
                                   <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_75" />
                                 </If.Else>
                               </If>
-                              <If Condition="[Not jObj_JSON(&quot;Signature&quot;)(&quot;HasSignature&quot;).ToString.ToLower.Contains(&quot;true&quot;)]" DisplayName="If - TIC is not signed" sap2010:WorkflowViewState.IdRef="If_22">
+                              <If Condition="[Not If(jObj_JSON.SelectToken(&quot;Signature.HasSignature&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;true&quot;)]" DisplayName="If - TIC is not signed" sap2010:WorkflowViewState.IdRef="If_22">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - TIC is not signed" sap2010:WorkflowViewState.IdRef="Sequence_59">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;TIC&quot;,&quot;PageNum&quot;,in_Config(&quot;TIC_HasSignature&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add Data Row: TIC_HasSignature" sap2010:WorkflowViewState.IdRef="AddDataRow_14" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString)]" DisplayName="If - TIC is not dated" sap2010:WorkflowViewState.IdRef="If_25">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - TIC is not dated" sap2010:WorkflowViewState.IdRef="If_25">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - TIC is not dated" sap2010:WorkflowViewState.IdRef="Sequence_60">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;TIC&quot;,&quot;PageNum&quot;,in_Config(&quot;TIC_HasDate&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add Data Row: TIC_HasDate" sap2010:WorkflowViewState.IdRef="AddDataRow_15" />
@@ -665,7 +665,7 @@
                                           <TryCatch DisplayName="Try Catch-DateCheckWithMoveIn" sap2010:WorkflowViewState.IdRef="TryCatch_5">
                                             <TryCatch.Try>
                                               <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_63">
-                                                <If Condition="[CDate(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString) &gt;= CDate(in_str_MoveInDate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveIn" sap2010:WorkflowViewState.IdRef="If_23">
+                                                <If Condition="[CDate(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString) &gt;= CDate(in_str_MoveInDate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveIn" sap2010:WorkflowViewState.IdRef="If_23">
                                                   <If.Then>
                                                     <Sequence DisplayName="Then: If-checkdate&gt;120DaysMoveIn" sap2010:WorkflowViewState.IdRef="Sequence_61" />
                                                   </If.Then>

@@ -401,34 +401,48 @@
                                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="546,193" sap2010:WorkflowViewState.IdRef="FilterDataTable_98" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
-                                      <ui:FilterDataTable.Filters>
-                                        <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-                                          <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
-                                            <ui:FilterOperationArgument.Column>
-                                              <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                            </ui:FilterOperationArgument.Column>
-                                            <ui:FilterOperationArgument.Operand>
-                                              <InArgument x:TypeArguments="x:String">["Child Support"]</InArgument>
-                                            </ui:FilterOperationArgument.Operand>
-                                          </ui:FilterOperationArgument>
-                                        </scg:List>
-                                      </ui:FilterDataTable.Filters>
-                                      <ui:FilterDataTable.SelectColumns>
-                                        <scg:List x:TypeArguments="InArgument" Capacity="4">
-                                          <x:Null />
-                                        </scg:List>
-                                      </ui:FilterDataTable.SelectColumns>
-                                    </ui:FilterDataTable>
+                                    <If Condition="[in_dt_IncomeSourceDetails IsNot Nothing]" DisplayName="If - IncomeSourceDetails exists">
+                                      <If.Then>
+                                        <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="546,193" sap2010:WorkflowViewState.IdRef="FilterDataTable_98" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
+                                          <ui:FilterDataTable.Filters>
+                                            <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                                              <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
+                                                <ui:FilterOperationArgument.Column>
+                                                  <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                                </ui:FilterOperationArgument.Column>
+                                                <ui:FilterOperationArgument.Operand>
+                                                  <InArgument x:TypeArguments="x:String">["Child Support"]</InArgument>
+                                                </ui:FilterOperationArgument.Operand>
+                                              </ui:FilterOperationArgument>
+                                            </scg:List>
+                                          </ui:FilterDataTable.Filters>
+                                          <ui:FilterDataTable.SelectColumns>
+                                            <scg:List x:TypeArguments="InArgument" Capacity="4">
+                                              <x:Null />
+                                            </scg:List>
+                                          </ui:FilterDataTable.SelectColumns>
+                                        </ui:FilterDataTable>
+                                      </If.Then>
+                                      <If.Else>
+                                        <Assign DisplayName="Assign - dt_IAQMatchingDoc Nothing">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="sd:DataTable">[dt_IAQMatchingDoc]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </If.Else>
+                                    </If>
                                     <Assign sap:VirtualizedContainerService.HintSize="546,114" sap2010:WorkflowViewState.IdRef="Assign_1112">
                                       <Assign.To>
                                         <OutArgument x:TypeArguments="s:String[]">[arr_CSPHMemberName]</OutArgument>
                                       </Assign.To>
                                       <Assign.Value>
-                                        <InArgument x:TypeArguments="s:String[]">[dt_IAQMatchingDoc.AsEnumerable().Select(Function(r) r("MemberName").ToString().Trim()).ToArray()]</InArgument>
+                                        <InArgument x:TypeArguments="s:String[]">[If(dt_IAQMatchingDoc, New DataTable()).AsEnumerable().Select(Function(r) r("MemberName").ToString().Trim()).ToArray()]</InArgument>
                                       </Assign.Value>
                                     </Assign>
-                                    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="546,1061" sap2010:WorkflowViewState.IdRef="ForEach`1_191" Values="[dt_IAQMatchingDoc.AsEnumerable()]">
+                                    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="546,1061" sap2010:WorkflowViewState.IdRef="ForEach`1_191" Values="[If(dt_IAQMatchingDoc, New DataTable()).AsEnumerable()]">
                                       <ui:ForEach.Body>
                                         <ActivityAction x:TypeArguments="sd:DataRow">
                                           <ActivityAction.Argument>
@@ -441,7 +455,7 @@
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
                                             <ausas:FindAllMatches Candidates="[arr_CSPHMemberName]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_1" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_ReceivingParentName]" Result="[list_MatchedNamesIAQ]" />
-                                            <If Condition="[list_MatchedNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_1429">
+                                            <If Condition="[(list_MatchedNamesIAQ IsNot Nothing AndAlso list_MatchedNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_1429">
                                               <sap:WorkflowViewStateService.ViewState>
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -749,7 +763,7 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ui:InvokeWorkflowFile>
-                                  <If Condition="[in_arr_ICWMemberNames isnot Nothing AndAlso list_ICWMatchedResults.Count&gt;0 AndAlso list_CSCMatchedResults.Count&gt;0]" DisplayName="If-ParentNameMatch" sap:VirtualizedContainerService.HintSize="728,570" sap2010:WorkflowViewState.IdRef="If_1413">
+                                  <If Condition="[in_arr_ICWMemberNames isnot Nothing AndAlso (list_ICWMatchedResults IsNot Nothing AndAlso list_ICWMatchedResults.Count &gt; 0) AndAlso (list_CSCMatchedResults IsNot Nothing AndAlso list_CSCMatchedResults.Count &gt; 0)]" DisplayName="If-ParentNameMatch" sap:VirtualizedContainerService.HintSize="728,570" sap2010:WorkflowViewState.IdRef="If_1413">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -1223,7 +1237,7 @@
     Select(Function(p) CDec(p("PaymentAmount").ToString)).ToList()]</InArgument>
                                         </Assign.Value>
                                       </Assign>
-                                      <If Condition="[in_arr_CSCPaymentAmounts IsNot Nothing AndAlso in_arr_CSCPaymentAmounts.Length &gt; 0 AndAlso list_LatestPayments.Count &gt; 0 AndAlso Not in_arr_CSCPaymentAmounts.Any(Function(a) list_LatestPayments.Contains(CDec(a)))]" DisplayName="If (CSPH &amp; CSC payment match)" sap:VirtualizedContainerService.HintSize="530,570" sap2010:WorkflowViewState.IdRef="If_1431">
+                                      <If Condition="[in_arr_CSCPaymentAmounts IsNot Nothing AndAlso in_arr_CSCPaymentAmounts.Length &gt; 0 AndAlso (list_LatestPayments IsNot Nothing AndAlso list_LatestPayments.Count &gt; 0) AndAlso Not in_arr_CSCPaymentAmounts.Any(Function(a) list_LatestPayments.Contains(CDec(a)))]" DisplayName="If (CSPH &amp; CSC payment match)" sap:VirtualizedContainerService.HintSize="530,570" sap2010:WorkflowViewState.IdRef="If_1431">
                                         <If.Then>
                                           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_4653">
                                             <sap:WorkflowViewStateService.ViewState>
