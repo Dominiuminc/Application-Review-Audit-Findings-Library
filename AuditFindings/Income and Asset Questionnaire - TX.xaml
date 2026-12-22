@@ -590,7 +590,7 @@
                                     <OutArgument x:TypeArguments="x:String">[str_DUName]</OutArgument>
                                   </Assign.To>
                                   <Assign.Value>
-                                    <InArgument x:TypeArguments="x:String">[duJObj("MemberName")("Value").ToString]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("MemberName.Value"), JValue.CreateNull()).ToString]</InArgument>
                                   </Assign.Value>
                                 </Assign>
                                 <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DU LLM Name Matching - Invoke Workflow File (AuditFindings\DU LLM Name Matching.xaml)" sap:VirtualizedContainerService.HintSize="592,251" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_127" UnSafe="False" WorkflowFileName="AuditFindings\DU LLM Name Matching.xaml">
@@ -1502,7 +1502,7 @@
                                                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                                           </scg:Dictionary>
                                                         </sap:WorkflowViewStateService.ViewState>
-                                                        <If Condition="[list_MatchedIncomeTypes.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="546,1116" sap2010:WorkflowViewState.IdRef="If_1197">
+                                                        <If Condition="[(list_MatchedIncomeTypes IsNot Nothing AndAlso list_MatchedIncomeTypes.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="546,1116" sap2010:WorkflowViewState.IdRef="If_1197">
                                                           <sap:WorkflowViewStateService.ViewState>
                                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>

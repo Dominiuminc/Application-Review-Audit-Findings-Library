@@ -366,7 +366,7 @@
                                     <OutArgument x:TypeArguments="x:String">[str_DUName]</OutArgument>
                                   </Assign.To>
                                   <Assign.Value>
-                                    <InArgument x:TypeArguments="x:String">[duJObj("ApplicantName")("Value").ToString]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("ApplicantName.Value"), JValue.CreateNull()).ToString]</InArgument>
                                   </Assign.Value>
                                 </Assign>
                                 <TryCatch DisplayName="Try Catch - DU LLM Name Matching" sap:VirtualizedContainerService.HintSize="1090,587" sap2010:WorkflowViewState.IdRef="TryCatch_3">
@@ -441,7 +441,7 @@
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <If Condition="[jObj_JSON(&quot;ApplicantSection&quot;)(&quot;ApplicantName&quot;).ToString.Equals(str_MatchedName)]" DisplayName="If Names are the same" sap:VirtualizedContainerService.HintSize="994,907" sap2010:WorkflowViewState.IdRef="If_6">
+                                        <If Condition="[If(jObj_JSON.SelectToken(&quot;ApplicantSection.ApplicantName&quot;), JValue.CreateNull()).ToString.Equals(str_MatchedName)]" DisplayName="If Names are the same" sap:VirtualizedContainerService.HintSize="994,907" sap2010:WorkflowViewState.IdRef="If_6">
                                           <If.Then>
                                             <Sequence DisplayName="Then: If Names are the same" sap:VirtualizedContainerService.HintSize="960,726" sap2010:WorkflowViewState.IdRef="Sequence_21">
                                               <sap:WorkflowViewStateService.ViewState>
@@ -449,7 +449,7 @@
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                 </scg:Dictionary>
                                               </sap:WorkflowViewStateService.ViewState>
-                                              <Switch x:TypeArguments="x:String" DisplayName="Switch - CommisionTipsBonusFrequency" Expression="[System.Text.RegularExpressions.Regex.Replace(duJObj(&quot;CommisionTipsBonusFrequency&quot;)(&quot;Value&quot;).ToString, &quot;[^a-zA-Z]&quot;, &quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="898,302" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                                              <Switch x:TypeArguments="x:String" DisplayName="Switch - CommisionTipsBonusFrequency" Expression="[System.Text.RegularExpressions.Regex.Replace(If(duJObj.SelectToken(&quot;CommisionTipsBonusFrequency.Value&quot;), JValue.CreateNull()).ToString, &quot;[^a-zA-Z]&quot;, &quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="898,302" sap2010:WorkflowViewState.IdRef="Switch`1_1">
                                                 <Switch.Default>
                                                   <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_22">
                                                     <Assign DisplayName="Assign - unanswered (commissions frequency)" sap2010:WorkflowViewState.IdRef="Assign_6">
@@ -568,7 +568,7 @@
                                                   </Assign>
                                                 </Sequence>
                                               </Switch>
-                                              <Switch x:TypeArguments="x:String" DisplayName="Switch - CurrentWagesFrequency" Expression="[System.Text.RegularExpressions.Regex.Replace(duJObj(&quot;CurrentWagesFrequency&quot;)(&quot;Value&quot;).ToString, &quot;[^a-zA-Z]&quot;, &quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="898,296" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+                                              <Switch x:TypeArguments="x:String" DisplayName="Switch - CurrentWagesFrequency" Expression="[System.Text.RegularExpressions.Regex.Replace(If(duJObj.SelectToken(&quot;CurrentWagesFrequency.Value&quot;), JValue.CreateNull()).ToString, &quot;[^a-zA-Z]&quot;, &quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="898,296" sap2010:WorkflowViewState.IdRef="Switch`1_2">
                                                 <Switch.Default>
                                                   <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_30">
                                                     <Assign DisplayName="Assign - unanswered CurrentWagesFrequency" sap2010:WorkflowViewState.IdRef="Assign_14">
@@ -657,7 +657,7 @@
                                                   </Assign>
                                                 </Sequence>
                                               </Switch>
-                                              <Switch x:TypeArguments="x:String" DisplayName="Switch - PresentlyEmployed" Expression="[duJObj(&quot;PresentlyEmployed&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap2010:WorkflowViewState.IdRef="Switch`1_3">
+                                              <Switch x:TypeArguments="x:String" DisplayName="Switch - PresentlyEmployed" Expression="[If(duJObj.SelectToken(&quot;PresentlyEmployed.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap2010:WorkflowViewState.IdRef="Switch`1_3">
                                                 <Switch.Default>
                                                   <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_38">
                                                     <Assign DisplayName="Assign - unanswered PresentlyEmployed" sap2010:WorkflowViewState.IdRef="Assign_22">
@@ -734,7 +734,7 @@
                                         <OutArgument x:TypeArguments="x:String">[strEmployeeName]</OutArgument>
                                       </ui:AssignOperation.To>
                                       <ui:AssignOperation.Value>
-                                        <InArgument x:TypeArguments="x:String">[jObj_JSON("EmployerSection")("EmployeeName").ToString]</InArgument>
+                                        <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("EmployerSection.EmployeeName"), JValue.CreateNull()).ToString]</InArgument>
                                       </ui:AssignOperation.Value>
                                     </ui:AssignOperation>
                                     <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
@@ -742,7 +742,7 @@
                                         <OutArgument x:TypeArguments="x:String">[strFirmName]</OutArgument>
                                       </ui:AssignOperation.To>
                                       <ui:AssignOperation.Value>
-                                        <InArgument x:TypeArguments="x:String">[jObj_JSON("EmployerSignature")("FirmName").ToString]</InArgument>
+                                        <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("EmployerSignature.FirmName"), JValue.CreateNull()).ToString]</InArgument>
                                       </ui:AssignOperation.Value>
                                     </ui:AssignOperation>
                                     <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
@@ -750,7 +750,7 @@
                                         <OutArgument x:TypeArguments="x:String">[strFrequency]</OutArgument>
                                       </ui:AssignOperation.To>
                                       <ui:AssignOperation.Value>
-                                        <InArgument x:TypeArguments="x:String">[jObj_JSON("EmployerSection")("CurrentWagesFrequency").ToString.ToLower.Replace("-", "").Replace("_", "").Replace(" ", "").Trim]</InArgument>
+                                        <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("EmployerSection.CurrentWagesFrequency"), JValue.CreateNull()).ToString.ToLower.Replace("-", "").Replace("_", "").Replace(" ", "").Trim]</InArgument>
                                       </ui:AssignOperation.Value>
                                     </ui:AssignOperation>
                                     <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
@@ -758,7 +758,7 @@
                                         <OutArgument x:TypeArguments="x:Decimal">[decGross]</OutArgument>
                                       </ui:AssignOperation.To>
                                       <ui:AssignOperation.Value>
-                                        <InArgument x:TypeArguments="x:Decimal">[CDec(Val(jObj_JSON("EmployerSection")("CurrentWagesAmount").ToString.Replace("$", "").Replace(",", "").Trim))]</InArgument>
+                                        <InArgument x:TypeArguments="x:Decimal">[CDec(Val(If(jObj_JSON.SelectToken("EmployerSection.CurrentWagesAmount"), JValue.CreateNull()).ToString.Replace("$", "").Replace(",", "").Trim))]</InArgument>
                                       </ui:AssignOperation.Value>
                                     </ui:AssignOperation>
                                     <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
@@ -766,7 +766,7 @@
                                         <OutArgument x:TypeArguments="x:Decimal">[decOvertime]</OutArgument>
                                       </ui:AssignOperation.To>
                                       <ui:AssignOperation.Value>
-                                        <InArgument x:TypeArguments="x:Decimal">[CDec(Val(jObj_JSON("EmployerSection")("OvertimeRate").ToString.Replace("$", "").Replace(",", "").Trim))]</InArgument>
+                                        <InArgument x:TypeArguments="x:Decimal">[CDec(Val(If(jObj_JSON.SelectToken("EmployerSection.OvertimeRate"), JValue.CreateNull()).ToString.Replace("$", "").Replace(",", "").Trim))]</InArgument>
                                       </ui:AssignOperation.Value>
                                     </ui:AssignOperation>
                                     <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
@@ -774,7 +774,7 @@
                                         <OutArgument x:TypeArguments="x:Decimal">[decShiftDiff]</OutArgument>
                                       </ui:AssignOperation.To>
                                       <ui:AssignOperation.Value>
-                                        <InArgument x:TypeArguments="x:Decimal">[CDec(Val(jObj_JSON("EmployerSection")("ShiftDifferentialRate").ToString.Replace("$", "").Replace(",", "").Trim))]</InArgument>
+                                        <InArgument x:TypeArguments="x:Decimal">[CDec(Val(If(jObj_JSON.SelectToken("EmployerSection.ShiftDifferentialRate"), JValue.CreateNull()).ToString.Replace("$", "").Replace(",", "").Trim))]</InArgument>
                                       </ui:AssignOperation.Value>
                                     </ui:AssignOperation>
                                     <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
@@ -782,7 +782,7 @@
                                         <OutArgument x:TypeArguments="x:String">[strAnticipated]</OutArgument>
                                       </ui:AssignOperation.To>
                                       <ui:AssignOperation.Value>
-                                        <InArgument x:TypeArguments="x:String">[jObj_JSON("EmployerSection")("AnticipatedChangeOfRate").ToString.ToLower.Replace("$", "").Replace(",", "").Trim]</InArgument>
+                                        <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("EmployerSection.AnticipatedChangeOfRate"), JValue.CreateNull()).ToString.ToLower.Replace("$", "").Replace(",", "").Trim]</InArgument>
                                       </ui:AssignOperation.Value>
                                     </ui:AssignOperation>
                                     <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_8">
@@ -790,7 +790,7 @@
                                         <OutArgument x:TypeArguments="x:String">[strSeasonal]</OutArgument>
                                       </ui:AssignOperation.To>
                                       <ui:AssignOperation.Value>
-                                        <InArgument x:TypeArguments="x:String">[jObj_JSON("EmployerSection")("SeasonalSporadicWork").ToString.ToLower.Trim]</InArgument>
+                                        <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("EmployerSection.SeasonalSporadicWork"), JValue.CreateNull()).ToString.ToLower.Trim]</InArgument>
                                       </ui:AssignOperation.Value>
                                     </ui:AssignOperation>
                                   </scg:List>
@@ -803,25 +803,39 @@
                                   <Variable x:TypeArguments="sd:DataTable" Name="dt_IAQMatchingDoc" />
                                   <Variable x:TypeArguments="s:String[]" Name="arr_EVMemberName" />
                                 </Sequence.Variables>
-                                <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table - IAQ Employment Verification" FilterRowsMode="Keep" sap2010:WorkflowViewState.IdRef="FilterDataTable_4" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
-                                  <ui:FilterDataTable.Filters>
-                                    <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-                                      <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
-                                        <ui:FilterOperationArgument.Column>
-                                          <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                        </ui:FilterOperationArgument.Column>
-                                        <ui:FilterOperationArgument.Operand>
-                                          <InArgument x:TypeArguments="x:String">["Employment Verification"]</InArgument>
-                                        </ui:FilterOperationArgument.Operand>
-                                      </ui:FilterOperationArgument>
-                                    </scg:List>
-                                  </ui:FilterDataTable.Filters>
-                                  <ui:FilterDataTable.SelectColumns>
-                                    <scg:List x:TypeArguments="InArgument" Capacity="4">
-                                      <x:Null />
-                                    </scg:List>
-                                  </ui:FilterDataTable.SelectColumns>
-                                </ui:FilterDataTable>
+                                <If Condition="[in_dt_IncomeSourceDetails IsNot Nothing]" DisplayName="If - IncomeSourceDetails exists">
+                                  <If.Then>
+                                    <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table - IAQ Employment Verification" FilterRowsMode="Keep" sap2010:WorkflowViewState.IdRef="FilterDataTable_4" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
+                                      <ui:FilterDataTable.Filters>
+                                        <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                                          <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
+                                            <ui:FilterOperationArgument.Column>
+                                              <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                            </ui:FilterOperationArgument.Column>
+                                            <ui:FilterOperationArgument.Operand>
+                                              <InArgument x:TypeArguments="x:String">["Employment Verification"]</InArgument>
+                                            </ui:FilterOperationArgument.Operand>
+                                          </ui:FilterOperationArgument>
+                                        </scg:List>
+                                      </ui:FilterDataTable.Filters>
+                                      <ui:FilterDataTable.SelectColumns>
+                                        <scg:List x:TypeArguments="InArgument" Capacity="4">
+                                          <x:Null />
+                                        </scg:List>
+                                      </ui:FilterDataTable.SelectColumns>
+                                    </ui:FilterDataTable>
+                                  </If.Then>
+                                  <If.Else>
+                                    <Assign DisplayName="Assign - dt_IAQMatchingDoc Nothing">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="sd:DataTable">[dt_IAQMatchingDoc]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </If.Else>
+                                </If>
                                 <If Condition="[dt_IAQMatchingDoc IsNot Nothing AndAlso dt_IAQMatchingDoc.RowCount &gt; 0 AndAlso Not String.IsNullOrWhiteSpace(strEmployeeName)]" DisplayName="If - IAQ lists Employment Verification income" sap2010:WorkflowViewState.IdRef="If_36">
                                   <If.Then>
                                     <Sequence DisplayName="Then: If - IAQ lists Employment Verification income" sap2010:WorkflowViewState.IdRef="Sequence_95">
@@ -845,7 +859,7 @@
                                   </If.Then>
                                 </If>
                               </Sequence>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicantSection&quot;)(&quot;ApplicantDate&quot;).ToString)]" DisplayName="If - Applicant Date is blank" sap2010:WorkflowViewState.IdRef="If_7">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;ApplicantSection.ApplicantDate&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Applicant Date is blank" sap2010:WorkflowViewState.IdRef="If_7">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Applicant Date is blank" sap2010:WorkflowViewState.IdRef="Sequence_42">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_ApplicantDate&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_ApplicantDate" sap2010:WorkflowViewState.IdRef="AddDataRow_3" />
@@ -859,7 +873,7 @@
                                           <TryCatch DisplayName="Try Catch - Applicant Date Move In check" sap2010:WorkflowViewState.IdRef="TryCatch_4">
                                             <TryCatch.Try>
                                               <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_45">
-                                                <If Condition="[CDate(jObj_JSON(&quot;ApplicantSection&quot;)(&quot;ApplicantDate&quot;).ToString) &gt;= CDate(in_strMoveInDate).AddDays(-120)]" DisplayName="If Applicant Date within 120 Days of Move-In" sap2010:WorkflowViewState.IdRef="If_9">
+                                                <If Condition="[CDate(If(jObj_JSON.SelectToken(&quot;ApplicantSection.ApplicantDate&quot;), JValue.CreateNull()).ToString) &gt;= CDate(in_strMoveInDate).AddDays(-120)]" DisplayName="If Applicant Date within 120 Days of Move-In" sap2010:WorkflowViewState.IdRef="If_9">
                                                   <If.Then>
                                                     <Sequence DisplayName="Then: If Applicant Date within 120 Days of Move-In" sap2010:WorkflowViewState.IdRef="Sequence_46" />
                                                   </If.Then>
@@ -890,35 +904,35 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicantSection&quot;)(&quot;ApplicantName&quot;).ToString)]" DisplayName="If - Applicant Name is blank" sap2010:WorkflowViewState.IdRef="If_10">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;ApplicantSection.ApplicantName&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Applicant Name is blank" sap2010:WorkflowViewState.IdRef="If_10">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Applicant Name is blank" sap2010:WorkflowViewState.IdRef="Sequence_49">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_ApplicantName&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_ApplicantName" sap2010:WorkflowViewState.IdRef="AddDataRow_6" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicantSection&quot;)(&quot;DevelopmentName&quot;).ToString)]" DisplayName="If - Development Name is blank" sap2010:WorkflowViewState.IdRef="If_11">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;ApplicantSection.DevelopmentName&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Development Name is blank" sap2010:WorkflowViewState.IdRef="If_11">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Development Name is blank" sap2010:WorkflowViewState.IdRef="Sequence_50">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_DevelopmentName&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_DevelopmentName" sap2010:WorkflowViewState.IdRef="AddDataRow_7" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicantSection&quot;)(&quot;UnitNumber&quot;).ToString)]" DisplayName="If - Unit Number is blank" sap2010:WorkflowViewState.IdRef="If_12">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;ApplicantSection.UnitNumber&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Unit Number is blank" sap2010:WorkflowViewState.IdRef="If_12">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Unit Number is blank" sap2010:WorkflowViewState.IdRef="Sequence_51">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_UnitNumber&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_UnitNumber" sap2010:WorkflowViewState.IdRef="AddDataRow_8" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicantSection&quot;)(&quot;EmployerAddress&quot;).ToString)]" DisplayName="If - To (Employer name and address) is blank" sap2010:WorkflowViewState.IdRef="If_13">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;ApplicantSection.EmployerAddress&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - To (Employer name and address) is blank" sap2010:WorkflowViewState.IdRef="If_13">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - To (Employer name and address) is blank" sap2010:WorkflowViewState.IdRef="Sequence_52">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_ToField&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_ToField" sap2010:WorkflowViewState.IdRef="AddDataRow_9" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[Not jObj_JSON(&quot;ApplicantSection&quot;)(&quot;ApplicantSignature&quot;).ToString.ToLower.Contains(&quot;true&quot;)]" DisplayName="If - Applicant authorization signature is missing" sap2010:WorkflowViewState.IdRef="If_14">
+                              <If Condition="[Not If(jObj_JSON.SelectToken(&quot;ApplicantSection.ApplicantSignature&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;true&quot;)]" DisplayName="If - Applicant authorization signature is missing" sap2010:WorkflowViewState.IdRef="If_14">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Applicant authorization signature is missing" sap2010:WorkflowViewState.IdRef="Sequence_53">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_ApplicantSignature&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_ApplicantSignature" sap2010:WorkflowViewState.IdRef="AddDataRow_10" />
@@ -932,21 +946,21 @@
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;EmployerSection&quot;)(&quot;EmployeeTitle&quot;).ToString)]" DisplayName="If - Job Title is blank" sap2010:WorkflowViewState.IdRef="If_16">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;EmployerSection.EmployeeTitle&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Job Title is blank" sap2010:WorkflowViewState.IdRef="If_16">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Job Title is blank" sap2010:WorkflowViewState.IdRef="Sequence_55">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_JobTitle&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_JobTitle" sap2010:WorkflowViewState.IdRef="AddDataRow_12" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <Switch x:TypeArguments="x:String" DisplayName="Switch - Presently Employed" Expression="[jObj_JSON(&quot;EmployerSection&quot;)(&quot;PresentlyEmployeed&quot;).ToString.ToLower.Trim]" sap2010:WorkflowViewState.IdRef="Switch`1_4">
+                              <Switch x:TypeArguments="x:String" DisplayName="Switch - Presently Employed" Expression="[If(jObj_JSON.SelectToken(&quot;EmployerSection.PresentlyEmployeed&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap2010:WorkflowViewState.IdRef="Switch`1_4">
                                 <Switch.Default>
                                   <Sequence DisplayName="Presently Employed not answered" sap2010:WorkflowViewState.IdRef="Sequence_56">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_PresentlyEmployedUnanswered&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_PresentlyEmployedUnanswered" sap2010:WorkflowViewState.IdRef="AddDataRow_13" />
                                   </Sequence>
                                 </Switch.Default>
                                 <Sequence x:Key="yes" DisplayName="Presently Employed Yes" sap2010:WorkflowViewState.IdRef="Sequence_57">
-                                  <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;EmployerSection&quot;)(&quot;DateFirstEmployed&quot;).ToString)]" DisplayName="If - Date First Employed not provided" sap2010:WorkflowViewState.IdRef="If_17">
+                                  <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;EmployerSection.DateFirstEmployed&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Date First Employed not provided" sap2010:WorkflowViewState.IdRef="If_17">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Date First Employed not provided" sap2010:WorkflowViewState.IdRef="Sequence_58">
                                         <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_PresentlyEmployedYes&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_PresentlyEmployedYes" sap2010:WorkflowViewState.IdRef="AddDataRow_14" />
@@ -958,7 +972,7 @@
                                   <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_PresentlyEmployedNo&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_PresentlyEmployedNo" sap2010:WorkflowViewState.IdRef="AddDataRow_15" />
                                 </Sequence>
                               </Switch>
-                              <If Condition="[Val(jObj_JSON(&quot;EmployerSection&quot;)(&quot;CommisionTipsBonus&quot;).ToString.Replace(&quot;$&quot;, &quot;&quot;).Replace(&quot;,&quot;, &quot;&quot;).Trim) &lt;&gt; 0 OrElse (Not String.IsNullOrWhiteSpace(jObj_JSON(&quot;EmployerSection&quot;)(&quot;CommisionTipsBonusFrequency&quot;).ToString) AndAlso Not jObj_JSON(&quot;EmployerSection&quot;)(&quot;CommisionTipsBonusFrequency&quot;).ToString.ToLower.Trim.Equals(&quot;unanswered&quot;))]" DisplayName="If - Commission, bonuses, tips or other compensation documented" sap2010:WorkflowViewState.IdRef="If_18">
+                              <If Condition="[Val(If(jObj_JSON.SelectToken(&quot;EmployerSection.CommisionTipsBonus&quot;), JValue.CreateNull()).ToString.Replace(&quot;$&quot;, &quot;&quot;).Replace(&quot;,&quot;, &quot;&quot;).Trim) &lt;&gt; 0 OrElse (Not String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;EmployerSection.CommisionTipsBonusFrequency&quot;), JValue.CreateNull()).ToString) AndAlso Not If(jObj_JSON.SelectToken(&quot;EmployerSection.CommisionTipsBonusFrequency&quot;), JValue.CreateNull()).ToString.ToLower.Trim.Equals(&quot;unanswered&quot;))]" DisplayName="If - Commission, bonuses, tips or other compensation documented" sap2010:WorkflowViewState.IdRef="If_18">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Commission, bonuses, tips or other compensation documented" sap2010:WorkflowViewState.IdRef="Sequence_60">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_CommissionCheck&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_CommissionCheck" sap2010:WorkflowViewState.IdRef="AddDataRow_16" />
@@ -996,7 +1010,7 @@
                                         <InArgument x:TypeArguments="x:String" x:Key="in_Threshold">[in_Config("FindAllMatches_Threshold").ToString]</InArgument>
                                       </ui:InvokeWorkflowFile.Arguments>
                                     </ui:InvokeWorkflowFile>
-                                    <If Condition="[Not String.IsNullOrWhiteSpace(strEmployeeName) AndAlso Not (in_ArrICWMemberNames IsNot Nothing AndAlso list_ICWMatchedResults.Count &gt; 0 AndAlso list_EDCMatchedResults.Count &gt; 0)]" DisplayName="If - Employee Name does not match ICW and Day Calculator" sap2010:WorkflowViewState.IdRef="If_38">
+                                    <If Condition="[Not String.IsNullOrWhiteSpace(strEmployeeName) AndAlso Not (in_ArrICWMemberNames IsNot Nothing AndAlso (list_ICWMatchedResults IsNot Nothing AndAlso list_ICWMatchedResults.Count &gt; 0) AndAlso (list_EDCMatchedResults IsNot Nothing AndAlso list_EDCMatchedResults.Count &gt; 0))]" DisplayName="If - Employee Name does not match ICW and Day Calculator" sap2010:WorkflowViewState.IdRef="If_38">
                                       <If.Then>
                                         <Sequence DisplayName="Then: If - Employee Name does not match ICW and Day Calculator" sap2010:WorkflowViewState.IdRef="Sequence_97">
                                           <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_EmployeeName&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_EmployeeName" sap2010:WorkflowViewState.IdRef="AddDataRow_35" />
@@ -1113,28 +1127,28 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[Not jObj_JSON(&quot;EmployerSignature&quot;)(&quot;EmployerSignature&quot;).ToString.ToLower.Contains(&quot;true&quot;)]" DisplayName="If - Employer representative signature is missing" sap2010:WorkflowViewState.IdRef="If_26">
+                              <If Condition="[Not If(jObj_JSON.SelectToken(&quot;EmployerSignature.EmployerSignature&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;true&quot;)]" DisplayName="If - Employer representative signature is missing" sap2010:WorkflowViewState.IdRef="If_26">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Employer representative signature is missing" sap2010:WorkflowViewState.IdRef="Sequence_76">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_RepSignature&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_RepSignature" sap2010:WorkflowViewState.IdRef="AddDataRow_24" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;EmployerSignature&quot;)(&quot;EmployerPrintedName&quot;).ToString)]" DisplayName="If - Employer representative printed name is blank" sap2010:WorkflowViewState.IdRef="If_27">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;EmployerSignature.EmployerPrintedName&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Employer representative printed name is blank" sap2010:WorkflowViewState.IdRef="If_27">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Employer representative printed name is blank" sap2010:WorkflowViewState.IdRef="Sequence_77">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_RepPrintedName&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_RepPrintedName" sap2010:WorkflowViewState.IdRef="AddDataRow_25" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[jObj_JSON(&quot;EmployerSignature&quot;)(&quot;EmployerTitle&quot;) Is Nothing OrElse String.IsNullOrWhiteSpace(jObj_JSON(&quot;EmployerSignature&quot;)(&quot;EmployerTitle&quot;).ToString)]" DisplayName="If - Employer representative title is blank" sap2010:WorkflowViewState.IdRef="If_28">
+                              <If Condition="[jObj_JSON.SelectToken(&quot;EmployerSignature.EmployerTitle&quot;) Is Nothing OrElse String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;EmployerSignature.EmployerTitle&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Employer representative title is blank" sap2010:WorkflowViewState.IdRef="If_28">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Employer representative title is blank" sap2010:WorkflowViewState.IdRef="Sequence_78">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_RepTitle&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_RepTitle" sap2010:WorkflowViewState.IdRef="AddDataRow_26" />
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;EmployerSignature&quot;)(&quot;EmployerTelephone&quot;).ToString)]" DisplayName="If - Employer representative telephone number is blank" sap2010:WorkflowViewState.IdRef="If_29">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;EmployerSignature.EmployerTelephone&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Employer representative telephone number is blank" sap2010:WorkflowViewState.IdRef="If_29">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Employer representative telephone number is blank" sap2010:WorkflowViewState.IdRef="Sequence_79">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_RepTelephone&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_RepTelephone" sap2010:WorkflowViewState.IdRef="AddDataRow_27" />
@@ -1148,7 +1162,7 @@
                                   </Sequence>
                                 </If.Then>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;EmployerSignature&quot;)(&quot;EmployerCompletionDate&quot;).ToString)]" DisplayName="If - Completion Date is blank" sap2010:WorkflowViewState.IdRef="If_31">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;EmployerSignature.EmployerCompletionDate&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Completion Date is blank" sap2010:WorkflowViewState.IdRef="If_31">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Completion Date is blank" sap2010:WorkflowViewState.IdRef="Sequence_81">
                                     <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_CompletionDate&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_CompletionDate" sap2010:WorkflowViewState.IdRef="AddDataRow_29" />
@@ -1162,7 +1176,7 @@
                                           <TryCatch DisplayName="Try Catch - Completion Date Move In check" sap2010:WorkflowViewState.IdRef="TryCatch_5">
                                             <TryCatch.Try>
                                               <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_84">
-                                                <If Condition="[CDate(jObj_JSON(&quot;EmployerSignature&quot;)(&quot;EmployerCompletionDate&quot;).ToString) &gt;= CDate(in_strMoveInDate).AddDays(-120)]" DisplayName="If Completion Date within 120 Days of Move-In" sap2010:WorkflowViewState.IdRef="If_33">
+                                                <If Condition="[CDate(If(jObj_JSON.SelectToken(&quot;EmployerSignature.EmployerCompletionDate&quot;), JValue.CreateNull()).ToString) &gt;= CDate(in_strMoveInDate).AddDays(-120)]" DisplayName="If Completion Date within 120 Days of Move-In" sap2010:WorkflowViewState.IdRef="If_33">
                                                   <If.Then>
                                                     <Sequence DisplayName="Then: If Completion Date within 120 Days of Move-In" sap2010:WorkflowViewState.IdRef="Sequence_85" />
                                                   </If.Then>
@@ -1203,7 +1217,7 @@
                           <Variable x:TypeArguments="sd:DataTable" Name="dt_EVincomeDocDetails" />
                           <Variable x:TypeArguments="x:Boolean" Name="bool_DiscardSameIncomeDocsExists" />
                         </Sequence.Variables>
-                        <If Condition="[jArrExtResults.Select(Function(x) (x(&quot;EmployerSection&quot;)(&quot;EmployeeName&quot;).ToString.Trim &amp; &quot;|&quot; &amp; x(&quot;EmployerSignature&quot;)(&quot;FirmName&quot;).ToString.Trim).ToUpper).Where(Function(k) Not k.StartsWith(&quot;|&quot;)).GroupBy(Function(k) k).Any(Function(g) g.Count() &gt; 1)]" DisplayName="If - Multiple EV records for same employment" sap2010:WorkflowViewState.IdRef="If_34">
+                        <If Condition="[jArrExtResults.Select(Function(x) (If(x.SelectToken(&quot;EmployerSection.EmployeeName&quot;), JValue.CreateNull()).ToString.Trim &amp; &quot;|&quot; &amp; If(x.SelectToken(&quot;EmployerSignature.FirmName&quot;), JValue.CreateNull()).ToString.Trim).ToUpper).Where(Function(k) Not k.StartsWith(&quot;|&quot;)).GroupBy(Function(k) k).Any(Function(g) g.Count() &gt; 1)]" DisplayName="If - Multiple EV records for same employment" sap2010:WorkflowViewState.IdRef="If_34">
                           <If.Then>
                             <Sequence DisplayName="Then: If - Multiple EV records for same employment" sap2010:WorkflowViewState.IdRef="Sequence_89">
                               <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;EV&quot;,&quot;PageNum&quot;,in_Config(&quot;EV_FL_MultipleEmployment&quot;).ToString,&quot;&quot;}]" DataTable="[io_dtAuditFindings]" DisplayName="Add Data Row - EV_FL_MultipleEmployment" sap2010:WorkflowViewState.IdRef="AddDataRow_32" />

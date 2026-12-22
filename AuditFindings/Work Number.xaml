@@ -394,7 +394,7 @@
                                           <OutArgument x:TypeArguments="x:String">[str_Employer]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("WorkNumber")("EmployeeAndCompensationInformation")("EmployerName").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("WorkNumber.EmployeeAndCompensationInformation.EmployerName"), JValue.CreateNull()).ToString]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_172">
@@ -402,7 +402,7 @@
                                           <OutArgument x:TypeArguments="x:String">[str_Frequency]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("WorkNumber")("EmployeeAndCompensationInformation")("PayCycle").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("WorkNumber.EmployeeAndCompensationInformation.PayCycle"), JValue.CreateNull()).ToString]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_173">
@@ -410,7 +410,7 @@
                                           <OutArgument x:TypeArguments="x:String">[str_EmployeeName]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("WorkNumber")("EmployeeName").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("WorkNumber.EmployeeName"), JValue.CreateNull()).ToString]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_174">
@@ -418,7 +418,7 @@
                                           <OutArgument x:TypeArguments="x:String">[str_Status]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("WorkNumber")("EmployeeAndCompensationInformation")("EmploymentStatus").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("WorkNumber.EmployeeAndCompensationInformation.EmploymentStatus"), JValue.CreateNull()).ToString]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_175">
@@ -426,7 +426,7 @@
                                           <OutArgument x:TypeArguments="x:String">[str_Date]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("WorkNumber")("InformationCurrentAsOf").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("WorkNumber.InformationCurrentAsOf"), JValue.CreateNull()).ToString]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                     </scg:List>
@@ -468,41 +468,55 @@
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="354,184" sap2010:WorkflowViewState.IdRef="FilterDataTable_61" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
-                                          <ui:FilterDataTable.Filters>
-                                            <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-                                              <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
-                                                <ui:FilterOperationArgument.Column>
-                                                  <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                                </ui:FilterOperationArgument.Column>
-                                                <ui:FilterOperationArgument.Operand>
-                                                  <InArgument x:TypeArguments="x:String">["Self-Employment"]</InArgument>
-                                                </ui:FilterOperationArgument.Operand>
-                                              </ui:FilterOperationArgument>
-                                              <ui:FilterOperationArgument BooleanOperator="Or" Operator="CONTAINS">
-                                                <ui:FilterOperationArgument.Column>
-                                                  <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                                </ui:FilterOperationArgument.Column>
-                                                <ui:FilterOperationArgument.Operand>
-                                                  <InArgument x:TypeArguments="x:String">["Self Employment"]</InArgument>
-                                                </ui:FilterOperationArgument.Operand>
-                                              </ui:FilterOperationArgument>
-                                              <ui:FilterOperationArgument BooleanOperator="Or" Operator="CONTAINS">
-                                                <ui:FilterOperationArgument.Column>
-                                                  <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                                </ui:FilterOperationArgument.Column>
-                                                <ui:FilterOperationArgument.Operand>
-                                                  <InArgument x:TypeArguments="x:String">["Selfemployment"]</InArgument>
-                                                </ui:FilterOperationArgument.Operand>
-                                              </ui:FilterOperationArgument>
-                                            </scg:List>
-                                          </ui:FilterDataTable.Filters>
-                                          <ui:FilterDataTable.SelectColumns>
-                                            <scg:List x:TypeArguments="InArgument" Capacity="4">
-                                              <x:Null />
-                                            </scg:List>
-                                          </ui:FilterDataTable.SelectColumns>
-                                        </ui:FilterDataTable>
+                                        <If Condition="[in_dt_IncomeSourceDetails IsNot Nothing]" DisplayName="If - IncomeSourceDetails exists">
+                                          <If.Then>
+                                            <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="354,184" sap2010:WorkflowViewState.IdRef="FilterDataTable_61" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
+                                              <ui:FilterDataTable.Filters>
+                                                <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                                                  <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
+                                                    <ui:FilterOperationArgument.Column>
+                                                      <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                                    </ui:FilterOperationArgument.Column>
+                                                    <ui:FilterOperationArgument.Operand>
+                                                      <InArgument x:TypeArguments="x:String">["Self-Employment"]</InArgument>
+                                                    </ui:FilterOperationArgument.Operand>
+                                                  </ui:FilterOperationArgument>
+                                                  <ui:FilterOperationArgument BooleanOperator="Or" Operator="CONTAINS">
+                                                    <ui:FilterOperationArgument.Column>
+                                                      <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                                    </ui:FilterOperationArgument.Column>
+                                                    <ui:FilterOperationArgument.Operand>
+                                                      <InArgument x:TypeArguments="x:String">["Self Employment"]</InArgument>
+                                                    </ui:FilterOperationArgument.Operand>
+                                                  </ui:FilterOperationArgument>
+                                                  <ui:FilterOperationArgument BooleanOperator="Or" Operator="CONTAINS">
+                                                    <ui:FilterOperationArgument.Column>
+                                                      <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                                    </ui:FilterOperationArgument.Column>
+                                                    <ui:FilterOperationArgument.Operand>
+                                                      <InArgument x:TypeArguments="x:String">["Selfemployment"]</InArgument>
+                                                    </ui:FilterOperationArgument.Operand>
+                                                  </ui:FilterOperationArgument>
+                                                </scg:List>
+                                              </ui:FilterDataTable.Filters>
+                                              <ui:FilterDataTable.SelectColumns>
+                                                <scg:List x:TypeArguments="InArgument" Capacity="4">
+                                                  <x:Null />
+                                                </scg:List>
+                                              </ui:FilterDataTable.SelectColumns>
+                                            </ui:FilterDataTable>
+                                          </If.Then>
+                                          <If.Else>
+                                            <Assign DisplayName="Assign - dt_IAQMatchingDoc Nothing">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="sd:DataTable">[dt_IAQMatchingDoc]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                          </If.Else>
+                                        </If>
                                       </Sequence>
                                     </ui:CommentOut.Body>
                                     <sap:WorkflowViewStateService.ViewState>
@@ -561,7 +575,7 @@
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
                                                 <ausas:FindAllMatches Candidates="[arr_WNMemberName]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="546,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_1" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_EmployeeName]" Result="[list_MatchedNamesIAQ]" />
-                                                <If Condition="[list_MatchedNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="546,1382" sap2010:WorkflowViewState.IdRef="If_894">
+                                                <If Condition="[(list_MatchedNamesIAQ IsNot Nothing AndAlso list_MatchedNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="546,1382" sap2010:WorkflowViewState.IdRef="If_894">
                                                   <sap:WorkflowViewStateService.ViewState>
                                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -579,7 +593,7 @@
                                                         </scg:Dictionary>
                                                       </sap:WorkflowViewStateService.ViewState>
                                                       <ausas:FindAllMatches Candidates="[arr_WNMemberIS]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_2" MinThreshold="[CDec(in_Config(&quot;FindAllBusinessNmeMatches_Threshold&quot;).ToString)]" Query="[str_Employer]" Result="[list_MatchedBusinessNamesIAQ]" />
-                                                      <If Condition="[list_MatchedBusinessNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_893">
+                                                      <If Condition="[(list_MatchedBusinessNamesIAQ IsNot Nothing AndAlso list_MatchedBusinessNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_893">
                                                         <If.Then>
                                                           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,103" sap2010:WorkflowViewState.IdRef="Sequence_3181">
                                                             <sap:WorkflowViewStateService.ViewState>
@@ -756,7 +770,7 @@
                                                   <x:Boolean x:Key="IsPinned">True</x:Boolean>
                                                 </scg:Dictionary>
                                               </sap:WorkflowViewStateService.ViewState>
-                                              <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each currentJIncomeSummary" sap:VirtualizedContainerService.HintSize="575,1146" sap2010:WorkflowViewState.IdRef="ForEach`1_58" Values="[jObj_JSON(&quot;WorkNumber&quot;)(&quot;IncomeSummary&quot;)]">
+                                              <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each currentJIncomeSummary" sap:VirtualizedContainerService.HintSize="575,1146" sap2010:WorkflowViewState.IdRef="ForEach`1_58" Values="[jObj_JSON.SelectToken(&quot;WorkNumber.IncomeSummary&quot;)]">
                                                 <ui:ForEach.Body>
                                                   <ActivityAction x:TypeArguments="njl:JToken">
                                                     <ActivityAction.Argument>
@@ -929,7 +943,7 @@
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
                                               </ui:InvokeWorkflowFile>
-                                              <If Condition="[in_arr_ICWMemberNames isnot Nothing AndAlso list_ICWMatchedResults.Count&gt;0 AndAlso list_EDCMatchedResults.Count&gt;0]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_817">
+                                              <If Condition="[in_arr_ICWMemberNames isnot Nothing AndAlso (list_ICWMatchedResults IsNot Nothing AndAlso list_ICWMatchedResults.Count &gt; 0) AndAlso (list_EDCMatchedResults IsNot Nothing AndAlso list_EDCMatchedResults.Count &gt; 0)]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_817">
                                                 <sap:WorkflowViewStateService.ViewState>
                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -1059,7 +1073,7 @@
                                                         <OutArgument x:TypeArguments="njl:JArray">[jarr_PayPeriods]</OutArgument>
                                                       </Assign.To>
                                                       <Assign.Value>
-                                                        <InArgument x:TypeArguments="njl:JArray">[CType(jObj_JSON("WorkNumber")("HistoricalPayPeriod"), Newtonsoft.Json.Linq.JArray)]</InArgument>
+                                                        <InArgument x:TypeArguments="njl:JArray">[CType(jObj_JSON.SelectToken("WorkNumber.HistoricalPayPeriod"), Newtonsoft.Json.Linq.JArray)]</InArgument>
                                                       </Assign.Value>
                                                       <sap:WorkflowViewStateService.ViewState>
                                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">

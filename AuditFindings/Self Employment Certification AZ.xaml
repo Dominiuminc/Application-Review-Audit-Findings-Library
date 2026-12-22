@@ -437,25 +437,39 @@
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="354,184" sap2010:WorkflowViewState.IdRef="FilterDataTable_5" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
-                                            <ui:FilterDataTable.Filters>
-                                              <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-                                                <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
-                                                  <ui:FilterOperationArgument.Column>
-                                                    <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                                  </ui:FilterOperationArgument.Column>
-                                                  <ui:FilterOperationArgument.Operand>
-                                                    <InArgument x:TypeArguments="x:String">["1040"]</InArgument>
-                                                  </ui:FilterOperationArgument.Operand>
-                                                </ui:FilterOperationArgument>
-                                              </scg:List>
-                                            </ui:FilterDataTable.Filters>
-                                            <ui:FilterDataTable.SelectColumns>
-                                              <scg:List x:TypeArguments="InArgument" Capacity="4">
-                                                <x:Null />
-                                              </scg:List>
-                                            </ui:FilterDataTable.SelectColumns>
-                                          </ui:FilterDataTable>
+                                          <If Condition="[in_dt_IncomeSourceDetails IsNot Nothing]" DisplayName="If - IncomeSourceDetails exists">
+                                            <If.Then>
+                                              <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="354,184" sap2010:WorkflowViewState.IdRef="FilterDataTable_5" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
+                                                <ui:FilterDataTable.Filters>
+                                                  <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                                                    <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
+                                                      <ui:FilterOperationArgument.Column>
+                                                        <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                                      </ui:FilterOperationArgument.Column>
+                                                      <ui:FilterOperationArgument.Operand>
+                                                        <InArgument x:TypeArguments="x:String">["1040"]</InArgument>
+                                                      </ui:FilterOperationArgument.Operand>
+                                                    </ui:FilterOperationArgument>
+                                                  </scg:List>
+                                                </ui:FilterDataTable.Filters>
+                                                <ui:FilterDataTable.SelectColumns>
+                                                  <scg:List x:TypeArguments="InArgument" Capacity="4">
+                                                    <x:Null />
+                                                  </scg:List>
+                                                </ui:FilterDataTable.SelectColumns>
+                                              </ui:FilterDataTable>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Assign DisplayName="Assign - dt_IAQMatchingDoc Nothing">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="sd:DataTable">[dt_IAQMatchingDoc]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                            </If.Else>
+                                          </If>
                                         </Sequence>
                                       </ui:CommentOut.Body>
                                       <sap:WorkflowViewStateService.ViewState>
@@ -478,10 +492,10 @@
                                         <OutArgument x:TypeArguments="s:String[]">[arr_1040MemberName]</OutArgument>
                                       </Assign.To>
                                       <Assign.Value>
-                                        <InArgument x:TypeArguments="s:String[]">[dt_IAQMatchingDoc.AsEnumerable().Select(Function(r) r("MemberName").ToString().Trim()).ToArray()]</InArgument>
+                                        <InArgument x:TypeArguments="s:String[]">[If(dt_IAQMatchingDoc, New DataTable()).AsEnumerable().Select(Function(r) r("MemberName").ToString().Trim()).ToArray()]</InArgument>
                                       </Assign.Value>
                                     </Assign>
-                                    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="546,1061" sap2010:WorkflowViewState.IdRef="ForEach`1_5" Values="[dt_IAQMatchingDoc.AsEnumerable()]">
+                                    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="546,1061" sap2010:WorkflowViewState.IdRef="ForEach`1_5" Values="[If(dt_IAQMatchingDoc, New DataTable()).AsEnumerable()]">
                                       <ui:ForEach.Body>
                                         <ActivityAction x:TypeArguments="sd:DataRow">
                                           <ActivityAction.Argument>
@@ -494,7 +508,7 @@
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
                                             <ausas:FindAllMatches Candidates="[arr_1040MemberName]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_2" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_1040Name]" Result="[list_MatchedNamesIAQ]" />
-                                            <If Condition="[list_MatchedNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_23">
+                                            <If Condition="[(list_MatchedNamesIAQ IsNot Nothing AndAlso list_MatchedNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_23">
                                               <sap:WorkflowViewStateService.ViewState>
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -798,25 +812,39 @@
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="354,184" sap2010:WorkflowViewState.IdRef="FilterDataTable_6" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
-                                            <ui:FilterDataTable.Filters>
-                                              <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-                                                <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
-                                                  <ui:FilterOperationArgument.Column>
-                                                    <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                                  </ui:FilterOperationArgument.Column>
-                                                  <ui:FilterOperationArgument.Operand>
-                                                    <InArgument x:TypeArguments="x:String">["Schedule C"]</InArgument>
-                                                  </ui:FilterOperationArgument.Operand>
-                                                </ui:FilterOperationArgument>
-                                              </scg:List>
-                                            </ui:FilterDataTable.Filters>
-                                            <ui:FilterDataTable.SelectColumns>
-                                              <scg:List x:TypeArguments="InArgument" Capacity="4">
-                                                <x:Null />
-                                              </scg:List>
-                                            </ui:FilterDataTable.SelectColumns>
-                                          </ui:FilterDataTable>
+                                          <If Condition="[in_dt_IncomeSourceDetails IsNot Nothing]" DisplayName="If - IncomeSourceDetails exists">
+                                            <If.Then>
+                                              <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="354,184" sap2010:WorkflowViewState.IdRef="FilterDataTable_6" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
+                                                <ui:FilterDataTable.Filters>
+                                                  <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                                                    <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
+                                                      <ui:FilterOperationArgument.Column>
+                                                        <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                                      </ui:FilterOperationArgument.Column>
+                                                      <ui:FilterOperationArgument.Operand>
+                                                        <InArgument x:TypeArguments="x:String">["Schedule C"]</InArgument>
+                                                      </ui:FilterOperationArgument.Operand>
+                                                    </ui:FilterOperationArgument>
+                                                  </scg:List>
+                                                </ui:FilterDataTable.Filters>
+                                                <ui:FilterDataTable.SelectColumns>
+                                                  <scg:List x:TypeArguments="InArgument" Capacity="4">
+                                                    <x:Null />
+                                                  </scg:List>
+                                                </ui:FilterDataTable.SelectColumns>
+                                              </ui:FilterDataTable>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Assign DisplayName="Assign - dt_IAQMatchingDoc Nothing">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="sd:DataTable">[dt_IAQMatchingDoc]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                            </If.Else>
+                                          </If>
                                         </Sequence>
                                       </ui:CommentOut.Body>
                                       <sap:WorkflowViewStateService.ViewState>
@@ -839,10 +867,10 @@
                                         <OutArgument x:TypeArguments="s:String[]">[arr_SceduleCMemberName]</OutArgument>
                                       </Assign.To>
                                       <Assign.Value>
-                                        <InArgument x:TypeArguments="s:String[]">[dt_IAQMatchingDoc.AsEnumerable().Select(Function(r) r("MemberName").ToString().Trim()).ToArray()]</InArgument>
+                                        <InArgument x:TypeArguments="s:String[]">[If(dt_IAQMatchingDoc, New DataTable()).AsEnumerable().Select(Function(r) r("MemberName").ToString().Trim()).ToArray()]</InArgument>
                                       </Assign.Value>
                                     </Assign>
-                                    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="546,1061" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[dt_IAQMatchingDoc.AsEnumerable()]">
+                                    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="546,1061" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[If(dt_IAQMatchingDoc, New DataTable()).AsEnumerable()]">
                                       <ui:ForEach.Body>
                                         <ActivityAction x:TypeArguments="sd:DataRow">
                                           <ActivityAction.Argument>
@@ -855,7 +883,7 @@
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
                                             <ausas:FindAllMatches Candidates="[arr_SceduleCMemberName]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_3" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_ProprietorName]" Result="[list_MatchedNamesIAQ]" />
-                                            <If Condition="[list_MatchedNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_24">
+                                            <If Condition="[(list_MatchedNamesIAQ IsNot Nothing AndAlso list_MatchedNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_24">
                                               <sap:WorkflowViewStateService.ViewState>
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1203,41 +1231,55 @@
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="354,184" sap2010:WorkflowViewState.IdRef="FilterDataTable_7" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
-                                            <ui:FilterDataTable.Filters>
-                                              <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-                                                <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
-                                                  <ui:FilterOperationArgument.Column>
-                                                    <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                                  </ui:FilterOperationArgument.Column>
-                                                  <ui:FilterOperationArgument.Operand>
-                                                    <InArgument x:TypeArguments="x:String">["Self-Employment"]</InArgument>
-                                                  </ui:FilterOperationArgument.Operand>
-                                                </ui:FilterOperationArgument>
-                                                <ui:FilterOperationArgument BooleanOperator="Or" Operator="CONTAINS">
-                                                  <ui:FilterOperationArgument.Column>
-                                                    <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                                  </ui:FilterOperationArgument.Column>
-                                                  <ui:FilterOperationArgument.Operand>
-                                                    <InArgument x:TypeArguments="x:String">["Self Employment"]</InArgument>
-                                                  </ui:FilterOperationArgument.Operand>
-                                                </ui:FilterOperationArgument>
-                                                <ui:FilterOperationArgument BooleanOperator="Or" Operator="CONTAINS">
-                                                  <ui:FilterOperationArgument.Column>
-                                                    <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
-                                                  </ui:FilterOperationArgument.Column>
-                                                  <ui:FilterOperationArgument.Operand>
-                                                    <InArgument x:TypeArguments="x:String">["Selfemployment"]</InArgument>
-                                                  </ui:FilterOperationArgument.Operand>
-                                                </ui:FilterOperationArgument>
-                                              </scg:List>
-                                            </ui:FilterDataTable.Filters>
-                                            <ui:FilterDataTable.SelectColumns>
-                                              <scg:List x:TypeArguments="InArgument" Capacity="4">
-                                                <x:Null />
-                                              </scg:List>
-                                            </ui:FilterDataTable.SelectColumns>
-                                          </ui:FilterDataTable>
+                                          <If Condition="[in_dt_IncomeSourceDetails IsNot Nothing]" DisplayName="If - IncomeSourceDetails exists">
+                                            <If.Then>
+                                              <ui:FilterDataTable DataTable="[in_dt_IncomeSourceDetails]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="354,184" sap2010:WorkflowViewState.IdRef="FilterDataTable_7" OutputDataTable="[dt_IAQMatchingDoc]" SelectColumnsMode="Remove">
+                                                <ui:FilterDataTable.Filters>
+                                                  <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                                                    <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
+                                                      <ui:FilterOperationArgument.Column>
+                                                        <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                                      </ui:FilterOperationArgument.Column>
+                                                      <ui:FilterOperationArgument.Operand>
+                                                        <InArgument x:TypeArguments="x:String">["Self-Employment"]</InArgument>
+                                                      </ui:FilterOperationArgument.Operand>
+                                                    </ui:FilterOperationArgument>
+                                                    <ui:FilterOperationArgument BooleanOperator="Or" Operator="CONTAINS">
+                                                      <ui:FilterOperationArgument.Column>
+                                                        <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                                      </ui:FilterOperationArgument.Column>
+                                                      <ui:FilterOperationArgument.Operand>
+                                                        <InArgument x:TypeArguments="x:String">["Self Employment"]</InArgument>
+                                                      </ui:FilterOperationArgument.Operand>
+                                                    </ui:FilterOperationArgument>
+                                                    <ui:FilterOperationArgument BooleanOperator="Or" Operator="CONTAINS">
+                                                      <ui:FilterOperationArgument.Column>
+                                                        <InArgument x:TypeArguments="x:String">["IncomeType"]</InArgument>
+                                                      </ui:FilterOperationArgument.Column>
+                                                      <ui:FilterOperationArgument.Operand>
+                                                        <InArgument x:TypeArguments="x:String">["Selfemployment"]</InArgument>
+                                                      </ui:FilterOperationArgument.Operand>
+                                                    </ui:FilterOperationArgument>
+                                                  </scg:List>
+                                                </ui:FilterDataTable.Filters>
+                                                <ui:FilterDataTable.SelectColumns>
+                                                  <scg:List x:TypeArguments="InArgument" Capacity="4">
+                                                    <x:Null />
+                                                  </scg:List>
+                                                </ui:FilterDataTable.SelectColumns>
+                                              </ui:FilterDataTable>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Assign DisplayName="Assign - dt_IAQMatchingDoc Nothing">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="sd:DataTable">[dt_IAQMatchingDoc]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                            </If.Else>
+                                          </If>
                                         </Sequence>
                                       </ui:CommentOut.Body>
                                       <sap:WorkflowViewStateService.ViewState>
@@ -1260,7 +1302,7 @@
                                         <OutArgument x:TypeArguments="s:String[]">[arr_PandLMemberName]</OutArgument>
                                       </Assign.To>
                                       <Assign.Value>
-                                        <InArgument x:TypeArguments="s:String[]">[dt_IAQMatchingDoc.AsEnumerable().Select(Function(r) r("MemberName").ToString().Trim()).ToArray()]</InArgument>
+                                        <InArgument x:TypeArguments="s:String[]">[If(dt_IAQMatchingDoc, New DataTable()).AsEnumerable().Select(Function(r) r("MemberName").ToString().Trim()).ToArray()]</InArgument>
                                       </Assign.Value>
                                     </Assign>
                                     <Assign sap:VirtualizedContainerService.HintSize="784,114" sap2010:WorkflowViewState.IdRef="Assign_26">
@@ -1268,10 +1310,10 @@
                                         <OutArgument x:TypeArguments="s:String[]">[arr_PandLMemberIS]</OutArgument>
                                       </Assign.To>
                                       <Assign.Value>
-                                        <InArgument x:TypeArguments="s:String[]">[dt_IAQMatchingDoc.AsEnumerable().Select(Function(r) r("IncomeSource").ToString().Trim()).ToArray()]</InArgument>
+                                        <InArgument x:TypeArguments="s:String[]">[If(dt_IAQMatchingDoc, New DataTable()).AsEnumerable().Select(Function(r) r("IncomeSource").ToString().Trim()).ToArray()]</InArgument>
                                       </Assign.Value>
                                     </Assign>
-                                    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="784,2343" sap2010:WorkflowViewState.IdRef="ForEach`1_7" Values="[dt_IAQMatchingDoc.AsEnumerable()]">
+                                    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each currentDataRow" sap:VirtualizedContainerService.HintSize="784,2343" sap2010:WorkflowViewState.IdRef="ForEach`1_7" Values="[If(dt_IAQMatchingDoc, New DataTable()).AsEnumerable()]">
                                       <ui:ForEach.Body>
                                         <ActivityAction x:TypeArguments="sd:DataRow">
                                           <ActivityAction.Argument>
@@ -1284,7 +1326,7 @@
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
                                             <ausas:FindAllMatches Candidates="[arr_PandLMemberName]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="688,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_4" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_ProfitLossName]" Result="[list_MatchedNamesIAQ]" />
-                                            <If Condition="[list_MatchedNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="688,1834" sap2010:WorkflowViewState.IdRef="If_25">
+                                            <If Condition="[(list_MatchedNamesIAQ IsNot Nothing AndAlso list_MatchedNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="688,1834" sap2010:WorkflowViewState.IdRef="If_25">
                                               <sap:WorkflowViewStateService.ViewState>
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1317,7 +1359,7 @@
                                                             </scg:Dictionary>
                                                           </sap:WorkflowViewStateService.ViewState>
                                                         </ausas:FindAllMatches>
-                                                        <If Condition="[list_MatchedBusinessNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="354,48" sap2010:WorkflowViewState.IdRef="If_26">
+                                                        <If Condition="[(list_MatchedBusinessNamesIAQ IsNot Nothing AndAlso list_MatchedBusinessNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="354,48" sap2010:WorkflowViewState.IdRef="If_26">
                                                           <sap:WorkflowViewStateService.ViewState>
                                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -1703,7 +1745,7 @@
                               <OutArgument x:TypeArguments="s:String[]">[arr_PrintedNames]</OutArgument>
                             </Assign.To>
                             <Assign.Value>
-                              <InArgument x:TypeArguments="s:String[]">[jArr_ExtResults.SelectMany(Function(x) x("SelfEmploymentCertification")).Select(Function(x) x("Signature")("PrintedName").ToString).Take(1).ToArray()]</InArgument>
+                              <InArgument x:TypeArguments="s:String[]">[jArr_ExtResults.SelectMany(Function(x) x("SelfEmploymentCertification")).Select(Function(x) If(x.SelectToken("Signature.PrintedName"), JValue.CreateNull()).ToString).Take(1).ToArray()]</InArgument>
                             </Assign.Value>
                           </Assign>
                           <TryCatch DisplayName="Try Catch - Validate SEC DU" sap:VirtualizedContainerService.HintSize="572,1477" sap2010:WorkflowViewState.IdRef="TryCatch_3">
@@ -1979,7 +2021,7 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ausas:FindAllMatches>
-                                  <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso list_MatchedResults.Count&gt;0]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="546,570" sap2010:WorkflowViewState.IdRef="If_3">
+                                  <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso (list_MatchedResults IsNot Nothing AndAlso list_MatchedResults.Count &gt; 0)]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="546,570" sap2010:WorkflowViewState.IdRef="If_3">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -2930,7 +2972,7 @@
                                       <ActivityAction.Argument>
                                         <DelegateInArgument x:TypeArguments="njl:JObject" Name="duJObj" />
                                       </ActivityAction.Argument>
-                                      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{duJObj(&quot;Name&quot;)(&quot;Value&quot;).ToString, duJObj(&quot;PrintedName&quot;)(&quot;Value&quot;).ToString, duJObj(&quot;BusinessName&quot;)(&quot;Value&quot;).ToString, duJObj(&quot;ReceivesRegularWages&quot;)(&quot;Value&quot;).ToString}]" DataTable="[dt_SECDU]" DisplayName="Add Data Row - DU SEC document" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_25" />
+                                      <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{If(duJObj.SelectToken(&quot;Name.Value&quot;), JValue.CreateNull()).ToString, If(duJObj.SelectToken(&quot;PrintedName.Value&quot;), JValue.CreateNull()).ToString, If(duJObj.SelectToken(&quot;BusinessName.Value&quot;), JValue.CreateNull()).ToString, If(duJObj.SelectToken(&quot;ReceivesRegularWages.Value&quot;), JValue.CreateNull()).ToString}]" DataTable="[dt_SECDU]" DisplayName="Add Data Row - DU SEC document" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_25" />
                                     </ActivityAction>
                                   </ui:ForEach.Body>
                                 </ui:ForEach>
@@ -3231,7 +3273,7 @@
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
                                         </ausas:FindAllMatches>
-                                        <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso list_MatchedResults.Count&gt;0]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="497,214" sap2010:WorkflowViewState.IdRef="If_31">
+                                        <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso (list_MatchedResults IsNot Nothing AndAlso list_MatchedResults.Count &gt; 0)]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="497,214" sap2010:WorkflowViewState.IdRef="If_31">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -3846,7 +3888,7 @@
                                       <OutArgument x:TypeArguments="x:String">[str_DUName]</OutArgument>
                                     </Assign.To>
                                     <Assign.Value>
-                                      <InArgument x:TypeArguments="x:String">[jObj_SECExtractionResults("Name")("Value").ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String">[If(jObj_SECExtractionResults.SelectToken("Name.Value"), JValue.CreateNull()).ToString]</InArgument>
                                     </Assign.Value>
                                   </Assign>
                                   <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DU LLM Name Matching - Invoke Workflow File (AuditFindings\DU LLM Name Matching.xaml)" sap:VirtualizedContainerService.HintSize="822,248" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="AuditFindings\DU LLM Name Matching.xaml">
@@ -4031,7 +4073,7 @@
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso list_MatchedResults.Count&gt;0]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_57">
+                                        <If Condition="[in_arr_ICWMemberNames IsNot Nothing AndAlso (list_MatchedResults IsNot Nothing AndAlso list_MatchedResults.Count &gt; 0)]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_57">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>

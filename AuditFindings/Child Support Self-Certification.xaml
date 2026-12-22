@@ -353,7 +353,7 @@
                                   <OutArgument x:TypeArguments="x:String">[str_DUName]</OutArgument>
                                 </Assign.To>
                                 <Assign.Value>
-                                  <InArgument x:TypeArguments="x:String">[duJObj("MemberName")("Value").ToString]</InArgument>
+                                  <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("MemberName.Value"), JValue.CreateNull()).ToString]</InArgument>
                                 </Assign.Value>
                               </Assign>
                               <TryCatch DisplayName="Try Catch - DU LLM Name Matching" sap:VirtualizedContainerService.HintSize="454,587" sap2010:WorkflowViewState.IdRef="TryCatch_3">
@@ -442,7 +442,7 @@
                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: CourtOrderedChildSupport" Expression="[duJObj(&quot;CourtOrderedChildSupport&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: CourtOrderedChildSupport" Expression="[If(duJObj.SelectToken(&quot;CourtOrderedChildSupport.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_1">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap:VirtualizedContainerService.HintSize="496,193" sap2010:WorkflowViewState.IdRef="Sequence_21">
                                                   <sap:WorkflowViewStateService.ViewState>
@@ -491,7 +491,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ReceiveFullAmount" Expression="[duJObj(&quot;ReceiveFullAmount&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ReceiveFullAmount" Expression="[If(duJObj.SelectToken(&quot;ReceiveFullAmount.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_2">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_24">
                                                   <Assign DisplayName="Assign: ReceiveFullAmount-unanswered" sap2010:WorkflowViewState.IdRef="Assign_9">
@@ -535,7 +535,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ReceivingChildSupport" Expression="[duJObj(&quot;ReceivingChildSupport&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_3">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ReceivingChildSupport" Expression="[If(duJObj.SelectToken(&quot;ReceivingChildSupport.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_3">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_27">
                                                   <Assign DisplayName="Assign: ReceivingChildSupport-unanswered" sap2010:WorkflowViewState.IdRef="Assign_12">
@@ -579,7 +579,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: PaymentIn12Months" Expression="[duJObj(&quot;PaymentIn12Months&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_4">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: PaymentIn12Months" Expression="[If(duJObj.SelectToken(&quot;PaymentIn12Months.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_4">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_30">
                                                   <Assign DisplayName="Assign: PaymentIn12Months-unanswered" sap2010:WorkflowViewState.IdRef="Assign_15">
@@ -623,7 +623,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: PursuingLegalAction" Expression="[duJObj(&quot;PursuingLegalAction&quot;)(&quot;Value&quot;).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_5">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: PursuingLegalAction" Expression="[If(duJObj.SelectToken(&quot;PursuingLegalAction.Value&quot;), JValue.CreateNull()).ToString.Replace(&quot;☒&quot;,&quot;&quot;).Replace(&quot;☐&quot;,&quot;&quot;).ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_5">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_33">
                                                   <Assign DisplayName="Assign: PursuingLegalAction-unanswered" sap2010:WorkflowViewState.IdRef="Assign_18">
@@ -667,7 +667,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: DoNotHaveAnyChildren" Expression="[duJObj(&quot;DoNotHaveAnyChildren&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_6">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: DoNotHaveAnyChildren" Expression="[If(duJObj.SelectToken(&quot;DoNotHaveAnyChildren.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_6">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_36">
                                                   <Assign DisplayName="Assign: DoNotHaveAnyChildren-unanswered" sap2010:WorkflowViewState.IdRef="Assign_21">
@@ -711,7 +711,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: FinancialReasons" Expression="[duJObj(&quot;FinancialReasons&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_7">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: FinancialReasons" Expression="[If(duJObj.SelectToken(&quot;FinancialReasons.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_7">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_39">
                                                   <Assign DisplayName="Assign: FinancialReasons-unanswered" sap2010:WorkflowViewState.IdRef="Assign_24">
@@ -755,7 +755,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ResponsiblePartyDeceased" Expression="[duJObj(&quot;ResponsiblePartyDeceased&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_8">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ResponsiblePartyDeceased" Expression="[If(duJObj.SelectToken(&quot;ResponsiblePartyDeceased.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_8">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_42">
                                                   <Assign DisplayName="Assign: ResponsiblePartyDeceased-unanswered" sap2010:WorkflowViewState.IdRef="Assign_27">
@@ -799,7 +799,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ResponsiblePartyLocationUnknown" Expression="[duJObj(&quot;ResponsiblePartyLocationUnknown&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_9">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ResponsiblePartyLocationUnknown" Expression="[If(duJObj.SelectToken(&quot;ResponsiblePartyLocationUnknown.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_9">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_45">
                                                   <Assign DisplayName="Assign: ResponsiblePartyLocationUnknown-unanswered" sap2010:WorkflowViewState.IdRef="Assign_30">
@@ -843,7 +843,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ResponsiblePartyIncarcerated" Expression="[duJObj(&quot;ResponsiblePartyIncarcerated&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_10">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ResponsiblePartyIncarcerated" Expression="[If(duJObj.SelectToken(&quot;ResponsiblePartyIncarcerated.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_10">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_48">
                                                   <Assign DisplayName="Assign: ResponsiblePartyIncarcerated-unanswered" sap2010:WorkflowViewState.IdRef="Assign_33">
@@ -887,7 +887,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ProtectiveCustody" Expression="[duJObj(&quot;ProtectiveCustody&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_11">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: ProtectiveCustody" Expression="[If(duJObj.SelectToken(&quot;ProtectiveCustody.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_11">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_51">
                                                   <Assign DisplayName="Assign: ProtectiveCustody-unanswered" sap2010:WorkflowViewState.IdRef="Assign_36">
@@ -931,7 +931,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: Other" Expression="[duJObj(&quot;Other&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_12">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: Other" Expression="[If(duJObj.SelectToken(&quot;Other.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,192" sap2010:WorkflowViewState.IdRef="Switch`1_12">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_54">
                                                   <Assign DisplayName="Assign: Other-unanswered" sap2010:WorkflowViewState.IdRef="Assign_39">
@@ -975,7 +975,7 @@
                                                 </Assign>
                                               </Sequence>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: NoChildren" Expression="[duJObj(&quot;NoChildren&quot;)(&quot;Value&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,183" sap2010:WorkflowViewState.IdRef="Switch`1_13">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch: NoChildren" Expression="[If(duJObj.SelectToken(&quot;NoChildren.Value&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="703,183" sap2010:WorkflowViewState.IdRef="Switch`1_13">
                                               <Switch.Default>
                                                 <Sequence DisplayName="Default" sap2010:WorkflowViewState.IdRef="Sequence_57">
                                                   <Assign DisplayName="Assign: NoChildren-unanswered" sap2010:WorkflowViewState.IdRef="Assign_42">
@@ -1135,7 +1135,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[(jObj_JSON(&quot;Section1&quot;)(&quot;Children&quot;) Is Nothing OrElse (TypeOf jObj_JSON(&quot;Section1&quot;)(&quot;Children&quot;) Is JArray AndAlso CType(jObj_JSON(&quot;Section1&quot;)(&quot;Children&quot;), JArray).Children().All(Function(c) String.IsNullOrWhiteSpace(c.ToString))) OrElse (Not TypeOf jObj_JSON(&quot;Section1&quot;)(&quot;Children&quot;) Is JArray AndAlso String.IsNullOrWhiteSpace(jObj_JSON(&quot;Section1&quot;)(&quot;Children&quot;).ToString))) AndAlso Not {&quot;checked&quot;,&quot;true&quot;}.Contains(jObj_JSON(&quot;Section1&quot;)(&quot;DoNotHaveChildren&quot;).ToString.ToLower.Trim)]" DisplayName="If - Question 1 not completed (no child name and no checkbox)" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_12">
+                              <If Condition="[(jObj_JSON.SelectToken(&quot;Section1.Children&quot;) Is Nothing OrElse (TypeOf jObj_JSON.SelectToken(&quot;Section1.Children&quot;) Is JArray AndAlso CType(jObj_JSON.SelectToken(&quot;Section1.Children&quot;), JArray).Children().All(Function(c) String.IsNullOrWhiteSpace(c.ToString))) OrElse (Not TypeOf jObj_JSON.SelectToken(&quot;Section1.Children&quot;) Is JArray AndAlso String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;Section1.Children&quot;), JValue.CreateNull()).ToString))) AndAlso Not {&quot;checked&quot;,&quot;true&quot;}.Contains(If(jObj_JSON.SelectToken(&quot;Section1.DoNotHaveChildren&quot;), JValue.CreateNull()).ToString.ToLower.Trim)]" DisplayName="If - Question 1 not completed (no child name and no checkbox)" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_12">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Question 1 not completed" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_65">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -1156,14 +1156,14 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <Switch x:TypeArguments="x:String" DisplayName="Switch: Question 2 - CourtOrderedChildSupport" Expression="[jObj_JSON(&quot;Section2&quot;)(&quot;CourtOrderedChildSupport&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="742,170" sap2010:WorkflowViewState.IdRef="Switch`1_14">
+                              <Switch x:TypeArguments="x:String" DisplayName="Switch: Question 2 - CourtOrderedChildSupport" Expression="[If(jObj_JSON.SelectToken(&quot;Section2.CourtOrderedChildSupport&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="742,170" sap2010:WorkflowViewState.IdRef="Switch`1_14">
                                 <Sequence x:Key="yes" DisplayName="Question 2 answered Yes" sap:VirtualizedContainerService.HintSize="512,2359" sap2010:WorkflowViewState.IdRef="Sequence_66">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <If Condition="[Val(jObj_JSON(&quot;Section2&quot;)(&quot;CourtOrderedPayment&quot;).ToString.Replace(&quot;$&quot;,&quot;&quot;).Replace(&quot;,&quot;,&quot;&quot;).Trim) = 0]" DisplayName="If - Q2 child support amount not provided" sap:VirtualizedContainerService.HintSize="450,570" sap2010:WorkflowViewState.IdRef="If_13">
+                                  <If Condition="[Val(If(jObj_JSON.SelectToken(&quot;Section2.CourtOrderedPayment&quot;), JValue.CreateNull()).ToString.Replace(&quot;$&quot;,&quot;&quot;).Replace(&quot;,&quot;,&quot;&quot;).Trim) = 0]" DisplayName="If - Q2 child support amount not provided" sap:VirtualizedContainerService.HintSize="450,570" sap2010:WorkflowViewState.IdRef="If_13">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Q2 child support amount not provided" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_67">
                                         <sap:WorkflowViewStateService.ViewState>
@@ -1184,7 +1184,7 @@
                                       </Sequence>
                                     </If.Else>
                                   </If>
-                                  <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;Section2&quot;)(&quot;CourtOrderedPaymentFrequency&quot;).ToString)]" DisplayName="If - Q2 payment frequency not provided" sap:VirtualizedContainerService.HintSize="450,570" sap2010:WorkflowViewState.IdRef="If_14">
+                                  <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;Section2.CourtOrderedPaymentFrequency&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Q2 payment frequency not provided" sap:VirtualizedContainerService.HintSize="450,570" sap2010:WorkflowViewState.IdRef="If_14">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Q2 payment frequency not provided" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_68">
                                         <sap:WorkflowViewStateService.ViewState>
@@ -1205,7 +1205,7 @@
                                       </Sequence>
                                     </If.Else>
                                   </If>
-                                  <If Condition="[Not {&quot;yes&quot;,&quot;no&quot;}.Contains(jObj_JSON(&quot;Section2&quot;)(&quot;ReceiveFullAmount&quot;).ToString.ToLower.Trim)]" DisplayName="If - Q2 Part B not completed" sap:VirtualizedContainerService.HintSize="450,570" sap2010:WorkflowViewState.IdRef="If_15">
+                                  <If Condition="[Not {&quot;yes&quot;,&quot;no&quot;}.Contains(If(jObj_JSON.SelectToken(&quot;Section2.ReceiveFullAmount&quot;), JValue.CreateNull()).ToString.ToLower.Trim)]" DisplayName="If - Q2 Part B not completed" sap:VirtualizedContainerService.HintSize="450,570" sap2010:WorkflowViewState.IdRef="If_15">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Q2 Part B not completed" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_69">
                                         <sap:WorkflowViewStateService.ViewState>
@@ -1226,7 +1226,7 @@
                                       </Sequence>
                                     </If.Else>
                                   </If>
-                                  <If Condition="[jObj_JSON(&quot;Section2&quot;)(&quot;ReceiveFullAmount&quot;).ToString.ToLower.Trim.Equals(&quot;no&quot;) AndAlso String.IsNullOrWhiteSpace(jObj_JSON(&quot;Section2&quot;)(&quot;NotReceivingFullAmount&quot;).ToString)]" DisplayName="If - Q2 Part B No but no explanation" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_16">
+                                  <If Condition="[If(jObj_JSON.SelectToken(&quot;Section2.ReceiveFullAmount&quot;), JValue.CreateNull()).ToString.ToLower.Trim.Equals(&quot;no&quot;) AndAlso String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;Section2.NotReceivingFullAmount&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Q2 Part B No but no explanation" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_16">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Q2 Part B No but no explanation" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_70">
                                         <sap:WorkflowViewStateService.ViewState>
@@ -1249,21 +1249,21 @@
                                   </If>
                                 </Sequence>
                               </Switch>
-                              <Switch x:TypeArguments="x:String" DisplayName="Switch: Question 3 - ReceivingChildSupport" Expression="[jObj_JSON(&quot;Section3&quot;)(&quot;ReceivingChildSupport&quot;).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="742,192" sap2010:WorkflowViewState.IdRef="Switch`1_15">
+                              <Switch x:TypeArguments="x:String" DisplayName="Switch: Question 3 - ReceivingChildSupport" Expression="[If(jObj_JSON.SelectToken(&quot;Section3.ReceivingChildSupport&quot;), JValue.CreateNull()).ToString.ToLower.Trim]" sap:VirtualizedContainerService.HintSize="742,192" sap2010:WorkflowViewState.IdRef="Switch`1_15">
                                 <Sequence x:Key="yes" DisplayName="Question 3 answered Yes" sap:VirtualizedContainerService.HintSize="416,507" sap2010:WorkflowViewState.IdRef="Sequence_71">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <If Condition="[Val(jObj_JSON(&quot;Section3&quot;)(&quot;PaymentAmount&quot;).ToString.Replace(&quot;$&quot;,&quot;&quot;).Replace(&quot;,&quot;,&quot;&quot;).Trim) = 0]" DisplayName="If - Q3 child support amount not provided" sap:VirtualizedContainerService.HintSize="354,214" sap2010:WorkflowViewState.IdRef="If_17">
+                                  <If Condition="[Val(If(jObj_JSON.SelectToken(&quot;Section3.PaymentAmount&quot;), JValue.CreateNull()).ToString.Replace(&quot;$&quot;,&quot;&quot;).Replace(&quot;,&quot;,&quot;&quot;).Trim) = 0]" DisplayName="If - Q3 child support amount not provided" sap:VirtualizedContainerService.HintSize="354,214" sap2010:WorkflowViewState.IdRef="If_17">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Q3 child support amount not provided" sap2010:WorkflowViewState.IdRef="Sequence_72">
                                         <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;CSSC&quot;,&quot;PageNum&quot;,in_Config(&quot;CSSC_Q3_NoAmount&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add Data Row: CSSC_Q3_NoAmount" sap2010:WorkflowViewState.IdRef="AddDataRow_11" />
                                       </Sequence>
                                     </If.Then>
                                   </If>
-                                  <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;Section3&quot;)(&quot;PaymentFrequency&quot;).ToString)]" DisplayName="If - Q3 payment frequency not provided" sap:VirtualizedContainerService.HintSize="354,205" sap2010:WorkflowViewState.IdRef="If_18">
+                                  <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;Section3.PaymentFrequency&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Q3 payment frequency not provided" sap:VirtualizedContainerService.HintSize="354,205" sap2010:WorkflowViewState.IdRef="If_18">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Q3 payment frequency not provided" sap2010:WorkflowViewState.IdRef="Sequence_73">
                                         <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;CSSC&quot;,&quot;PageNum&quot;,in_Config(&quot;CSSC_Q3_NoFrequency&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add Data Row: CSSC_Q3_NoFrequency" sap2010:WorkflowViewState.IdRef="AddDataRow_12" />
@@ -1277,21 +1277,21 @@
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <If Condition="[Not {&quot;yes&quot;,&quot;no&quot;}.Contains(jObj_JSON(&quot;Section3&quot;)(&quot;PaymentIn12Months&quot;).ToString.ToLower.Trim) OrElse Not {&quot;yes&quot;,&quot;no&quot;}.Contains(jObj_JSON(&quot;Section3&quot;)(&quot;PursuingLegalAction&quot;).ToString.ToLower.Trim)]" DisplayName="If - Q3 Part A and/or Part B not completed" sap:VirtualizedContainerService.HintSize="354,214" sap2010:WorkflowViewState.IdRef="If_19">
+                                  <If Condition="[Not {&quot;yes&quot;,&quot;no&quot;}.Contains(If(jObj_JSON.SelectToken(&quot;Section3.PaymentIn12Months&quot;), JValue.CreateNull()).ToString.ToLower.Trim) OrElse Not {&quot;yes&quot;,&quot;no&quot;}.Contains(If(jObj_JSON.SelectToken(&quot;Section3.PursuingLegalAction&quot;), JValue.CreateNull()).ToString.ToLower.Trim)]" DisplayName="If - Q3 Part A and/or Part B not completed" sap:VirtualizedContainerService.HintSize="354,214" sap2010:WorkflowViewState.IdRef="If_19">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Q3 Part A and/or Part B not completed" sap2010:WorkflowViewState.IdRef="Sequence_75">
                                         <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;CSSC&quot;,&quot;PageNum&quot;,in_Config(&quot;CSSC_Q3_PartABNotCompleted&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add Data Row: CSSC_Q3_PartABNotCompleted" sap2010:WorkflowViewState.IdRef="AddDataRow_13" />
                                       </Sequence>
                                     </If.Then>
                                   </If>
-                                  <If Condition="[jObj_JSON(&quot;Section3&quot;)(&quot;PaymentIn12Months&quot;).ToString.ToLower.Trim.Equals(&quot;yes&quot;) AndAlso String.IsNullOrWhiteSpace(jObj_JSON(&quot;Section3&quot;)(&quot;PaymentIn12MonthsExplanation&quot;).ToString)]" DisplayName="If - Q3 Part A Yes but no explanation" sap:VirtualizedContainerService.HintSize="354,214" sap2010:WorkflowViewState.IdRef="If_20">
+                                  <If Condition="[If(jObj_JSON.SelectToken(&quot;Section3.PaymentIn12Months&quot;), JValue.CreateNull()).ToString.ToLower.Trim.Equals(&quot;yes&quot;) AndAlso String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;Section3.PaymentIn12MonthsExplanation&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Q3 Part A Yes but no explanation" sap:VirtualizedContainerService.HintSize="354,214" sap2010:WorkflowViewState.IdRef="If_20">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Q3 Part A Yes but no explanation" sap2010:WorkflowViewState.IdRef="Sequence_76">
                                         <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;CSSC&quot;,&quot;PageNum&quot;,in_Config(&quot;CSSC_Q3_PartAYesNoExplanation&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add Data Row: CSSC_Q3_PartAYesNoExplanation" sap2010:WorkflowViewState.IdRef="AddDataRow_14" />
                                       </Sequence>
                                     </If.Then>
                                   </If>
-                                  <If Condition="[jObj_JSON(&quot;Section3&quot;)(&quot;PursuingLegalAction&quot;).ToString.ToLower.Trim.Equals(&quot;no&quot;) AndAlso Not {&quot;FincanialReasons&quot;,&quot;ResponsiblePartyDeceased&quot;,&quot;ResponsiblePartyLocationUnknown&quot;,&quot;ResponsiblePartyIncarcerated&quot;,&quot;ProtectiveCustody&quot;,&quot;OtherCheckbox&quot;,&quot;NoChildren&quot;}.Any(Function(k) {&quot;checked&quot;,&quot;true&quot;}.Contains(jObj_JSON(&quot;Section3&quot;)(k).ToString.ToLower.Trim))]" DisplayName="If - Q3 Part B No but no reason selected" sap:VirtualizedContainerService.HintSize="354,205" sap2010:WorkflowViewState.IdRef="If_21">
+                                  <If Condition="[If(jObj_JSON.SelectToken(&quot;Section3.PursuingLegalAction&quot;), JValue.CreateNull()).ToString.ToLower.Trim.Equals(&quot;no&quot;) AndAlso Not {&quot;FincanialReasons&quot;,&quot;ResponsiblePartyDeceased&quot;,&quot;ResponsiblePartyLocationUnknown&quot;,&quot;ResponsiblePartyIncarcerated&quot;,&quot;ProtectiveCustody&quot;,&quot;OtherCheckbox&quot;,&quot;NoChildren&quot;}.Any(Function(k) {&quot;checked&quot;,&quot;true&quot;}.Contains(jObj_JSON(&quot;Section3&quot;)(k).ToString.ToLower.Trim))]" DisplayName="If - Q3 Part B No but no reason selected" sap:VirtualizedContainerService.HintSize="354,205" sap2010:WorkflowViewState.IdRef="If_21">
                                     <If.Then>
                                       <Sequence DisplayName="Then: If - Q3 Part B No but no reason selected" sap2010:WorkflowViewState.IdRef="Sequence_77">
                                         <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&quot;CSSC&quot;,&quot;PageNum&quot;,in_Config(&quot;CSSC_Q3_PartBNoReason&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add Data Row: CSSC_Q3_PartBNoReason" sap2010:WorkflowViewState.IdRef="AddDataRow_15" />
@@ -1300,7 +1300,7 @@
                                   </If>
                                 </Sequence>
                               </Switch>
-                              <If Condition="[{&quot;checked&quot;,&quot;true&quot;}.Contains(jObj_JSON(&quot;Section3&quot;)(&quot;OtherCheckbox&quot;).ToString.ToLower.Trim) AndAlso String.IsNullOrWhiteSpace(jObj_JSON(&quot;Section3&quot;)(&quot;OtherReason&quot;).ToString)]" DisplayName="If - Q3 Part B Other selected but no explanation" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_22">
+                              <If Condition="[{&quot;checked&quot;,&quot;true&quot;}.Contains(If(jObj_JSON.SelectToken(&quot;Section3.OtherCheckbox&quot;), JValue.CreateNull()).ToString.ToLower.Trim) AndAlso String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;Section3.OtherReason&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Q3 Part B Other selected but no explanation" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_22">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Q3 Part B Other selected but no explanation" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_78">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -1321,7 +1321,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[jObj_JSON(&quot;Section2&quot;)(&quot;CourtOrderedChildSupport&quot;).ToString.ToLower.Trim.Equals(&quot;yes&quot;) OrElse jObj_JSON(&quot;Section3&quot;)(&quot;ReceivingChildSupport&quot;).ToString.ToLower.Trim.Equals(&quot;yes&quot;)]" DisplayName="If - Question 2 and/or Question 3 answered Yes" sap:VirtualizedContainerService.HintSize="742,1492" sap2010:WorkflowViewState.IdRef="If_23">
+                              <If Condition="[If(jObj_JSON.SelectToken(&quot;Section2.CourtOrderedChildSupport&quot;), JValue.CreateNull()).ToString.ToLower.Trim.Equals(&quot;yes&quot;) OrElse If(jObj_JSON.SelectToken(&quot;Section3.ReceivingChildSupport&quot;), JValue.CreateNull()).ToString.ToLower.Trim.Equals(&quot;yes&quot;)]" DisplayName="If - Question 2 and/or Question 3 answered Yes" sap:VirtualizedContainerService.HintSize="742,1492" sap2010:WorkflowViewState.IdRef="If_23">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Question 2 and/or Question 3 answered Yes" sap:VirtualizedContainerService.HintSize="512,1219" sap2010:WorkflowViewState.IdRef="Sequence_79">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -1383,7 +1383,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[Not jObj_JSON(&quot;Signature&quot;)(&quot;HasSignature&quot;).ToString.ToLower.Trim.Equals(&quot;true&quot;)]" DisplayName="If - CSSC is not signed" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_26">
+                              <If Condition="[Not If(jObj_JSON.SelectToken(&quot;Signature.HasSignature&quot;), JValue.CreateNull()).ToString.ToLower.Trim.Equals(&quot;true&quot;)]" DisplayName="If - CSSC is not signed" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_26">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - CSSC is not signed" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_82">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -1404,7 +1404,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;Signature&quot;)(&quot;PrintedName&quot;).ToString)]" DisplayName="If - Printed Name is blank" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_27">
+                              <If Condition="[String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;Signature.PrintedName&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Printed Name is blank" sap:VirtualizedContainerService.HintSize="742,570" sap2010:WorkflowViewState.IdRef="If_27">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Printed Name is blank" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_83">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -1425,7 +1425,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[Not String.IsNullOrWhiteSpace(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString)]" DisplayName="If - Date not empty" sap:VirtualizedContainerService.HintSize="742,1609" sap2010:WorkflowViewState.IdRef="If_28">
+                              <If Condition="[Not String.IsNullOrWhiteSpace(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Date not empty" sap:VirtualizedContainerService.HintSize="742,1609" sap2010:WorkflowViewState.IdRef="If_28">
                                 <If.Then>
                                   <Sequence DisplayName="Then: If - Date not empty" sap:VirtualizedContainerService.HintSize="708,1340" sap2010:WorkflowViewState.IdRef="Sequence_84">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -1449,7 +1449,7 @@
                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
-                                                <If Condition="[CDate(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString)&gt;=CDate(in_str_MoveInDate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveIn" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_30">
+                                                <If Condition="[CDate(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString)&gt;=CDate(in_str_MoveInDate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveIn" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_30">
                                                   <If.Then>
                                                     <Sequence DisplayName="Then: If-checkdate&gt;120DaysMoveIn" sap:VirtualizedContainerService.HintSize="416,103" sap2010:WorkflowViewState.IdRef="Sequence_87">
                                                       <sap:WorkflowViewStateService.ViewState>

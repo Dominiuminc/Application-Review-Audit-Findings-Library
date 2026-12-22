@@ -927,7 +927,7 @@
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
                                           </ui:CommentOut>
-                                          <If Condition="[dict_HABAssetTotals.Any(Function(kvp) kvp.Key.ToLower.Contains(&quot;real&quot;) AndAlso Not(kvp.Value = CDbl(jObj_JSON(&quot;RealProperty&quot;)(&quot;TotalCashValue&quot;).ToString)))]" DisplayName="If-ASC RealPropertyMatchWithHAB" sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="If_1313">
+                                          <If Condition="[dict_HABAssetTotals.Any(Function(kvp) kvp.Key.ToLower.Contains(&quot;real&quot;) AndAlso Not(kvp.Value = CDbl(If(jObj_JSON.SelectToken(&quot;RealProperty.TotalCashValue&quot;), JValue.CreateNull()).ToString)))]" DisplayName="If-ASC RealPropertyMatchWithHAB" sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="If_1313">
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>

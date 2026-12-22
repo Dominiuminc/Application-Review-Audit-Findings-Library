@@ -490,7 +490,7 @@
                                           <OutArgument x:TypeArguments="x:String">[str_Frequency]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:String">[jObj_JSON("IncomeDetails")("PayFrequency").ToString]</InArgument>
+                                          <InArgument x:TypeArguments="x:String">[If(jObj_JSON.SelectToken("IncomeDetails.PayFrequency"), JValue.CreateNull()).ToString]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                     </scg:List>
@@ -573,7 +573,7 @@
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
                                                 <ausas:FindAllMatches Candidates="[arr_VSMemberName]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="546,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_1" MinThreshold="[CDec(in_Config(&quot;FindAllMatches_Threshold&quot;).ToString)]" Query="[str_EmployeeName]" Result="[list_MatchedNamesIAQ]" />
-                                                <If Condition="[list_MatchedNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="546,1382" sap2010:WorkflowViewState.IdRef="If_1266">
+                                                <If Condition="[(list_MatchedNamesIAQ IsNot Nothing AndAlso list_MatchedNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="546,1382" sap2010:WorkflowViewState.IdRef="If_1266">
                                                   <sap:WorkflowViewStateService.ViewState>
                                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -591,7 +591,7 @@
                                                         </scg:Dictionary>
                                                       </sap:WorkflowViewStateService.ViewState>
                                                       <ausas:FindAllMatches Candidates="[arr_VSMemberIS]" DisplayName="Find All Matches" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="FindAllMatches_2" MinThreshold="[CDec(in_Config(&quot;FindAllBusinessNmeMatches_Threshold&quot;).ToString)]" Query="[str_Employer]" Result="[list_MatchedBusinessNamesIAQ]" />
-                                                      <If Condition="[list_MatchedBusinessNamesIAQ.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_1265">
+                                                      <If Condition="[(list_MatchedBusinessNamesIAQ IsNot Nothing AndAlso list_MatchedBusinessNamesIAQ.Count &gt; 0)]" sap:VirtualizedContainerService.HintSize="450,561" sap2010:WorkflowViewState.IdRef="If_1265">
                                                         <If.Then>
                                                           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,103" sap2010:WorkflowViewState.IdRef="Sequence_4259">
                                                             <sap:WorkflowViewStateService.ViewState>
@@ -900,7 +900,7 @@
                                                         </scg:Dictionary>
                                                       </sap:WorkflowViewStateService.ViewState>
                                                     </ui:InvokeWorkflowFile>
-                                                    <If Condition="[in_arr_ICWMemberNames isnot Nothing AndAlso list_ICWMatchedResults.Count&gt;0 AndAlso list_EDCMatchedResults.Count&gt;0]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="804,575" sap2010:WorkflowViewState.IdRef="If_1244">
+                                                    <If Condition="[in_arr_ICWMemberNames isnot Nothing AndAlso (list_ICWMatchedResults IsNot Nothing AndAlso list_ICWMatchedResults.Count &gt; 0) AndAlso (list_EDCMatchedResults IsNot Nothing AndAlso list_EDCMatchedResults.Count &gt; 0)]" DisplayName="If-EmployeeNameMatch" sap:VirtualizedContainerService.HintSize="804,575" sap2010:WorkflowViewState.IdRef="If_1244">
                                                       <sap:WorkflowViewStateService.ViewState>
                                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                           <x:Boolean x:Key="IsExpanded">False</x:Boolean>

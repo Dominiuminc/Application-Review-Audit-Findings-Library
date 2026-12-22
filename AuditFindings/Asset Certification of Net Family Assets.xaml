@@ -1269,7 +1269,7 @@
                                       <OutArgument x:TypeArguments="x:String">[str_DUName]</OutArgument>
                                     </Assign.To>
                                     <Assign.Value>
-                                      <InArgument x:TypeArguments="x:String">[duJObj("HeadOfHouseholdName")("Value").ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("HeadOfHouseholdName.Value"), JValue.CreateNull()).ToString]</InArgument>
                                     </Assign.Value>
                                   </Assign>
                                   <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DU LLM Name Matching - Invoke Workflow File (AuditFindings\DU LLM Name Matching.xaml)" sap:VirtualizedContainerService.HintSize="434,251" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="AuditFindings\DU LLM Name Matching.xaml">
@@ -1295,7 +1295,7 @@
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                 </scg:Dictionary>
                                               </sap:WorkflowViewStateService.ViewState>
-                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: HasAssetsUnderFairMarketValue" Expression="[duJObj(&quot;HasAssetsUnderFairMarketValue&quot;)(&quot;Value&quot;).ToString.Trim]" sap:VirtualizedContainerService.HintSize="512,317" sap2010:WorkflowViewState.IdRef="Switch`1_12">
+                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: HasAssetsUnderFairMarketValue" Expression="[If(duJObj.SelectToken(&quot;HasAssetsUnderFairMarketValue.Value&quot;), JValue.CreateNull()).ToString.Trim]" sap:VirtualizedContainerService.HintSize="512,317" sap2010:WorkflowViewState.IdRef="Switch`1_12">
                                                 <Switch.Default>
                                                   <Assign DisplayName="Assign: HasAssetsUnderFairMarketValue-unanswered" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_17">
                                                     <Assign.To>
@@ -1323,7 +1323,7 @@
                                                   </Assign.Value>
                                                 </Assign>
                                               </Switch>
-                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: HasNoAssets" Expression="[duJObj(&quot;HasNoAssets&quot;)(&quot;Value&quot;).ToString.Trim]" sap:VirtualizedContainerService.HintSize="512,574" sap2010:WorkflowViewState.IdRef="Switch`1_13">
+                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: HasNoAssets" Expression="[If(duJObj.SelectToken(&quot;HasNoAssets.Value&quot;), JValue.CreateNull()).ToString.Trim]" sap:VirtualizedContainerService.HintSize="512,574" sap2010:WorkflowViewState.IdRef="Switch`1_13">
                                                 <Switch.Default>
                                                   <Assign DisplayName="Assign: HasNoAssets-unanswered" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_20">
                                                     <Assign.To>
@@ -1351,7 +1351,7 @@
                                                   </Assign.Value>
                                                 </Assign>
                                               </Switch>
-                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: HasNotSoldeAnyAssets" Expression="[duJObj(&quot;HasNotSoldeAnyAssets&quot;)(&quot;Value&quot;).ToString.Trim]" sap:VirtualizedContainerService.HintSize="512,574" sap2010:WorkflowViewState.IdRef="Switch`1_14">
+                                              <Switch x:TypeArguments="x:String" DisplayName="Switch: HasNotSoldeAnyAssets" Expression="[If(duJObj.SelectToken(&quot;HasNotSoldeAnyAssets.Value&quot;), JValue.CreateNull()).ToString.Trim]" sap:VirtualizedContainerService.HintSize="512,574" sap2010:WorkflowViewState.IdRef="Switch`1_14">
                                                 <Switch.Default>
                                                   <Assign DisplayName="Assign: HasNotSoldeAnyAssets-unanswered" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_23">
                                                     <Assign.To>

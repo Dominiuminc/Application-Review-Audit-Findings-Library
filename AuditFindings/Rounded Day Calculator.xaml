@@ -1572,7 +1572,7 @@ ToString]</InArgument>
                                                     <OutArgument x:TypeArguments="x:Boolean">[out_bool_PerYearEarningsNotPopulated]</OutArgument>
                                                   </Assign.To>
                                                   <Assign.Value>
-                                                    <InArgument x:TypeArguments="x:Boolean">[String.IsNullOrEmpty(jObj_JSON("year_to_date_income")("pay_year_earnings").ToString) or jObj_JSON("year_to_date_income")("pay_year_earnings").ToString.Contains("0")]</InArgument>
+                                                    <InArgument x:TypeArguments="x:Boolean">[String.IsNullOrEmpty(If(jObj_JSON.SelectToken("year_to_date_income.pay_year_earnings"), JValue.CreateNull()).ToString) or If(jObj_JSON.SelectToken("year_to_date_income.pay_year_earnings"), JValue.CreateNull()).ToString.Contains("0")]</InArgument>
                                                   </Assign.Value>
                                                   <sap:WorkflowViewStateService.ViewState>
                                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -1589,7 +1589,7 @@ ToString]</InArgument>
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
                                           </ui:CommentOut>
-                                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch: AZ DC_YTDIncome" Expression="[String.IsNullOrEmpty(jObj_JSON(&quot;year_to_date_income&quot;)(&quot;pay_year_earnings&quot;).ToString) or jObj_JSON(&quot;year_to_date_income&quot;)(&quot;pay_year_earnings&quot;).ToString.Contains(&quot;0&quot;)]" sap:VirtualizedContainerService.HintSize="1061,503" sap2010:WorkflowViewState.IdRef="Switch`1_47">
+                                          <Switch x:TypeArguments="x:Boolean" DisplayName="Switch: AZ DC_YTDIncome" Expression="[String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;year_to_date_income.pay_year_earnings&quot;), JValue.CreateNull()).ToString) or If(jObj_JSON.SelectToken(&quot;year_to_date_income.pay_year_earnings&quot;), JValue.CreateNull()).ToString.Contains(&quot;0&quot;)]" sap:VirtualizedContainerService.HintSize="1061,503" sap2010:WorkflowViewState.IdRef="Switch`1_47">
                                             <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;RDC&quot;,&quot;PageNum&quot;,in_Config(&quot;DC_YTDIncome&quot;).ToString,&quot;&quot;}]" DataTable="[io_DTAuditFindings]" DisplayName="Add Data Row - DC_YTDIncome" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="AddDataRow_1432">
                                               <sap:WorkflowViewStateService.ViewState>
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">

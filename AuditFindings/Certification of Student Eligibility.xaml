@@ -490,7 +490,7 @@
                                     <OutArgument x:TypeArguments="x:String">[str_DUName]</OutArgument>
                                   </Assign.To>
                                   <Assign.Value>
-                                    <InArgument x:TypeArguments="x:String">[duJObj("ApplicantName")("Value").ToString]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("ApplicantName.Value"), JValue.CreateNull()).ToString]</InArgument>
                                   </Assign.Value>
                                 </Assign>
                                 <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DU LLM Name Matching - Invoke Workflow File (AuditFindings\DU LLM Name Matching.xaml)" sap:VirtualizedContainerService.HintSize="656,248" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_130" UnSafe="False" WorkflowFileName="AuditFindings\DU LLM Name Matching.xaml">
@@ -516,7 +516,7 @@
                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch student status, set to unanswered" Expression="[duJObj(&quot;HouseholdHasAllFullTimeStudents&quot;)(&quot;Value&quot;).ToString.Trim]" sap:VirtualizedContainerService.HintSize="526,574" sap2010:WorkflowViewState.IdRef="Switch`1_19">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch student status, set to unanswered" Expression="[If(duJObj.SelectToken(&quot;HouseholdHasAllFullTimeStudents.Value&quot;), JValue.CreateNull()).ToString.Trim]" sap:VirtualizedContainerService.HintSize="526,574" sap2010:WorkflowViewState.IdRef="Switch`1_19">
                                               <Switch.Default>
                                                 <Assign DisplayName="Assign &quot;unanswered&quot; to student question status" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_878">
                                                   <Assign.To>
@@ -550,7 +550,7 @@
                                                 </Assign.Value>
                                               </Assign>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch student status, set to unanswered" Expression="[duJObj(&quot;HouseholdHasAllStudents&quot;)(&quot;Value&quot;).ToString.Trim]" sap:VirtualizedContainerService.HintSize="526,574" sap2010:WorkflowViewState.IdRef="Switch`1_20">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch student status, set to unanswered" Expression="[If(duJObj.SelectToken(&quot;HouseholdHasAllStudents.Value&quot;), JValue.CreateNull()).ToString.Trim]" sap:VirtualizedContainerService.HintSize="526,574" sap2010:WorkflowViewState.IdRef="Switch`1_20">
                                               <Switch.Default>
                                                 <Assign DisplayName="Assign &quot;unanswered&quot; to student question status" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_881">
                                                   <Assign.To>
@@ -584,7 +584,7 @@
                                                 </Assign.Value>
                                               </Assign>
                                             </Switch>
-                                            <Switch x:TypeArguments="x:String" DisplayName="Switch student status, set to unanswered" Expression="[duJObj(&quot;HouseholdHasANonStudent&quot;)(&quot;Value&quot;).ToString.Trim]" sap:VirtualizedContainerService.HintSize="526,574" sap2010:WorkflowViewState.IdRef="Switch`1_21">
+                                            <Switch x:TypeArguments="x:String" DisplayName="Switch student status, set to unanswered" Expression="[If(duJObj.SelectToken(&quot;HouseholdHasANonStudent.Value&quot;), JValue.CreateNull()).ToString.Trim]" sap:VirtualizedContainerService.HintSize="526,574" sap2010:WorkflowViewState.IdRef="Switch`1_21">
                                               <Switch.Default>
                                                 <Assign DisplayName="Assign &quot;unanswered&quot; to student question status" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_884">
                                                   <Assign.To>
@@ -683,10 +683,10 @@
                               <Switch x:TypeArguments="x:Boolean" DisplayName="Check if applicant name is empty" Expression="[String.IsNullOrWhiteSpace(jObj_JSON(&quot;ApplicantName&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="765,506" sap2010:WorkflowViewState.IdRef="Switch`1_13">
                                 <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CSE&quot;,&quot;PageNum&quot;,in_Config(&quot;CSE_Name&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CSE_Name details to io_dt_AuditFindings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_1134" />
                               </Switch>
-                              <Switch x:TypeArguments="x:Boolean" DisplayName="Check student household questions status" Expression="[jObj_JSON(&quot;StudentQuestions&quot;)(&quot;HouseholdHasANonStudent&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;StudentQuestions&quot;)(&quot;HouseholdHasAllStudents&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;StudentQuestions&quot;)(&quot;HouseholdHasAllFullTimeStudents&quot;).ToString.ToLower.Equals(&quot;unanswered&quot;)]" sap:VirtualizedContainerService.HintSize="765,506" sap2010:WorkflowViewState.IdRef="Switch`1_16">
+                              <Switch x:TypeArguments="x:Boolean" DisplayName="Check student household questions status" Expression="[If(jObj_JSON.SelectToken(&quot;StudentQuestions.HouseholdHasANonStudent&quot;), JValue.CreateNull()).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;If(jObj_JSON.SelectToken(&quot;StudentQuestions.HouseholdHasAllStudents&quot;), JValue.CreateNull()).ToString.ToLower.Equals(&quot;unanswered&quot;) AndAlso&#xA;If(jObj_JSON.SelectToken(&quot;StudentQuestions.HouseholdHasAllFullTimeStudents&quot;), JValue.CreateNull()).ToString.ToLower.Equals(&quot;unanswered&quot;)]" sap:VirtualizedContainerService.HintSize="765,506" sap2010:WorkflowViewState.IdRef="Switch`1_16">
                                 <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CSE&quot;,&quot;PageNum&quot;,in_Config(&quot;CSE_StudentStatus&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CSE_StudentStatus details to io_dt_AuditFindings" sap:VirtualizedContainerService.HintSize="339,186" sap2010:WorkflowViewState.IdRef="AddDataRow_1138" />
                               </Switch>
-                              <Switch x:TypeArguments="x:Boolean" DisplayName="Check B or C question completed" Expression="[jObj_JSON(&quot;StudentQuestions&quot;)(&quot;HouseholdHasAllStudents&quot;).ToString.ToLower.Equals(&quot;true&quot;) OrElse&#xA;jObj_JSON(&quot;StudentQuestions&quot;)(&quot;HouseholdHasAllFullTimeStudents&quot;).ToString.ToLower.Equals(&quot;true&quot;)]" sap:VirtualizedContainerService.HintSize="765,506" sap2010:WorkflowViewState.IdRef="Switch`1_17">
+                              <Switch x:TypeArguments="x:Boolean" DisplayName="Check B or C question completed" Expression="[If(jObj_JSON.SelectToken(&quot;StudentQuestions.HouseholdHasAllStudents&quot;), JValue.CreateNull()).ToString.ToLower.Equals(&quot;true&quot;) OrElse&#xA;If(jObj_JSON.SelectToken(&quot;StudentQuestions.HouseholdHasAllFullTimeStudents&quot;), JValue.CreateNull()).ToString.ToLower.Equals(&quot;true&quot;)]" sap:VirtualizedContainerService.HintSize="765,506" sap2010:WorkflowViewState.IdRef="Switch`1_17">
                                 <ui:AddDataRow DataRow="{x:Null}" x:Key="True" ArrayRow="[{&quot;CSE&quot;,&quot;PageNum&quot;,in_Config(&quot;CSE_B/Coption&quot;).ToString,&quot;&quot;}]" DataTable="[io_dt_AuditFindings]" DisplayName="Add CSE_B/Coption details to io_dt_AuditFindings" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataRow_1139" />
                               </Switch>
                               <ui:ForEach x:TypeArguments="njl:JObject" CurrentIndex="{x:Null}" DisplayName="For Each currentSignature" sap:VirtualizedContainerService.HintSize="765,2557" sap2010:WorkflowViewState.IdRef="ForEach`1_160" Values="[jObj_JSON(&quot;Signatures&quot;)]">

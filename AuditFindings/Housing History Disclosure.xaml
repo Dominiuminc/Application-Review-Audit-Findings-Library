@@ -444,7 +444,7 @@
                                   <OutArgument x:TypeArguments="x:String">[str_DUName]</OutArgument>
                                 </Assign.To>
                                 <Assign.Value>
-                                  <InArgument x:TypeArguments="x:String">[duJObj("Name")("Value").ToString]</InArgument>
+                                  <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("Name.Value"), JValue.CreateNull()).ToString]</InArgument>
                                 </Assign.Value>
                               </Assign>
                               <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DU LLM Name Matching - Invoke Workflow File (AuditFindings\DU LLM Name Matching.xaml)" sap:VirtualizedContainerService.HintSize="434,251" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_113" UnSafe="False" WorkflowFileName="AuditFindings\DU LLM Name Matching.xaml">
@@ -462,7 +462,7 @@
                                     <ActivityAction.Argument>
                                       <DelegateInArgument x:TypeArguments="njl:JObject" Name="jObj_JSON" />
                                     </ActivityAction.Argument>
-                                    <If Condition="[jObj_JSON(&quot;MemberInformation&quot;)(&quot;MemberName&quot;).ToString.Equals(str_MatchedName)]" DisplayName="If Names are the same" sap:VirtualizedContainerService.HintSize="785,4968" sap2010:WorkflowViewState.IdRef="If_1208">
+                                    <If Condition="[If(jObj_JSON.SelectToken(&quot;MemberInformation.MemberName&quot;), JValue.CreateNull()).ToString.Equals(str_MatchedName)]" DisplayName="If Names are the same" sap:VirtualizedContainerService.HintSize="785,4968" sap2010:WorkflowViewState.IdRef="If_1208">
                                       <If.Then>
                                         <Sequence DisplayName="Then: If Names are the same" sap:VirtualizedContainerService.HintSize="751,4727" sap2010:WorkflowViewState.IdRef="Sequence_3983">
                                           <sap:WorkflowViewStateService.ViewState>
@@ -470,7 +470,7 @@
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <If Condition="[String.IsNullOrEmpty(duJObj(&quot;PreviousAddress1Checkbox&quot;)(&quot;Value&quot;).ToString)]" DisplayName="If - Previous Address Checkbox is unanswered" sap:VirtualizedContainerService.HintSize="689,1522" sap2010:WorkflowViewState.IdRef="If_1209">
+                                          <If Condition="[String.IsNullOrEmpty(If(duJObj.SelectToken(&quot;PreviousAddress1Checkbox.Value&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Previous Address Checkbox is unanswered" sap:VirtualizedContainerService.HintSize="689,1522" sap2010:WorkflowViewState.IdRef="If_1209">
                                             <If.Then>
                                               <Assign DisplayName="Assign-PreviousAddress1Checkbox-unanswered" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_765">
                                                 <Assign.To>
@@ -491,7 +491,7 @@
                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
-                                                <If Condition="[duJObj(&quot;PreviousAddress1Checkbox&quot;)(&quot;Value&quot;).ToString.Contains(&quot;☒&quot;)]" DisplayName="If Previous Address Checkbox is checked" sap:VirtualizedContainerService.HintSize="593,1160" sap2010:WorkflowViewState.IdRef="If_1210">
+                                                <If Condition="[If(duJObj.SelectToken(&quot;PreviousAddress1Checkbox.Value&quot;), JValue.CreateNull()).ToString.Contains(&quot;☒&quot;)]" DisplayName="If Previous Address Checkbox is checked" sap:VirtualizedContainerService.HintSize="593,1160" sap2010:WorkflowViewState.IdRef="If_1210">
                                                   <If.Then>
                                                     <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="559,895" sap2010:WorkflowViewState.IdRef="Sequence_3981">
                                                       <sap:WorkflowViewStateService.ViewState>
@@ -504,7 +504,7 @@
                                                           <OutArgument x:TypeArguments="x:String">[str_prevAddress1]</OutArgument>
                                                         </Assign.To>
                                                         <Assign.Value>
-                                                          <InArgument x:TypeArguments="x:String">[duJObj("PreviousAddress1Checkbox")("Value").ToString.Replace("☒", "").Trim]</InArgument>
+                                                          <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("PreviousAddress1Checkbox.Value"), JValue.CreateNull()).ToString.Replace("☒", "").Trim]</InArgument>
                                                         </Assign.Value>
                                                       </Assign>
                                                       <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[str_prevAddress1.ToLower]" sap:VirtualizedContainerService.HintSize="497,693" sap2010:WorkflowViewState.IdRef="Switch`1_2">
@@ -549,7 +549,7 @@
                                               </Sequence>
                                             </If.Else>
                                           </If>
-                                          <If Condition="[String.IsNullOrEmpty(duJObj(&quot;PreviousAddress2Checkbox&quot;)(&quot;Value&quot;).ToString)]" DisplayName="If - Previous Address Checkbox 2 is unanswered" sap:VirtualizedContainerService.HintSize="689,1522" sap2010:WorkflowViewState.IdRef="If_1211">
+                                          <If Condition="[String.IsNullOrEmpty(If(duJObj.SelectToken(&quot;PreviousAddress2Checkbox.Value&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - Previous Address Checkbox 2 is unanswered" sap:VirtualizedContainerService.HintSize="689,1522" sap2010:WorkflowViewState.IdRef="If_1211">
                                             <If.Then>
                                               <Assign DisplayName="Assign-PreviousAddress2Checkbox-unanswered" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_771">
                                                 <Assign.To>
@@ -570,7 +570,7 @@
                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
-                                                <If Condition="[duJObj(&quot;PreviousAddress2Checkbox&quot;)(&quot;Value&quot;).ToString.Contains(&quot;☒&quot;)]" DisplayName="If Previous Address Checkbox 2 is checked" sap:VirtualizedContainerService.HintSize="593,1160" sap2010:WorkflowViewState.IdRef="If_1212">
+                                                <If Condition="[If(duJObj.SelectToken(&quot;PreviousAddress2Checkbox.Value&quot;), JValue.CreateNull()).ToString.Contains(&quot;☒&quot;)]" DisplayName="If Previous Address Checkbox 2 is checked" sap:VirtualizedContainerService.HintSize="593,1160" sap2010:WorkflowViewState.IdRef="If_1212">
                                                   <If.Then>
                                                     <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="559,895" sap2010:WorkflowViewState.IdRef="Sequence_3982">
                                                       <sap:WorkflowViewStateService.ViewState>
@@ -583,7 +583,7 @@
                                                           <OutArgument x:TypeArguments="x:String">[str_prevAddress2]</OutArgument>
                                                         </Assign.To>
                                                         <Assign.Value>
-                                                          <InArgument x:TypeArguments="x:String">[duJObj("PreviousAddress2Checkbox")("Value").ToString.Replace("☒", "").Trim]</InArgument>
+                                                          <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("PreviousAddress2Checkbox.Value"), JValue.CreateNull()).ToString.Replace("☒", "").Trim]</InArgument>
                                                         </Assign.Value>
                                                       </Assign>
                                                       <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[str_prevAddress2.ToLower]" sap:VirtualizedContainerService.HintSize="497,693" sap2010:WorkflowViewState.IdRef="Switch`1_3">
@@ -628,7 +628,7 @@
                                               </Sequence>
                                             </If.Else>
                                           </If>
-                                          <If Condition="[duJObj(&quot;NoPreviousHousing&quot;)(&quot;Value&quot;).ToString.Contains(&quot;☒&quot;)]" DisplayName="If No Previous Housing is checked" sap:VirtualizedContainerService.HintSize="689,378" sap2010:WorkflowViewState.IdRef="If_1213">
+                                          <If Condition="[If(duJObj.SelectToken(&quot;NoPreviousHousing.Value&quot;), JValue.CreateNull()).ToString.Contains(&quot;☒&quot;)]" DisplayName="If No Previous Housing is checked" sap:VirtualizedContainerService.HintSize="689,378" sap2010:WorkflowViewState.IdRef="If_1213">
                                             <If.Then>
                                               <Assign DisplayName="Assign-NoPreviousHousing-true" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_777">
                                                 <Assign.To>
@@ -650,7 +650,7 @@
                                               </Assign>
                                             </If.Else>
                                           </If>
-                                          <If Condition="[duJObj(&quot;CurrentAddressCheckbox&quot;)(&quot;Value&quot;).ToString.Contains(&quot;☒&quot;)]" DisplayName="If Current Address is checked or unchecked" sap:VirtualizedContainerService.HintSize="689,1169" sap2010:WorkflowViewState.IdRef="If_1214">
+                                          <If Condition="[If(duJObj.SelectToken(&quot;CurrentAddressCheckbox.Value&quot;), JValue.CreateNull()).ToString.Contains(&quot;☒&quot;)]" DisplayName="If Current Address is checked or unchecked" sap:VirtualizedContainerService.HintSize="689,1169" sap2010:WorkflowViewState.IdRef="If_1214">
                                             <If.Then>
                                               <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="559,895" sap2010:WorkflowViewState.IdRef="Sequence_3977">
                                                 <Sequence.Variables>
@@ -666,7 +666,7 @@
                                                     <OutArgument x:TypeArguments="x:String">[str_currentAddress]</OutArgument>
                                                   </Assign.To>
                                                   <Assign.Value>
-                                                    <InArgument x:TypeArguments="x:String">[duJObj("CurrentAddressCheckbox")("Value").ToString.Replace("☒", "").Trim]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String">[If(duJObj.SelectToken("CurrentAddressCheckbox.Value"), JValue.CreateNull()).ToString.Replace("☒", "").Trim]</InArgument>
                                                   </Assign.Value>
                                                 </Assign>
                                                 <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[str_currentAddress.ToLower]" sap:VirtualizedContainerService.HintSize="497,693" sap2010:WorkflowViewState.IdRef="Switch`1_4">
@@ -772,7 +772,7 @@
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
                               </Assign>
-                              <If Condition="[(Not String.IsNullOrEmpty(jObj_JSON(&quot;Signature&quot;)(&quot;IsSigned&quot;).ToString) AndAlso&#xA;jObj_JSON(&quot;Signature&quot;)(&quot;IsSigned&quot;).ToString.ToLower.Equals(&quot;true&quot;)) OrElse&#xA;Not String.IsNullOrEmpty(jObj_JSON(&quot;Signature&quot;)(&quot;Date&quot;).ToString) OrElse&#xA;Not String.IsNullOrEmpty(jObj_JSON(&quot;Signature&quot;)(&quot;Name&quot;).ToString)]" DisplayName="If - HHD is signed" sap:VirtualizedContainerService.HintSize="568,575" sap2010:WorkflowViewState.IdRef="If_1215">
+                              <If Condition="[(Not String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;Signature.IsSigned&quot;), JValue.CreateNull()).ToString) AndAlso&#xA;If(jObj_JSON.SelectToken(&quot;Signature.IsSigned&quot;), JValue.CreateNull()).ToString.ToLower.Equals(&quot;true&quot;)) OrElse&#xA;Not String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;Signature.Date&quot;), JValue.CreateNull()).ToString) OrElse&#xA;Not String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;Signature.Name&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - HHD is signed" sap:VirtualizedContainerService.HintSize="568,575" sap2010:WorkflowViewState.IdRef="If_1215">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -799,7 +799,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[Not String.IsNullOrEmpty(jObj_JSON(&quot;Signature&quot;)(&quot;Date&quot;).ToString)]" DisplayName="If - HHD has date" sap:VirtualizedContainerService.HintSize="568,575" sap2010:WorkflowViewState.IdRef="If_1216">
+                              <If Condition="[Not String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;Signature.Date&quot;), JValue.CreateNull()).ToString)]" DisplayName="If - HHD has date" sap:VirtualizedContainerService.HintSize="568,575" sap2010:WorkflowViewState.IdRef="If_1216">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -826,7 +826,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <Switch x:TypeArguments="x:Boolean" DisplayName="Switch" Expression="[jObj_JSON(&quot;Signature&quot;)(&quot;Date&quot;).ToString IsNot Nothing AndAlso&#xA;Not String.IsNullOrEmpty(jObj_JSON(&quot;Signature&quot;)(&quot;Date&quot;).ToString) AndAlso&#xA;Not String.IsNullOrWhiteSpace(in_MoveIndate)]" sap:VirtualizedContainerService.HintSize="568,1440" sap2010:WorkflowViewState.IdRef="Switch`1_5">
+                              <Switch x:TypeArguments="x:Boolean" DisplayName="Switch" Expression="[If(jObj_JSON.SelectToken(&quot;Signature.Date&quot;), JValue.CreateNull()).ToString IsNot Nothing AndAlso&#xA;Not String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;Signature.Date&quot;), JValue.CreateNull()).ToString) AndAlso&#xA;Not String.IsNullOrWhiteSpace(in_MoveIndate)]" sap:VirtualizedContainerService.HintSize="568,1440" sap2010:WorkflowViewState.IdRef="Switch`1_5">
                                 <TryCatch x:Key="True" DisplayName="Try Catch-DateCheckWithMoveIn-HHD" sap:VirtualizedContainerService.HintSize="488,1117" sap2010:WorkflowViewState.IdRef="TryCatch_190">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -835,7 +835,7 @@
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                   <TryCatch.Try>
-                                    <If Condition="[CDate(jObj_JSON(&quot;Signature&quot;)(&quot;Date&quot;).ToString)&gt;=CDate(in_MoveIndate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveInAS" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1217">
+                                    <If Condition="[CDate(If(jObj_JSON.SelectToken(&quot;Signature.Date&quot;), JValue.CreateNull()).ToString)&gt;=CDate(in_MoveIndate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveInAS" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1217">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -895,7 +895,7 @@
                                   </TryCatch.Catches>
                                 </TryCatch>
                               </Switch>
-                              <If Condition="[Not in_boolRealEstateIsChecked AndAlso&#xA;jObj_JSON(&quot;CurrentAddress&quot;)(&quot;CurrentAddressCheckbox&quot;).ToString.ToLower.Contains(&quot;own&quot;)]" DisplayName="If - Own is marked but marked No to Real Estate on the IAQ" sap:VirtualizedContainerService.HintSize="568,575" sap2010:WorkflowViewState.IdRef="If_1218">
+                              <If Condition="[Not in_boolRealEstateIsChecked AndAlso&#xA;If(jObj_JSON.SelectToken(&quot;CurrentAddress.CurrentAddressCheckbox&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;own&quot;)]" DisplayName="If - Own is marked but marked No to Real Estate on the IAQ" sap:VirtualizedContainerService.HintSize="568,575" sap2010:WorkflowViewState.IdRef="If_1218">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -928,7 +928,7 @@
                                   </Sequence>
                                 </If.Else>
                               </If>
-                              <If Condition="[jObj_JSON(&quot;CurrentAddress&quot;)(&quot;CurrentAddressCheckbox&quot;).ToString.ToLower.Contains(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;PreviousAddress1&quot;)(&quot;PreviousAddress1Checkbox&quot;).ToString.ToLower.Contains(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;PreviousAddress2&quot;)(&quot;PreviousAddress2Checkbox&quot;).ToString.ToLower.Contains(&quot;unanswered&quot;) AndAlso&#xA;jObj_JSON(&quot;PreviousAddress3&quot;)(&quot;PreviousAddress3Checkbox&quot;).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If - Any Property has Current Address unchecked" sap:VirtualizedContainerService.HintSize="568,566" sap2010:WorkflowViewState.IdRef="If_1219">
+                              <If Condition="[If(jObj_JSON.SelectToken(&quot;CurrentAddress.CurrentAddressCheckbox&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;unanswered&quot;) AndAlso&#xA;If(jObj_JSON.SelectToken(&quot;PreviousAddress1.PreviousAddress1Checkbox&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;unanswered&quot;) AndAlso&#xA;If(jObj_JSON.SelectToken(&quot;PreviousAddress2.PreviousAddress2Checkbox&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;unanswered&quot;) AndAlso&#xA;If(jObj_JSON.SelectToken(&quot;PreviousAddress3.PreviousAddress3Checkbox&quot;), JValue.CreateNull()).ToString.ToLower.Contains(&quot;unanswered&quot;)]" DisplayName="If - Any Property has Current Address unchecked" sap:VirtualizedContainerService.HintSize="568,566" sap2010:WorkflowViewState.IdRef="If_1219">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>

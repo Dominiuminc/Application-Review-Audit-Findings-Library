@@ -288,7 +288,7 @@
                             <OutArgument x:TypeArguments="s:String[]">[arr_PrintedNames]</OutArgument>
                           </Assign.To>
                           <Assign.Value>
-                            <InArgument x:TypeArguments="s:String[]">[jArr_ExtResults.SelectMany(Function(x) JObject.Parse(x.ToString)("CertificationOfZeroIncome").ToObject(Of JArray)).Select(Function(a) a("Signature")("PrintedName").ToString).ToArray]</InArgument>
+                            <InArgument x:TypeArguments="s:String[]">[jArr_ExtResults.SelectMany(Function(x) JObject.Parse(x.ToString)("CertificationOfZeroIncome").ToObject(Of JArray)).Select(Function(a) If(a.SelectToken("Signature.PrintedName"), JValue.CreateNull()).ToString).ToArray]</InArgument>
                           </Assign.Value>
                         </Assign>
                         <ui:CommentOut DisplayName="We do not have those fields in the new prompt" sap:VirtualizedContainerService.HintSize="434,57" sap2010:WorkflowViewState.IdRef="CommentOut_1">
@@ -304,7 +304,7 @@
                                   <OutArgument x:TypeArguments="s:String[]">[arr_Names]</OutArgument>
                                 </Assign.To>
                                 <Assign.Value>
-                                  <InArgument x:TypeArguments="s:String[]">[jArr_ExtResults.Select(Function(x) x("signature_section")("first_name").ToString+" "+x("signature_section")("last_name").ToString).ToArray()]</InArgument>
+                                  <InArgument x:TypeArguments="s:String[]">[jArr_ExtResults.Select(Function(x) If(x.SelectToken("signature_section.first_name"), JValue.CreateNull()).ToString+" "+If(x.SelectToken("signature_section.last_name"), JValue.CreateNull()).ToString).ToArray()]</InArgument>
                                 </Assign.Value>
                               </Assign>
                             </Sequence>
@@ -537,7 +537,7 @@
                                             </Sequence>
                                           </If.Else>
                                         </If>
-                                        <If sap2010:Annotation.AnnotationText="Signature is not = Null" Condition="[jObj_JSON(&quot;Signature&quot;)(&quot;IsSignaturePresent&quot;).ToString.ToUpper.Equals(&quot;TRUE&quot;) Or&#xA;Not String.IsNullOrEmpty(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString)]" DisplayName="If-HasSignature" sap:VirtualizedContainerService.HintSize="584,88" sap2010:WorkflowViewState.IdRef="If_1213">
+                                        <If sap2010:Annotation.AnnotationText="Signature is not = Null" Condition="[If(jObj_JSON.SelectToken(&quot;Signature.IsSignaturePresent&quot;), JValue.CreateNull()).ToString.ToUpper.Equals(&quot;TRUE&quot;) Or&#xA;Not String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString)]" DisplayName="If-HasSignature" sap:VirtualizedContainerService.HintSize="584,88" sap2010:WorkflowViewState.IdRef="If_1213">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -565,7 +565,7 @@
                                             </Sequence>
                                           </If.Else>
                                         </If>
-                                        <If sap2010:Annotation.AnnotationText="Date is not = Null" Condition="[Not String.IsNullOrEmpty(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString) AndAlso&#xA;Not String.IsNullOrWhiteSpace(in_str_MoveIndate)]" DisplayName="If-HasDate" sap:VirtualizedContainerService.HintSize="584,1385" sap2010:WorkflowViewState.IdRef="If_1215">
+                                        <If sap2010:Annotation.AnnotationText="Date is not = Null" Condition="[Not String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString) AndAlso&#xA;Not String.IsNullOrWhiteSpace(in_str_MoveIndate)]" DisplayName="If-HasDate" sap:VirtualizedContainerService.HintSize="584,1385" sap2010:WorkflowViewState.IdRef="If_1215">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -589,7 +589,7 @@
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
                                                 <TryCatch.Try>
-                                                  <If Condition="[CDate(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString)&gt;=CDate(in_str_MoveIndate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveInAS" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1214">
+                                                  <If Condition="[CDate(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString)&gt;=CDate(in_str_MoveIndate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveInAS" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1214">
                                                     <sap:WorkflowViewStateService.ViewState>
                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1183,7 +1183,7 @@
                                     <OutArgument x:TypeArguments="x:String">[str_DUName]</OutArgument>
                                   </Assign.To>
                                   <Assign.Value>
-                                    <InArgument x:TypeArguments="x:String">[If(duJObj("SectionType").ToString.Equals("A"), duJObj("Name")("Value").ToString, duJObj("PrintedName")("Value").ToString)]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">[If(duJObj("SectionType").ToString.Equals("A"), If(duJObj.SelectToken("Name.Value"), JValue.CreateNull()).ToString, If(duJObj.SelectToken("PrintedName.Value"), JValue.CreateNull()).ToString)]</InArgument>
                                   </Assign.Value>
                                 </Assign>
                                 <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DU LLM Name Matching - Invoke Workflow File (AuditFindings\DU LLM Name Matching.xaml)" sap:VirtualizedContainerService.HintSize="949,251" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_143" UnSafe="False" WorkflowFileName="AuditFindings\DU LLM Name Matching.xaml">
@@ -1224,7 +1224,7 @@
                                               <ActivityAction.Argument>
                                                 <DelegateInArgument x:TypeArguments="njl:JObject" Name="currentCertJObject" />
                                               </ActivityAction.Argument>
-                                              <If Condition="[currentCertJObject(&quot;Signature&quot;)(&quot;PrintedName&quot;).ToString.Equals(str_MatchedName)]" DisplayName="If Names are the same" sap:VirtualizedContainerService.HintSize="819,3738" sap2010:WorkflowViewState.IdRef="If_1226">
+                                              <If Condition="[If(currentCertJObject.SelectToken(&quot;Signature.PrintedName&quot;), JValue.CreateNull()).ToString.Equals(str_MatchedName)]" DisplayName="If Names are the same" sap:VirtualizedContainerService.HintSize="819,3738" sap2010:WorkflowViewState.IdRef="If_1226">
                                                 <If.Then>
                                                   <Sequence DisplayName="Then: If Names are the same" sap:VirtualizedContainerService.HintSize="785,3495" sap2010:WorkflowViewState.IdRef="Sequence_4042">
                                                     <Sequence.Variables>
@@ -1686,7 +1686,7 @@
                                             </Sequence>
                                           </If.Else>
                                         </If>
-                                        <If sap2010:Annotation.AnnotationText="Signature is not = Null" Condition="[jObj_JSON(&quot;Signature&quot;)(&quot;IsSignaturePresent&quot;).ToString.ToUpper.Equals(&quot;TRUE&quot;) Or&#xA;Not String.IsNullOrEmpty(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString)]" DisplayName="If-HasSignature" sap:VirtualizedContainerService.HintSize="584,88" sap2010:WorkflowViewState.IdRef="If_1229">
+                                        <If sap2010:Annotation.AnnotationText="Signature is not = Null" Condition="[If(jObj_JSON.SelectToken(&quot;Signature.IsSignaturePresent&quot;), JValue.CreateNull()).ToString.ToUpper.Equals(&quot;TRUE&quot;) Or&#xA;Not String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString)]" DisplayName="If-HasSignature" sap:VirtualizedContainerService.HintSize="584,88" sap2010:WorkflowViewState.IdRef="If_1229">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -1714,7 +1714,7 @@
                                             </Sequence>
                                           </If.Else>
                                         </If>
-                                        <If sap2010:Annotation.AnnotationText="Date is not = Null" Condition="[Not String.IsNullOrEmpty(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString) AndAlso&#xA;Not String.IsNullOrWhiteSpace(in_str_MoveIndate)]" DisplayName="If-HasDate" sap:VirtualizedContainerService.HintSize="584,1385" sap2010:WorkflowViewState.IdRef="If_1231">
+                                        <If sap2010:Annotation.AnnotationText="Date is not = Null" Condition="[Not String.IsNullOrEmpty(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString) AndAlso&#xA;Not String.IsNullOrWhiteSpace(in_str_MoveIndate)]" DisplayName="If-HasDate" sap:VirtualizedContainerService.HintSize="584,1385" sap2010:WorkflowViewState.IdRef="If_1231">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1738,7 +1738,7 @@
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
                                                 <TryCatch.Try>
-                                                  <If Condition="[CDate(jObj_JSON(&quot;Signature&quot;)(&quot;DateSigned&quot;).ToString)&gt;=CDate(in_str_MoveIndate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveInAS" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1230">
+                                                  <If Condition="[CDate(If(jObj_JSON.SelectToken(&quot;Signature.DateSigned&quot;), JValue.CreateNull()).ToString)&gt;=CDate(in_str_MoveIndate).AddDays(-120)]" DisplayName="If-checkdate&gt;120DaysMoveInAS" sap:VirtualizedContainerService.HintSize="450,543" sap2010:WorkflowViewState.IdRef="If_1230">
                                                     <sap:WorkflowViewStateService.ViewState>
                                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
